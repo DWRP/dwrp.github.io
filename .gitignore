@@ -8,10 +8,17 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
 
 # next.js
 /.next/
 /out/
+
+# downloaded by scripts/generate-cv.mjs
+/scripts/fonts/
 
 # production
 /build

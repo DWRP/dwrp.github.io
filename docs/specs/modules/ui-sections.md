@@ -2,14 +2,14 @@
 
 ## Responsabilidades
 
-- Shell da página (Header, Main, Footer)
+- Shell da página (Header, MainShell, Footer)
 - Seções de conteúdo do portfolio em ordem fixa
 - Navegação por âncoras e indicação de seção ativa
-- Layout responsivo e animações de presença
+- Layout responsivo
 
 ## Comportamento esperado
 
-Ordem das seções no Main:
+Ordem das seções:
 
 1. Hero
 2. About
@@ -21,28 +21,30 @@ Ordem das seções no Main:
 
 Shell:
 
-- **Header** — nav fixa, seletor de idioma, toggle de tema, menu mobile
-- **Main** — wrapper das seções
-- **Footer** — créditos e links
+- **Header** — nav fixa a partir de `lg`, seletor de idioma, toggle de tema, menu mobile abaixo disso
+- **MainShell** — âncoras e seção ativa
+- **Footer** — créditos, ano atual e links
 
 Outros:
 
-- Seções usam traduções next-intl e componentes `ui/` (shadcn)
-- Framer Motion para motion intencional, sem atrapalhar leitura
-- Estado `activeMenu` no Zustand para destaque da seção ativa
+- Seções são Server Components e usam traduções next-intl
+- O HTML estático já mostra o conteúdo; não há tela de loading
+- Projetos têm abas: projetos pessoais e empresas atendidas
+- Download do currículo aponta para o PDF do locale atual em `/cv/`
+- Anos de experiência são calculados desde abril de 2019
+- Seção ativa fica em `ActiveNavProvider`
 - Ícone de marca em `components/icons/brand.tsx`
-- Loading inicial enquanto mensagens i18n não carregaram
 
 ## Restrições
 
 - Preferir uma composição de landing (não dashboard)
 - Não quebrar âncoras/IDs usados pela navegação
 - Novas seções exigem entrada na nav + chaves i18n + esta spec
+- Layout não deve gerar overflow horizontal em 320px ou mais
 
 ## Arquivos-chave
 
-- `src/app/page-content.tsx`
-- `src/app/sections/Header.tsx`, `Main.tsx`, `Footer.tsx`
+- `src/app/[locale]/page.tsx`
+- `src/components/layout/Header.tsx`, `MainShell.tsx`, `Footer.tsx`
 - `src/components/sections/*.tsx`
 - `src/components/ui/*`
-- `src/components/Loading.tsx`

@@ -9,13 +9,13 @@
 
 ## Comportamento esperado
 
-- `layout.tsx` chama `generateSeoMetadata("en")` no build (metadata server usa inglês por default; i18n de conteúdo é client-side)
-- `generateSeoMetadata` lê `messages/{locale}.json` → `Index.seo`
-- Alternates de idioma na metadata apontam para `/` nos quatro locales
+- `src/app/[locale]/layout.tsx` gera metadata do locale da rota
+- `generateSeoMetadata` lê `messages/{locale}.json` → `Index.seo` e substitui `{years}` pelos anos desde abril de 2019
+- Canonical e hreflang apontam para `/{locale}/`
 - Imagens sociais: `https://dwrp.github.io/cover.jpeg` e `cover2.jpeg`
-- JSON-LD injetado no cliente em `page-content.tsx` conforme locale (scripts `application/ld+json` regenerados ao trocar idioma)
-- `robots.ts`: allow `/`, disallow `/private/`, sitemap `https://dwrp.github.io/sitemap.xml`
-- `sitemap.ts`: URL canônica do site; `alternates.languages` atualmente `en` e `pt-BR` (gap conhecido vs. quatro locales da UI)
+- JSON-LD é renderizado no HTML estático de cada locale
+- `robots.ts`: allow `/`, sitemap `https://dwrp.github.io/sitemap.xml`
+- `sitemap.ts`: uma URL por locale, com alternates dos quatro idiomas
 
 ## Restrições
 
@@ -26,8 +26,8 @@
 ## Arquivos-chave
 
 - `src/lib/metadata.ts`
-- `src/app/layout.tsx`
-- `src/app/page-content.tsx`
+- `src/app/[locale]/layout.tsx`
+- `src/components/JsonLd.tsx`
 - `src/app/robots.ts`
 - `src/app/sitemap.ts`
 - `messages/*.json` → `Index.seo`

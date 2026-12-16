@@ -4,8 +4,8 @@
 [![License](https://img.shields.io/badge/许可证-MIT-blue)](https://opensource.org/licenses/MIT)
 [![Author](https://img.shields.io/badge/作者-Douglas%20Pardim-orange)](https://github.com/dwrp)
 [![CI/CD](https://github.com/dwrp/dwrp.github.io/actions/workflows/main.yml/badge.svg)](https://github.com/dwrp/dwrp.github.io/actions)
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-black)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.3-blue)](https://react.dev/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
 [![pnpm](https://img.shields.io/badge/pnpm-12-yellow)](https://pnpm.io/)
 
 > 🌍 **语言**: [English](../README.md) | [Português](./README-pt-BR.md) | [Español](./README-es.md) | **中文**
@@ -30,8 +30,8 @@
 ## 🚀 使用的技术
 
 ### 核心
-- **[Next.js 16.4](https://nextjs.org/)** - 支持静态导出（SSG）的 React 框架
-- **[React 19.3](https://react.dev/)** - 用于构建用户界面的 JavaScript 库
+- **[Next.js 16](https://nextjs.org/)** - 静态导出的 React 框架
+- **[React 19](https://react.dev/)** - 用于构建用户界面的 JavaScript 库
 - **[TypeScript](https://www.typescriptlang.org/)** - JavaScript 的类型化超集
 - **[pnpm](https://pnpm.io/)** - 项目包管理器
 
@@ -40,15 +40,15 @@
 - **[Shadcn UI](https://ui.shadcn.com/)** - 可重用的 UI 组件库
 - **[Framer Motion](https://www.framer.com/motion/)** - React 动画库
 - **[Lucide Icons](https://lucide.dev/)** - 现代图标库
-- **[Zustand](https://zustand.docs.pmnd.rs/)** - 全局状态（主题、语言、活动菜单）
 
 ### 国际化
-- **[next-intl](https://next-intl-docs.vercel.app/)** - Next.js 国际化（客户端）
-- 原生支持 4 种语言（en、pt-BR、es、zh-CN）
+- **[next-intl](https://next-intl.dev/)** - App Router i18n，按 locale SSG（`/[locale]/`）
+- 原生支持 4 种语言（pt-BR、en、es、zh-CN）
 
 ### DevOps
 - **[GitHub Pages](https://pages.github.com/)** - 静态站点托管
 - **[GitHub Actions](https://github.com/features/actions)** - 自动化 CI/CD
+- **[Playwright](https://playwright.dev/)** - E2E（国际化、响应式、性能）
 
 ## 📋 功能
 
@@ -66,33 +66,17 @@
 
 - ✅ **固定导航**: 带有活动部分指示器的持久菜单
 - ✅ **响应式菜单**: 移动设备的侧边导航
-- ✅ **语言切换**: 支持 4 种语言，在 localStorage 中持久化
+- ✅ **语言切换**: 按 locale 的 URL（`/en/`、`/pt-BR/` 等）与静态 HTML
 - ✅ **主题切换**: 明暗模式，用户偏好设置
 - ✅ **流畅动画**: 使用 Framer Motion 的过渡和效果
-- ✅ **完整 SEO**: Meta 标签、Open Graph、Twitter Cards、JSON-LD
+- ✅ **完整 SEO**: Meta 标签、Open Graph、Twitter Cards、JSON-LD 与 hreflang
 - ✅ **动态站点地图**: 自动生成以实现更好的索引
 - ✅ **优化的 Robots.txt**: 爬虫配置
+- ✅ **Playwright E2E**: 国际化、响应式与性能预算（CI）
 
 ## 🏗️ 项目结构
 
-```
-dwrp.github.io/
-├── docs/                   # 文档、SDD 与 specs
-├── messages/               # i18n（en、pt-BR、es、zh-CN）
-├── public/                 # 静态资源
-├── src/                    # Next.js 16 App Router
-│   ├── app/
-│   ├── components/         # sections/、ui/、icons/
-│   ├── hooks/
-│   ├── lib/
-│   ├── store/
-│   ├── styles/
-│   └── locales.ts
-├── AGENTS.md
-├── package.json            # packageManager: pnpm
-├── pnpm-lock.yaml
-└── README.md
-```
+本地化路由在 `src/app/[locale]/`，i18n 在 `src/i18n/`，页面区块在 `src/components/sections/`，测试在 `e2e/`。
 
 详情见 [project-structure.md](./project-structure.md)。行为规格：[specs/](./specs/)。变更流程：[sdd.md](./sdd.md)。
 
@@ -100,7 +84,7 @@ dwrp.github.io/
 
 ### 先决条件
 
-- Node.js 22+（CI 使用 Node 22；本地 18+ 也可能可用）
+- Node.js 22+
 - pnpm 12+（Corepack 或全局安装）
 
 ### 安装
@@ -115,7 +99,7 @@ pnpm install
 
 ```bash
 pnpm dev
-# http://localhost:3000
+# http://localhost:3000/en/
 ```
 
 ### 生产构建
@@ -123,6 +107,15 @@ pnpm dev
 ```bash
 pnpm build
 # 输出在 /out
+```
+
+### 其他脚本
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm analyze
+pnpm test:e2e
 ```
 
 ### 部署
@@ -138,7 +131,7 @@ pnpm build
 - 🇪🇸 **西班牙语**（es）
 - 🇨🇳 **简体中文**（zh-CN）
 
-翻译通过 `messages/` 文件夹中的 JSON 文件管理。用户选择的语言存储在 localStorage 中，以在会话之间持久化。
+翻译位于 `messages/`。每种语言有自己的 URL（`/en/`、`/pt-BR/`、`/es/`、`/zh-CN/`）。首次访问时，`/` 使用已保存的语言或浏览器语言。
 
 ## 🎨 自定义
 

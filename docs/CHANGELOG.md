@@ -2,6 +2,51 @@
 
 Documentação relacionada: [Estrutura](./project-structure.md) · [SDD](./sdd.md) · [Specs](./specs/) · [AGENTS](../AGENTS.md)
 
+## 2026-12-16 - Conteúdo, idioma, currículo e projetos
+
+### Conteúdo
+- Dados alinhados ao currículo: formação concluída, Globalsys, Mil Sênior Lab, EDP e Brasigran
+- Anos de experiência calculados desde abril de 2019 e atualizados no cliente
+- Três formações (Estácio, Gama Academy, IFES) e certificações sem emissores inventados
+
+### Idioma e carregamento
+- `/` escolhe o idioma do navegador e lembra a última escolha, sem tela de loading
+- Seletor sincronizado com o locale da URL
+- HTML estático visível no primeiro paint (sem animação que começa em opacidade zero)
+
+### Currículo e projetos
+- PDF ATS de uma coluna gerado no build para en, pt-BR, es e zh-CN
+- Projetos com abas de projetos pessoais e empresas atendidas
+
+## 2026-11-24 - Refatoração Next 16 + next-intl + Playwright
+
+### Arquitetura
+- next-intl v4 com rotas `/[locale]/`, `generateStaticParams` e SSG por idioma (sem middleware)
+- Sections como Server Components; client islands para Header, motion, scroll-spy e accordion
+- Zustand removido; `ThemeProvider` + `ActiveNavProvider`
+- SEO/hreflang/sitemap por locale; redirect estático `/` → `/en/` via `postexport.mjs`
+
+### Qualidade
+- Playwright E2E (i18n, responsivo, performance) no CI
+- Docs e estrutura alinhadas ao novo layout
+
+## 2026-11-24 - Auditoria de melhorias
+
+### Corretude
+- Locale unificado via `useClientLocale` (Header deixa de usar `lang` do Zustand)
+- Tema aplicado no `<html>` com rehidratação e script anti-flash
+- String hardcoded de conquistas internacionalizada; links GitHub de projetos separados
+- `LICENSE` MIT adicionada; placeholder Twitter removido do JSON-LD
+
+### A11y / SEO / DX
+- Menu mobile com `aria-*`, Escape e overlay acessível; `prefers-reduced-motion`
+- JSON-LD no HTML estático; sitemap com `es` e `zh-CN`
+- `siteConfig`, `SectionHeader`, limpeza de deps mortas
+- Docs/CI alinhados a pnpm + Next 16; script `typecheck`
+
+### Marca
+- Paleta teal/âmbar, fontes Outfit + Source Sans 3, hero enxuto, projetos reais
+
 ## 2025-01-10 - Correção de Internacionalização
 
 ### 🔧 Problemas Críticos Corrigidos

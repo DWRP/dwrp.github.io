@@ -18,15 +18,20 @@
 
 CI (`.github/workflows/main.yml`):
 
-- Trigger: push `main` ou `workflow_dispatch`
+- Trigger: push `main`, `pull_request` ou `workflow_dispatch`
 - pnpm + Node 22
 - `pnpm install --frozen-lockfile`
-- `pnpm next build`
-- Artifact `./out` → `actions/deploy-pages`
+- `pnpm lint` e `pnpm typecheck` antes do build
+- `pnpm build` (inclui `postexport.mjs` e `generate-cv.mjs`)
+- Playwright E2E (`pnpm test:e2e`) após o build
+- Upload de artifact `./out` e deploy só em `push` / `workflow_dispatch` (PRs rodam lint+typecheck+build+e2e sem publicar)
+- Environment `github-pages` apenas no job de deploy
 
 Ambiente:
 
-- Variável de build opcional `NEXT_PUBLIC_API_URL` (vars do repo) — site atual é estático; não assumir API obrigatória
+- Site estático puro; sem variáveis de ambiente obrigatórias
+- `out/index.html` redireciona `/` com um script síncrono: locale salvo, senão idioma do navegador (`pt` → `pt-BR`, `es` → `es`, `zh` → `zh-CN`), senão `en`. Sem middleware
+- `generate-cv.mjs` grava um PDF por idioma em `out/cv/` (fontes baixadas em `scripts/fonts/`, fora do git)
 
 ## Restrições
 

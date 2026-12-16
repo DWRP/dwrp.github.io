@@ -22,8 +22,8 @@ Detalhes: [`docs/sdd.md`](docs/sdd.md)
 - Package manager: **pnpm** (`pnpm-lock.yaml`)
 - Next.js **16** App Router, React **19**, Tailwind **4** (CSS, sem `tailwind.config.ts`)
 - `output: "export"` → artefato `./out` → GitHub Pages
-- i18n **client-side** (`messages/*.json`, `useClientLocale`) — sem middleware de locale
-- Estado global: Zustand em `src/store/app.ts`
+- i18n com rotas estáticas `/[locale]/` (`messages/*.json`, next-intl) — sem middleware
+- Tema em `ThemeProvider`; seção ativa em `ActiveNavProvider`
 - Locales: `en` (default), `pt-BR`, `es`, `zh-CN`
 
 ## Onde olhar
@@ -31,10 +31,10 @@ Detalhes: [`docs/sdd.md`](docs/sdd.md)
 | Assunto | Spec | Código |
 |---------|------|--------|
 | Produto | `docs/specs/product.md` | `src/app/`, `messages/` |
-| i18n | `docs/specs/modules/i18n.md` | `src/hooks/useClientLocale.ts`, `messages/` |
+| i18n | `docs/specs/modules/i18n.md` | `src/i18n/`, `src/lib/localeRedirect.ts`, `messages/` |
 | SEO | `docs/specs/modules/seo.md` | `src/lib/metadata.ts`, `robots.ts`, `sitemap.ts` |
 | UI | `docs/specs/modules/ui-sections.md` | `src/components/sections/` |
-| Tema | `docs/specs/modules/theming.md` | `src/store/app.ts`, `globals.css` |
+| Tema | `docs/specs/modules/theming.md` | `src/components/providers/ThemeProvider.tsx`, `globals.css` |
 | Deploy | `docs/specs/modules/deploy.md` | `next.config.mjs`, `.github/workflows/main.yml` |
 
 Estrutura detalhada: [`docs/project-structure.md`](docs/project-structure.md)

@@ -4,8 +4,8 @@
 [![License](https://img.shields.io/badge/licencia-MIT-blue)](https://opensource.org/licenses/MIT)
 [![Author](https://img.shields.io/badge/autor-Douglas%20Pardim-orange)](https://github.com/dwrp)
 [![CI/CD](https://github.com/dwrp/dwrp.github.io/actions/workflows/main.yml/badge.svg)](https://github.com/dwrp/dwrp.github.io/actions)
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-black)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.3-blue)](https://react.dev/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
 [![pnpm](https://img.shields.io/badge/pnpm-12-yellow)](https://pnpm.io/)
 
 > 🌍 **Idiomas**: [English](../README.md) | [Português](./README-pt-BR.md) | **Español** | [中文](./README-zh-CN.md)
@@ -30,8 +30,8 @@ Sitio web personal construido con las más modernas tecnologías web, enfocado e
 ## 🚀 Tecnologías Utilizadas
 
 ### Core
-- **[Next.js 16.4](https://nextjs.org/)** - Framework React con export estático (SSG)
-- **[React 19.3](https://react.dev/)** - Biblioteca JavaScript para interfaces
+- **[Next.js 16](https://nextjs.org/)** - Framework React con export estático
+- **[React 19](https://react.dev/)** - Biblioteca JavaScript para interfaces
 - **[TypeScript](https://www.typescriptlang.org/)** - Superset tipado de JavaScript
 - **[pnpm](https://pnpm.io/)** - Gestor de paquetes del proyecto
 
@@ -40,15 +40,15 @@ Sitio web personal construido con las más modernas tecnologías web, enfocado e
 - **[Shadcn UI](https://ui.shadcn.com/)** - Componentes UI reutilizables
 - **[Framer Motion](https://www.framer.com/motion/)** - Biblioteca de animaciones
 - **[Lucide Icons](https://lucide.dev/)** - Iconos modernos
-- **[Zustand](https://zustand.docs.pmnd.rs/)** - Estado global (tema, idioma, menú activo)
 
 ### Internacionalización
-- **[next-intl](https://next-intl-docs.vercel.app/)** - i18n para Next.js (client-side)
-- Soporte nativo para 4 idiomas (en, pt-BR, es, zh-CN)
+- **[next-intl](https://next-intl.dev/)** - i18n App Router con SSG por locale (`/[locale]/`)
+- Soporte nativo para 4 idiomas (pt-BR, en, es, zh-CN)
 
 ### DevOps
 - **[GitHub Pages](https://pages.github.com/)** - Alojamiento estático
 - **[GitHub Actions](https://github.com/features/actions)** - CI/CD automatizado
+- **[Playwright](https://playwright.dev/)** - E2E (i18n, responsive, rendimiento)
 
 ## 📋 Funcionalidades
 
@@ -66,33 +66,17 @@ Sitio web personal construido con las más modernas tecnologías web, enfocado e
 
 - ✅ **Menú Fijo**: Navegación persistente con indicador de sección activa
 - ✅ **Menú Responsivo**: Drawer lateral en dispositivos móviles
-- ✅ **Cambio de Idiomas**: Selector de idioma con persistencia en localStorage
+- ✅ **Cambio de Idiomas**: URLs por locale (`/en/`, `/pt-BR/`, …) con HTML estático
 - ✅ **Modo Oscuro/Claro**: Sistema de temas con preferencia del usuario
 - ✅ **Animaciones Suaves**: Transiciones y efectos con Framer Motion
-- ✅ **SEO Completo**: Meta tags, Open Graph, Twitter Cards, JSON-LD
+- ✅ **SEO Completo**: Meta tags, Open Graph, Twitter Cards, JSON-LD y hreflang por locale
 - ✅ **Sitemap Dinámico**: Generación automática para mejor indexación
 - ✅ **Robots.txt**: Configuración optimizada para crawlers
+- ✅ **E2E Playwright**: i18n, responsividad y budgets de rendimiento en CI
 
 ## 🏗️ Estructura del Proyecto
 
-```
-dwrp.github.io/
-├── docs/                   # Documentación, SDD y specs
-├── messages/               # Catálogos i18n (en, pt-BR, es, zh-CN)
-├── public/                 # Assets estáticos
-├── src/                    # App Router Next.js 16
-│   ├── app/
-│   ├── components/         # sections/, ui/, icons/
-│   ├── hooks/
-│   ├── lib/
-│   ├── store/
-│   ├── styles/
-│   └── locales.ts
-├── AGENTS.md
-├── package.json            # packageManager: pnpm
-├── pnpm-lock.yaml
-└── README.md
-```
+Rutas localizadas en `src/app/[locale]/`, i18n en `src/i18n/`, secciones en `src/components/sections/`, y tests en `e2e/`.
 
 Detalles: [project-structure.md](./project-structure.md). Specs: [specs/](./specs/). Flujo de cambios: [sdd.md](./sdd.md).
 
@@ -100,7 +84,7 @@ Detalles: [project-structure.md](./project-structure.md). Specs: [specs/](./spec
 
 ### Prerrequisitos
 
-- Node.js 22+ (CI usa Node 22; 18+ puede funcionar en local)
+- Node.js 22+
 - pnpm 12+ (Corepack o instalación global)
 
 ### Instalación
@@ -115,7 +99,7 @@ pnpm install
 
 ```bash
 pnpm dev
-# http://localhost:3000
+# http://localhost:3000/en/
 ```
 
 ### Build de Producción
@@ -123,6 +107,15 @@ pnpm dev
 ```bash
 pnpm build
 # salida en /out
+```
+
+### Otros scripts
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm analyze
+pnpm test:e2e
 ```
 
 ### Deploy
@@ -138,7 +131,7 @@ El proyecto soporta 4 idiomas:
 - 🇪🇸 **Español** (es)
 - 🇨🇳 **Chino Simplificado** (zh-CN)
 
-Las traducciones son gestionadas a través de archivos JSON en la carpeta `messages/`. El idioma es seleccionado por el usuario y almacenado en localStorage para persistencia entre sesiones.
+Las traducciones están en `messages/`. Cada idioma tiene su URL (`/en/`, `/pt-BR/`, `/es/`, `/zh-CN/`). En la primera visita, `/` usa el idioma guardado o el del navegador.
 
 ## 🎨 Personalización
 

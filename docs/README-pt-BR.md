@@ -1,11 +1,11 @@
 # dwrp.github.io
 
 [![Preview](https://img.shields.io/badge/preview-live-brightgreen)](https://dwrp.github.io)
-[![License](https://img.shields.io/badge/licença-MIT-blue)](https://opensource.org/licenses/MIT)
+[![License](https://img.shields.io/badge/licença-MIT-blue)](../LICENSE)
 [![Author](https://img.shields.io/badge/autor-Douglas%20Pardim-orange)](https://github.com/dwrp)
 [![CI/CD](https://github.com/dwrp/dwrp.github.io/actions/workflows/main.yml/badge.svg)](https://github.com/dwrp/dwrp.github.io/actions)
-[![Next.js](https://img.shields.io/badge/Next.js-16.4-black)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19.3-blue)](https://react.dev/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
 [![pnpm](https://img.shields.io/badge/pnpm-12-yellow)](https://pnpm.io/)
 
 > 🌍 **Idiomas**: [English](../README.md) | **Português** | [Español](./README-es.md) | [中文](./README-zh-CN.md)
@@ -30,25 +30,25 @@ Site pessoal construído com as mais modernas tecnologias web, focado em perform
 ## 🚀 Tecnologias Utilizadas
 
 ### Core
-- **[Next.js 16.4](https://nextjs.org/)** - Framework React com export estático (SSG)
-- **[React 19.3](https://react.dev/)** - Biblioteca JavaScript para interfaces
+- **[Next.js 16](https://nextjs.org/)** - Framework React com export estático
+- **[React 19](https://react.dev/)** - Biblioteca JavaScript para interfaces
 - **[TypeScript](https://www.typescriptlang.org/)** - Superset tipado do JavaScript
 - **[pnpm](https://pnpm.io/)** - Gerenciador de pacotes do projeto
 
 ### UI/UX
-- **[Tailwind CSS 4](https://tailwindcss.com/)** - Framework CSS utilitário (via PostCSS / CSS)
+- **[Tailwind CSS v4](https://tailwindcss.com/)** - Framework CSS utilitário
 - **[Shadcn UI](https://ui.shadcn.com/)** - Componentes UI reutilizáveis
 - **[Framer Motion](https://www.framer.com/motion/)** - Biblioteca de animações
 - **[Lucide Icons](https://lucide.dev/)** - Ícones modernos
-- **[Zustand](https://zustand.docs.pmnd.rs/)** - Estado global (tema, idioma, menu ativo)
 
 ### Internacionalização
-- **[next-intl](https://next-intl-docs.vercel.app/)** - i18n para Next.js (client-side)
-- Suporte nativo para 4 idiomas (en, pt-BR, es, zh-CN)
+- **[next-intl](https://next-intl.dev/)** - i18n App Router com SSG por locale (`/[locale]/`)
+- Suporte nativo para 4 idiomas (pt-BR, en, es, zh-CN)
 
 ### DevOps
 - **[GitHub Pages](https://pages.github.com/)** - Hospedagem estática
-- **[GitHub Actions](https://github.com/features/actions)** - CI/CD automatizado
+- **[GitHub Actions](https://github.com/features/actions)** - CI/CD com pnpm
+- **[Playwright](https://playwright.dev/)** - E2E (i18n, responsivo, desempenho)
 
 ## 📋 Funcionalidades
 
@@ -66,33 +66,17 @@ Site pessoal construído com as mais modernas tecnologias web, focado em perform
 
 - ✅ **Menu Fixo**: Navegação persistente com indicador de seção ativa
 - ✅ **Menu Responsivo**: Drawer lateral em dispositivos móveis
-- ✅ **Troca de Idiomas**: Seletor de idioma com persistência no localStorage
+- ✅ **Troca de Idiomas**: URLs por locale (`/en/`, `/pt-BR/`, …) com HTML estático
 - ✅ **Modo Escuro/Claro**: Sistema de temas com preferência do usuário
 - ✅ **Animações Suaves**: Transições e efeitos com Framer Motion
-- ✅ **SEO Completo**: Meta tags, Open Graph, Twitter Cards, JSON-LD
+- ✅ **SEO Completo**: Meta tags, Open Graph, Twitter Cards, JSON-LD e hreflang por locale
 - ✅ **Sitemap Dinâmico**: Geração automática para melhor indexação
 - ✅ **Robots.txt**: Configuração otimizada para crawlers
+- ✅ **E2E Playwright**: i18n, responsividade e budgets de desempenho no CI
 
 ## 🏗️ Estrutura do Projeto
 
-```
-dwrp.github.io/
-├── docs/                   # Documentação, SDD e specs
-├── messages/               # Catálogos i18n (en, pt-BR, es, zh-CN)
-├── public/                 # Assets estáticos
-├── src/                    # App Router Next.js 16
-│   ├── app/                # layout, page, robots, sitemap, Header/Main/Footer
-│   ├── components/         # sections/, ui/, icons/
-│   ├── hooks/              # useClientLocale
-│   ├── lib/                # metadata, utils
-│   ├── store/              # Zustand (app.ts)
-│   ├── styles/             # globals.css (Tailwind 4)
-│   └── locales.ts
-├── AGENTS.md
-├── package.json            # packageManager: pnpm
-├── pnpm-lock.yaml
-└── README.md
-```
+Rotas localizadas em `src/app/[locale]/`, i18n em `src/i18n/`, seções em `src/components/sections/`, e testes em `e2e/`.
 
 Detalhes: [project-structure.md](./project-structure.md). Specs de comportamento: [specs/](./specs/). Workflow de mudanças: [sdd.md](./sdd.md).
 
@@ -100,7 +84,7 @@ Detalhes: [project-structure.md](./project-structure.md). Specs de comportamento
 
 ### Pré-requisitos
 
-- Node.js 22+ (CI usa Node 22; 18+ pode funcionar localmente)
+- Node.js 22+
 - pnpm 12+ (via Corepack ou instalação global)
 
 ### Instalação
@@ -115,7 +99,7 @@ pnpm install
 
 ```bash
 pnpm dev
-# http://localhost:3000
+# http://localhost:3000/en/
 ```
 
 ### Build de Produção
@@ -123,6 +107,15 @@ pnpm dev
 ```bash
 pnpm build
 # saída em /out
+```
+
+### Outros scripts
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm analyze
+pnpm test:e2e
 ```
 
 ### Deploy
@@ -138,7 +131,7 @@ O projeto suporta 4 idiomas:
 - 🇪🇸 **Espanhol** (es)
 - 🇨🇳 **Chinês Simplificado** (zh-CN)
 
-As traduções são gerenciadas através de arquivos JSON na pasta `messages/`. O idioma é selecionado pelo usuário e armazenado no localStorage para persistência entre sessões.
+As traduções ficam em `messages/`. Cada idioma tem uma URL própria (`/en/`, `/pt-BR/`, `/es/`, `/zh-CN/`). Na primeira visita, `/` usa o idioma salvo ou o do navegador.
 
 ## 🎨 Customização
 
