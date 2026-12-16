@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
+import { YearsText } from "@/components/LiveText";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { siteConfig } from "@/lib/siteConfig";
 import { FadeInView } from "@/components/motion/FadeInView";
@@ -36,8 +37,13 @@ export async function AboutSection() {
           </FadeInView>
 
           <FadeInView className="order-2 space-y-6 lg:order-1">
-            <Badge variant="secondary" className="px-4 py-2 text-sm">
-              {t("about.intro")}
+            <Badge
+              variant="secondary"
+              className="h-auto max-w-full whitespace-normal px-4 py-2 text-left text-sm"
+            >
+              <span className="min-w-0 text-balance">
+                <YearsText template={t.raw("about.intro") as string} />
+              </span>
             </Badge>
 
             <div className="space-y-4 text-base text-muted-foreground md:text-lg">

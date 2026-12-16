@@ -4,82 +4,15 @@ import { getTranslations } from "next-intl/server";
 import { Code2, Database, Smartphone, Cloud, Wrench } from "lucide-react";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { FadeInView } from "@/components/motion/FadeInView";
+import { skillGroups, type SkillGroupId } from "@/lib/career";
 
-const skillCategories = [
-  {
-    id: "frontend",
-    icon: Code2,
-    skills: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "JavaScript",
-      "Tailwind CSS",
-      "Zustand",
-      "Redux",
-      "GraphQL",
-      "HTML5",
-      "CSS3",
-    ],
-  },
-  {
-    id: "backend",
-    icon: Database,
-    skills: [
-      "Node.js",
-      "NestJS",
-      "Express",
-      "PostgreSQL",
-      "MongoDB",
-      "Prisma",
-      "TypeORM",
-      "REST APIs",
-      "GraphQL",
-      "Microservices",
-    ],
-  },
-  {
-    id: "mobile",
-    icon: Smartphone,
-    skills: [
-      "React Native",
-      "Expo",
-      "Maps Integration",
-      "Push Notifications",
-      "Firebase",
-      "iOS",
-      "Android",
-    ],
-  },
-  {
-    id: "devops",
-    icon: Cloud,
-    skills: [
-      "Docker",
-      "Kubernetes",
-      "AWS",
-      "GCP",
-      "Azure DevOps",
-      "CI/CD",
-      "GitHub Actions",
-      "Nginx",
-    ],
-  },
-  {
-    id: "tools",
-    icon: Wrench,
-    skills: [
-      "Git",
-      "GitHub",
-      "VS Code",
-      "Figma",
-      "Postman",
-      "Jira",
-      "Webpack",
-      "Vite",
-    ],
-  },
-] as const;
+const skillCategories: { id: SkillGroupId; icon: typeof Code2 }[] = [
+  { id: "frontend", icon: Code2 },
+  { id: "backend", icon: Database },
+  { id: "mobile", icon: Smartphone },
+  { id: "devops", icon: Cloud },
+  { id: "tools", icon: Wrench },
+];
 
 export async function SkillsSection() {
   const t = await getTranslations("Index");
@@ -110,7 +43,7 @@ export async function SkillsSection() {
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {category.skills.map((skill) => (
+                      {skillGroups[category.id].map((skill) => (
                         <Badge key={skill} variant="secondary">
                           {skill}
                         </Badge>

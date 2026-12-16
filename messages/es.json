@@ -17,36 +17,32 @@
         "hero": {
             "greeting": "Hola, soy",
             "name": "Douglas Pardim",
-            "title": "Desarrollador Fullstack Sénior",
-            "subtitle": "Especializado en React, React Native y Node.js",
-            "description": "Transformando ideas en aplicaciones web y móviles escalables y de alto rendimiento",
+            "title": "Desarrollador Fullstack",
+            "subtitle": "React, React Native y Node.js",
+            "description": "Aplicaciones web y móviles con React, Next.js, React Native y Node.js",
             "cta": {
                 "projects": "Ver Proyectos",
                 "contact": "Hablemos",
                 "cv": "Descargar CV"
             },
             "stats": {
-                "experience": "5+ Años",
-                "experienceLabel": "Experiencia",
-                "projects": "50+ Proyectos",
-                "projectsLabel": "Entregados",
-                "companies": "10+ Empresas",
-                "companiesLabel": "Atendidas"
+                "experience": "{years}+",
+                "experienceLabel": "Años de experiencia"
             }
         },
         "about": {
             "title": "Sobre Mí",
             "subtitle": "Entusiasta de la tecnología con pasión por soluciones innovadoras",
-            "intro": "Graduado en Informática por IFES y estudiante de Ciencias de la Computación en Estácio, con sólida experiencia en desarrollo Fullstack.",
-            "content1": "Soy Douglas Pardim, entusiasta de la tecnología con experiencia en desarrollo Fullstack. Busco desafíos para explorar nuevas tecnologías y mejorar habilidades.",
-            "content2": "Trabajo con React y React Native utilizando Redux, ContextAPI, Styled Components, Design System Components, Next.js e integración de APIs (GraphQL/REST).",
-            "content3": "En backend, tengo experiencia con Node.js, NestJS y Express.js, además de bases de datos SQL (MySQL, PostgreSQL, SQL Server) y NoSQL (MongoDB). Practico desarrollo ágil, pruebas unitarias y control de versiones con Git.",
+            "intro": "Formación técnica en IFES y grado en Ciencias de la Computación en Estácio, con más de {years} años de experiencia fullstack.",
+            "content1": "Soy Douglas Pardim, desarrollador fullstack. Creo aplicaciones web y móviles con React, Next.js, React Native y Node.js (NestJS y Express), incluidas integraciones REST y GraphQL.",
+            "content2": "Trabajo con arquitectura escalable, Atomic Design, componentización, CSS-in-JS, rendimiento y accesibilidad. En backend uso SQL (PostgreSQL, MySQL, SQL Server) y NoSQL (MongoDB), además de CI/CD, pruebas automatizadas y Git.",
+            "content3": "He participado en productos de alto rendimiento, integraciones complejas y CMS headless, junto a equipos multidisciplinarios en entornos ágiles.",
             "highlights": {
-                "title": "Competencias Principales",
-                "item1": "Next.js, React.js y React Native",
-                "item2": "Node.js, NestJS y Express.js",
-                "item3": "Desarrollo ágil (Scrum/Kanban)",
-                "item4": "Bases de datos SQL y NoSQL"
+                "title": "Competencias principales",
+                "item1": "Next.js, React y React Native",
+                "item2": "Node.js, NestJS y Express",
+                "item3": "Bases de datos SQL y NoSQL",
+                "item4": "Rendimiento, accesibilidad y CMS headless"
             }
         },
         "experience": {
@@ -56,40 +52,50 @@
                 "job1": {
                     "company": "Globalsys",
                     "position": "Desarrollador Fullstack",
-                    "period": "nov/2021 - presente",
+                    "period": "nov/2021 – actualidad",
                     "location": "Brasil",
-                    "description": "Actuación en el desarrollo de aplicaciones con React Native y mantenimiento de códigos React",
+                    "description": "Desarrollo de aplicaciones web y móviles con React, Next.js, TypeScript y React Native, con foco en rendimiento y escalabilidad.",
                     "achievements": [
-                        "Liderazgo técnico en equipos web y móvil",
-                        "Garantía de soluciones robustas y de alta calidad",
-                        "Desarrollo de aplicaciones React Native",
-                        "Mantenimiento y optimización de códigos React"
+                        "Integraciones REST y GraphQL, incluido Strapi y otros CMS headless",
+                        "Atomic Design, SEO y métricas de rendimiento",
+                        "Colaboración con equipos multidisciplinarios",
+                        "Entrega web y móvil con foco en escalabilidad"
                     ]
                 },
                 "job2": {
                     "company": "Mil Sênior Lab",
                     "position": "Desarrollador",
-                    "period": "ene/2021 - may/2023",
+                    "period": "ene/2021 – may/2023",
                     "location": "Brasil",
-                    "description": "Desarrollo con Node.js, React y React Native",
+                    "description": "Desarrollo con Node.js, React y React Native para mejorar la experiencia interna y externa.",
                     "achievements": [
-                        "Priorización de plazos y calidad",
-                        "Mantenimiento de código limpio y escalable",
-                        "Colaboración efectiva entre equipos",
-                        "Desarrollo fullstack con Node.js y React"
+                        "Entregas en plazo, con código organizado y escalable",
+                        "Más colaboración en el equipo",
+                        "Mejoras continuas en el proceso de desarrollo"
                     ]
                 },
                 "job3": {
                     "company": "EDP Brasil",
-                    "position": "Becario",
-                    "period": "abr/2019 - ene/2021",
+                    "position": "Pasante",
+                    "period": "abr/2019 – ene/2021",
+                    "description": "Atención de demandas internas, con automatización y migración de VBA a Python.",
                     "location": "Brasil",
-                    "description": "Atención de demandas internas y automatización de sistemas",
                     "achievements": [
-                        "Automatización de sistemas y migración de VBA a Python",
-                        "Integración de sistemas con SAP",
+                        "Integración de sistemas con el módulo de scripts de SAP",
                         "Desarrollo de sistemas con Node.js",
-                        "Atención de demandas internas de la empresa"
+                        "Automatización y migración de VBA a Python"
+                    ]
+                },
+                "job4": {
+                    "company": "Brasigran Granitos e Mineração Corcovado Granitos",
+                    "position": "Pasante",
+                    "period": "mar/2013 – abr/2014",
+                    "location": "Brasil",
+                    "description": "Mantenimiento de computadoras, administración de usuarios en la red y soporte a usuarios.",
+                    "achievements": [
+                        "Mantenimiento de computadoras",
+                        "Administración de usuarios en la red",
+                        "Soporte a usuarios internos"
                     ]
                 }
             },
@@ -124,44 +130,68 @@
         "education": {
             "title": "Educación y Certificaciones",
             "subtitle": "El aprendizaje continuo es fundamental",
-            "degree": {
-                "title": "Ciencias de la Computación",
-                "institution": "Estácio",
-                "period": "2020 - 2025",
-                "description": "Formación en desarrollo de software, algoritmos e ingeniería de sistemas"
+            "degrees": {
+                "cs": {
+                    "title": "Ciencias de la Computación",
+                    "institution": "Estácio",
+                    "period": "ene/2020 – ene/2025",
+                    "description": "Grado en Ciencias de la Computación, Tecnología de la Información."
+                },
+                "fullstack": {
+                    "title": "Desarrollo Full Stack",
+                    "institution": "Gama Academy",
+                    "period": "mar/2020 – oct/2020",
+                    "description": "Programación y desarrollo full stack."
+                },
+                "technical": {
+                    "title": "Técnico en Informática",
+                    "institution": "IFES — Instituto Federal do Espírito Santo",
+                    "period": "ene/2018 – dic/2019",
+                    "description": "Programa técnico en tecnología de la información y software."
+                }
             },
             "certifications": {
                 "title": "Certificaciones",
                 "cert1": {
-                    "name": "Computación en la Nube",
-                    "issuer": "AWS Discovery Day",
-                    "year": "2023"
+                    "name": "Computación en la nube",
+                    "issuer": "AWS Discovery Day"
                 },
                 "cert2": {
-                    "name": "Certificado en Node.js",
-                    "issuer": "OpenJS Foundation",
-                    "year": "2022"
+                    "name": "Certificado en Node.js"
                 },
                 "cert3": {
-                    "name": "Rendimiento Web con JavaScript",
-                    "issuer": "Alura",
-                    "year": "2022"
+                    "name": "Rendimiento web con JavaScript"
                 },
                 "cert4": {
                     "name": "Aceleración Global Dev #2",
-                    "issuer": "Avanade",
-                    "year": "2021"
+                    "issuer": "Avanade"
                 },
                 "cert5": {
-                    "name": "Desarrollo de Aplicaciones con .NET",
-                    "issuer": "Microsoft",
-                    "year": "2021"
+                    "name": "Desarrollo de aplicaciones con .NET"
                 }
             }
         },
         "projects": {
-            "title": "Proyectos Destacados",
-            "subtitle": "Algunos trabajos de los que estoy orgulloso",
+            "title": "Proyectos",
+            "subtitle": "Trabajo personal y empresas en las que contribuí",
+            "tabs": {
+                "personal": "Proyectos personales",
+                "companies": "Empresas"
+            },
+            "companies": {
+                "globalsys": {
+                    "name": "Globalsys",
+                    "summary": "Aplicaciones web y móviles con React, Next.js, TypeScript y React Native, incluidas integraciones REST/GraphQL y CMS headless."
+                },
+                "mil-senior": {
+                    "name": "Mil Sênior Lab",
+                    "summary": "Desarrollo con Node.js, React y React Native para experiencias internas y externas."
+                },
+                "edp": {
+                    "name": "EDP Brasil",
+                    "summary": "Sistemas internos, automatización e integraciones durante la pasantía técnica."
+                }
+            },
             "projects-infos": {
                 "app-ideas": {
                     "name": "APP IDEAS",
@@ -213,17 +243,25 @@
             "readyDescription": "Contáctame a través del email o redes sociales. ¡Hablemos sobre cómo puedo ayudar con tu proyecto!"
         },
         "footer": {
-            "rights": "© 2026 Douglas Pardim. Todos los derechos reservados.",
+            "rights": "© {year} Douglas Pardim. Todos los derechos reservados.",
             "built": "Desarrollado con",
             "and": "y",
             "madeWith": "Next.js, React y Tailwind CSS"
         },
+        "cv": {
+            "summaryTitle": "Resumen",
+            "experienceTitle": "Experiencia",
+            "educationTitle": "Formación",
+            "skillsTitle": "Competencias",
+            "certificationsTitle": "Certificaciones",
+            "summary": "Desarrollador fullstack con formación técnica en IFES y grado en Ciencias de la Computación en Estácio. Más de {years} años en aplicaciones web y móviles con React, Next.js, React Native y Node.js (NestJS/Express), incluidas integraciones REST y GraphQL, CMS headless, bases SQL y NoSQL, CI/CD y pruebas automatizadas."
+        },
         "switchToLightMode": "Modo Claro",
         "switchToDarkMode": "Modo Oscuro",
         "seo": {
-            "title": "Douglas Pardim - Desarrollador Fullstack Sénior",
+            "title": "Douglas Pardim - Desarrollador Fullstack",
             "titleTemplate": "%s | Douglas Pardim",
-            "description": "Desarrollador Fullstack especializado en React, React Native y Node.js. Más de 5 años de experiencia creando aplicaciones web y móviles escalables y de alto rendimiento.",
+            "description": "Desarrollador fullstack especializado en React, React Native y Node.js. Más de {years} años creando aplicaciones web y móviles escalables.",
             "author": "Douglas Pardim",
             "siteName": "Douglas Pardim - Desarrollador Fullstack",
             "keywords": [
@@ -244,16 +282,16 @@
                 "Desarrollador"
             ],
             "openGraph": {
-                "title": "Douglas Pardim - Desarrollador Fullstack Sénior",
-                "description": "Desarrollador Fullstack competente en React, Node.js y React Native. Creo interfaces intuitivas usando Tailwind CSS y TypeScript. Experto en Next.js y NestJS para aplicaciones escalables.",
+                "title": "Douglas Pardim - Desarrollador Fullstack",
+                "description": "Desarrollador fullstack en React, Node.js y React Native. Más de {years} años creando aplicaciones web y móviles con Next.js y NestJS.",
                 "type": "website",
                 "locale": "es_ES",
                 "siteName": "Portafolio Douglas Pardim"
             },
             "twitter": {
                 "card": "summary_large_image",
-                "title": "Douglas Pardim - Desarrollador Fullstack Sénior",
-                "description": "Desarrollador Fullstack especializado en React, React Native y Node.js. Creando aplicaciones web y móviles de alto rendimiento.",
+                "title": "Douglas Pardim - Desarrollador Fullstack",
+                "description": "Desarrollador fullstack especializado en React, React Native y Node.js. Más de {years} años creando aplicaciones web y móviles.",
                 "creator": "@douglaspardim",
                 "site": "@douglaspardim"
             }

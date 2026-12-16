@@ -7,7 +7,21 @@ test.describe("performance", () => {
     await page.goto("/en/", { waitUntil: "domcontentloaded" });
 
     await expect(page.getByRole("status")).toHaveCount(0);
+    await expect(page.getByText(/loading/i)).toHaveCount(0);
     await expect(page.locator("#home h1")).toBeVisible();
+  });
+
+  test("hero text is in the static html before javascript", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("/en/");
+
+    await expect(page.locator("#home h1")).toBeVisible();
+    await expect(page.locator("#home h1")).toContainText(/Fullstack Developer/i);
+    await expect(page.getByText(/loading/i)).toHaveCount(0);
+    await context.close();
   });
 
   test("meets conservative navigation timing budgets", async ({ page }) => {

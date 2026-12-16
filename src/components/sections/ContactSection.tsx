@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { cvFileName, cvPath } from "@/lib/career";
 import { Mail, Download, ArrowRight } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons/brand";
 import { SectionHeader } from "@/components/sections/SectionHeader";
@@ -9,6 +10,7 @@ import { FadeInView } from "@/components/motion/FadeInView";
 
 export async function ContactSection() {
   const t = await getTranslations("Index");
+  const locale = await getLocale();
 
   const contactLinks = [
     {
@@ -93,23 +95,23 @@ export async function ContactSection() {
                   <p className="mx-auto max-w-xl text-muted-foreground">
                     {t("contact.readyDescription")}
                   </p>
-                  <div className="flex flex-wrap justify-center gap-4 pt-4">
-                    <a href={`mailto:${siteConfig.email}`}>
-                      <Button size="lg" className="font-semibold shadow-xl">
+                  <div className="flex flex-col items-stretch justify-center gap-3 pt-4 sm:flex-row sm:flex-wrap">
+                    <a href={`mailto:${siteConfig.email}`} className="w-full sm:w-auto">
+                      <Button size="lg" className="w-full font-semibold shadow-xl sm:w-auto">
                         <Mail className="mr-2 h-5 w-5" />
                         {t("contact.cta.email")}
                         <ArrowRight className="ml-2 h-5 w-5" />
                       </Button>
                     </a>
                     <a
-                      href={siteConfig.links.cv}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={cvPath(locale)}
+                      download={cvFileName(locale)}
+                      className="w-full sm:w-auto"
                     >
                       <Button
                         size="lg"
                         variant="outline"
-                        className="font-semibold"
+                        className="w-full font-semibold sm:w-auto"
                       >
                         <Download className="mr-2 h-5 w-5" />
                         {t("contact.cta.cv")}

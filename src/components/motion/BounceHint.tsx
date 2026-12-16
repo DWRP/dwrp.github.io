@@ -12,12 +12,7 @@ export function BounceHint({ children, className }: BounceHintProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
-    <motion.div
-      className={className}
-      initial={prefersReducedMotion ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: prefersReducedMotion ? 0 : 1.1, duration: 0.4 }}
-    >
+    <motion.div className={className} initial={false} animate={{ opacity: 1 }}>
       <motion.span
         className="inline-flex"
         animate={prefersReducedMotion ? undefined : { y: [0, 8, 0] }}

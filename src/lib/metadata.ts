@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { Locale, locales } from "@/locales";
+import { fillTemplate, getCopyrightYear, getYearsOfExperience } from "@/lib/career";
 import { siteConfig } from "@/lib/siteConfig";
 
 interface SeoMessages {
@@ -36,50 +37,55 @@ const localeCopy: Record<
     home: string;
     websiteDescription: string;
     computerScience: string;
+    fullStack: string;
     informatics: string;
     inLanguage: string;
   }
 > = {
   en: {
-    jobTitle: "Senior Fullstack Developer",
+    jobTitle: "Fullstack Developer",
     description:
-      "Senior Fullstack Developer specialized in React, React Native, and Node.js with over 5 years of experience.",
+      "Fullstack developer specialized in React, React Native, and Node.js with {years}+ years of experience.",
     home: "Home",
     websiteDescription:
       "Portfolio and professional information of Douglas Pardim, Fullstack Developer",
     computerScience: "Computer Science",
+    fullStack: "Full Stack Development",
     informatics: "Informatics",
     inLanguage: "en-US",
   },
   "pt-BR": {
-    jobTitle: "Desenvolvedor Fullstack Sênior",
+    jobTitle: "Desenvolvedor Fullstack",
     description:
-      "Desenvolvedor Fullstack especializado em React, React Native e Node.js com mais de 5 anos de experiência.",
+      "Desenvolvedor fullstack especializado em React, React Native e Node.js com mais de {years} anos de experiência.",
     home: "Início",
     websiteDescription:
       "Portfolio e informações profissionais de Douglas Pardim, Desenvolvedor Fullstack",
-    computerScience: "Ciências da Computação",
+    computerScience: "Ciência da Computação",
+    fullStack: "Desenvolvimento Full Stack",
     informatics: "Informática",
     inLanguage: "pt-BR",
   },
   es: {
-    jobTitle: "Desarrollador Fullstack Sénior",
+    jobTitle: "Desarrollador Fullstack",
     description:
-      "Desarrollador Fullstack especializado en React, React Native y Node.js con más de 5 años de experiencia.",
+      "Desarrollador fullstack especializado en React, React Native y Node.js con más de {years} años de experiencia.",
     home: "Inicio",
     websiteDescription:
       "Portafolio e información profesional de Douglas Pardim, Desarrollador Fullstack",
     computerScience: "Ciencias de la Computación",
+    fullStack: "Desarrollo Full Stack",
     informatics: "Informática",
     inLanguage: "es-ES",
   },
   "zh-CN": {
-    jobTitle: "高级全栈开发工程师",
+    jobTitle: "全栈开发工程师",
     description:
-      "专注于 React、React Native 和 Node.js 的高级全栈开发工程师，拥有超过 5 年经验。",
+      "专注于 React、React Native 和 Node.js 的全栈开发工程师，拥有超过 {years} 年经验。",
     home: "首页",
     websiteDescription: "Douglas Pardim 的作品集与职业信息，全栈开发工程师",
     computerScience: "计算机科学",
+    fullStack: "全栈开发",
     informatics: "信息技术",
     inLanguage: "zh-CN",
   },
@@ -115,7 +121,7 @@ export async function generateSeoMetadata(
       default: seo.title,
       template: seo.titleTemplate,
     },
-    description: seo.description,
+    description: fillTemplate(seo.description, { years: getYearsOfExperience() }),
     keywords: seo.keywords,
     authors: [{ name: seo.author }],
     creator: seo.author,
@@ -149,7 +155,9 @@ export async function generateSeoMetadata(
               : ["en_US", "pt_BR", "es_ES"],
       url,
       title: seo.openGraph.title,
-      description: seo.openGraph.description,
+      description: fillTemplate(seo.openGraph.description, {
+        years: getYearsOfExperience(),
+      }),
       siteName: seo.openGraph.siteName,
       images: DEFAULT_IMAGES.map((imageUrl) => ({
         url: imageUrl,
@@ -161,7 +169,9 @@ export async function generateSeoMetadata(
     twitter: {
       card: "summary_large_image",
       title: seo.twitter.title,
-      description: seo.twitter.description,
+      description: fillTemplate(seo.twitter.description, {
+        years: getYearsOfExperience(),
+      }),
       creator: seo.twitter.creator,
       site: seo.twitter.site,
       images: DEFAULT_IMAGES,
@@ -179,7 +189,9 @@ export function generatePersonJsonLd(locale: Locale = "en") {
     givenName: "Douglas",
     familyName: "Pardim",
     jobTitle: copy.jobTitle,
-    description: copy.description,
+    description: fillTemplate(copy.description, {
+      years: getYearsOfExperience(),
+    }),
     url: localeUrl(locale),
     image: DEFAULT_IMAGES[0],
     email: `mailto:${siteConfig.email}`,
@@ -197,6 +209,7 @@ export function generatePersonJsonLd(locale: Locale = "en") {
       "Node.js",
       "Next.js",
       "NestJS",
+      "Strapi",
       "TypeScript",
       "JavaScript",
       "Tailwind CSS",
@@ -215,6 +228,11 @@ export function generatePersonJsonLd(locale: Locale = "en") {
         "@type": "EducationalOrganization",
         name: "Estácio",
         course: copy.computerScience,
+      },
+      {
+        "@type": "EducationalOrganization",
+        name: "Gama Academy",
+        course: copy.fullStack,
       },
       {
         "@type": "EducationalOrganization",
@@ -265,7 +283,7 @@ export function generateWebsiteJsonLd(locale: Locale = "en") {
       name: siteConfig.name,
     },
     inLanguage: copy.inLanguage,
-    copyrightYear: 2026,
+    copyrightYear: getCopyrightYear(),
     copyrightHolder: {
       "@type": "Person",
       name: siteConfig.name,

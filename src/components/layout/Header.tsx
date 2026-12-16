@@ -15,6 +15,7 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useActiveNav } from "@/components/providers/ActiveNavProvider";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { LOCALE_STORAGE_KEY } from "@/lib/localeRedirect";
 import { siteConfig } from "@/lib/siteConfig";
 
 
@@ -39,6 +40,14 @@ export default function Header() {
 
   const closeMenu = () => setIsMenuOpen(false);
   const toggleMenu = () => setIsMenuOpen((open) => !open);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+    } catch {
+      // ignore
+    }
+  }, [locale]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -66,6 +75,11 @@ export default function Header() {
   // Hard navigation keeps locale switching reliable on static hosts (GitHub Pages).
   const changeLanguage = (nextLocale: Locale) => {
     if (nextLocale === locale) return;
+    try {
+      localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
+    } catch {
+      // ignore
+    }
     const hash = window.location.hash;
     const nextUrl = new URL(`/${nextLocale}/${hash}`, window.location.origin);
     window.location.assign(nextUrl.href);
@@ -76,26 +90,26 @@ export default function Header() {
       {isMenuOpen && (
         <button
           type="button"
-          className="fixed inset-0 z-[90] bg-black/50 md:hidden"
+          className="fixed inset-0 z-[90] bg-black/50 lg:hidden"
           aria-label="Close menu"
           onClick={closeMenu}
         />
       )}
 
-      <header className="fixed z-50 flex h-14 w-full items-center justify-between border-b border-border/80 bg-background/90 px-4 backdrop-blur-md lg:px-6">
+      <header className="fixed z-50 flex h-14 w-full items-center justify-between gap-2 border-b border-border/80 bg-background/90 px-3 backdrop-blur-md sm:px-4 lg:px-6">
         <a
           className="flex items-center"
           href="#home"
           onClick={() => updateActiveLink()}
         >
           <Image src="/dwrp.svg" alt="" width={40} height={40} aria-hidden />
-          <span className="font-display ml-2 font-bold tracking-tight">
+          <span className="font-display ml-2 hidden font-bold tracking-tight xl:inline">
             {siteConfig.name}
           </span>
         </a>
 
         <nav
-          className="ml-auto hidden gap-4 sm:gap-6 md:flex"
+          className="ml-auto hidden gap-4 lg:flex xl:gap-6"
           aria-label="Primary"
         >
           {NAV_LINKS.map((link) => (
@@ -110,13 +124,14 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 md:ml-4 md:gap-4">
+        <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2 lg:ml-4">
           <Select
+            key={locale}
             value={locale}
             onValueChange={(value) => changeLanguage(value as Locale)}
           >
             <SelectTrigger
-              className="w-[100px] md:w-[120px]"
+              className="w-[7.25rem] sm:w-32"
               aria-label="Language"
             >
               <SelectValue placeholder="Language" />
@@ -147,7 +162,7 @@ export default function Header() {
             ref={menuButtonRef}
             variant="ghost"
             size="icon"
-            className="flex items-center justify-center md:hidden"
+            className="flex items-center justify-center lg:hidden"
             onClick={toggleMenu}
             aria-expanded={isMenuOpen}
             aria-controls={menuId}
@@ -167,7 +182,7 @@ export default function Header() {
           aria-modal="true"
           aria-label="Mobile navigation"
           hidden={!isMenuOpen}
-          className={`fixed top-0 right-0 z-[100] h-full w-64 transform bg-background shadow-lg transition-transform duration-300 ease-in-out md:hidden ${
+          className={`fixed top-0 right-0 z-[100] h-full w-[min(16rem,85vw)] transform overflow-y-auto bg-background shadow-lg transition-transform duration-300 ease-in-out lg:hidden ${
             isMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >

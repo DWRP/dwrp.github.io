@@ -65,9 +65,9 @@ export function ExperienceJobs({
                       <h3 className="font-display mb-2 text-xl font-bold md:text-2xl">
                         {job.position}
                       </h3>
-                      <div className="mb-2 flex items-center gap-2 font-semibold text-primary">
-                        <Briefcase className="h-4 w-4" />
-                        <span>{job.company}</span>
+                      <div className="mb-2 flex items-start gap-2 font-semibold text-primary">
+                        <Briefcase className="mt-1 h-4 w-4 shrink-0" />
+                        <span className="break-words">{job.company}</span>
                       </div>
                     </div>
                     <div className="flex flex-col gap-2">
@@ -82,7 +82,7 @@ export function ExperienceJobs({
                     </div>
                   </div>
 
-                  <p className="mb-4 text-muted-foreground">{job.description}</p>
+                  <p className="mb-4 text-pretty text-muted-foreground">{job.description}</p>
 
                   <div id={regionId} hidden={!isExpanded}>
                     {isExpanded && (

@@ -17,36 +17,32 @@
         "hero": {
             "greeting": "你好，我是",
             "name": "Douglas Pardim",
-            "title": "高级全栈开发工程师",
-            "subtitle": "专注于 React、React Native 和 Node.js",
-            "description": "将创意转化为可扩展的高性能 Web 和移动应用程序",
+            "title": "全栈开发工程师",
+            "subtitle": "React、React Native 与 Node.js",
+            "description": "使用 React、Next.js、React Native 和 Node.js 构建 Web 与移动应用",
             "cta": {
                 "projects": "查看项目",
                 "contact": "联系我",
                 "cv": "下载简历"
             },
             "stats": {
-                "experience": "5+ 年",
-                "experienceLabel": "经验",
-                "projects": "50+ 项目",
-                "projectsLabel": "已交付",
-                "companies": "10+ 公司",
-                "companiesLabel": "服务过"
+                "experience": "{years}+",
+                "experienceLabel": "年经验"
             }
         },
         "about": {
             "title": "关于我",
             "subtitle": "热衷于创新解决方案的技术爱好者",
-            "intro": "毕业于 IFES 信息技术专业，正在 Estácio 攻读计算机科学学位，拥有扎实的全栈开发经验。",
-            "content1": "我是 Douglas Pardim，一名拥有全栈开发经验的技术爱好者。我寻求挑战，探索新技术并提升技能。",
-            "content2": "我使用 React 和 React Native 工作，运用 Redux、ContextAPI、Styled Components、设计系统组件、Next.js 以及 API 集成（GraphQL/REST）。",
-            "content3": "在后端方面，我拥有 Node.js、NestJS 和 Express.js 的经验，以及 SQL 数据库（MySQL、PostgreSQL、SQL Server）和 NoSQL（MongoDB）。我实践敏捷开发、单元测试以及使用 Git 进行版本控制。",
+            "intro": "拥有 IFES 信息技术学历和 Estácio 计算机科学学位，全栈开发经验超过 {years} 年。",
+            "content1": "我是 Douglas Pardim，全栈开发工程师。我使用 React、Next.js、React Native 和 Node.js（NestJS 与 Express）构建 Web 和移动应用，并完成 REST 与 GraphQL 集成。",
+            "content2": "我关注可扩展架构、Atomic Design、组件化、CSS-in-JS、性能和可访问性。后端使用 SQL（PostgreSQL、MySQL、SQL Server）和 NoSQL（MongoDB），以及 CI/CD、自动化测试和 Git。",
+            "content3": "我参与过高性能产品、复杂集成和 Headless CMS，并与跨职能团队在敏捷环境中协作。",
             "highlights": {
                 "title": "核心能力",
-                "item1": "Next.js、React.js 和 React Native",
-                "item2": "Node.js、NestJS 和 Express.js",
-                "item3": "敏捷开发（Scrum/Kanban）",
-                "item4": "SQL 和 NoSQL 数据库"
+                "item1": "Next.js、React 和 React Native",
+                "item2": "Node.js、NestJS 和 Express",
+                "item3": "SQL 与 NoSQL 数据库",
+                "item4": "性能、可访问性与 Headless CMS"
             }
         },
         "experience": {
@@ -56,40 +52,50 @@
                 "job1": {
                     "company": "Globalsys",
                     "position": "全栈开发工程师",
-                    "period": "2021年11月 - 至今",
+                    "period": "2021年11月 – 至今",
                     "location": "巴西圣埃斯皮里图州",
-                    "description": "使用 React Native 进行应用程序开发和 React 代码维护",
+                    "description": "使用 React、Next.js、TypeScript 和 React Native 开发 Web 与移动应用，关注性能和可扩展性。",
                     "achievements": [
-                        "在 Web 和移动团队中担任技术领导",
-                        "确保提供稳健和高质量的解决方案",
-                        "React Native 应用程序开发",
-                        "React 代码维护和优化"
+                        "REST 与 GraphQL 集成，包括 Strapi 及其他 Headless CMS",
+                        "Atomic Design、SEO 与性能指标优化",
+                        "与跨职能团队协作",
+                        "以可扩展性为重点的 Web 与移动交付"
                     ]
                 },
                 "job2": {
                     "company": "Mil Sênior Lab",
                     "position": "开发工程师",
-                    "period": "2021年1月 - 2023年5月",
+                    "period": "2021年1月 – 2023年5月",
                     "location": "巴西",
-                    "description": "使用 Node.js、React 和 React Native 进行开发",
+                    "description": "使用 Node.js、React 和 React Native 改进内部与外部体验。",
                     "achievements": [
-                        "优先考虑截止日期和质量",
-                        "维护干净且可扩展的代码",
-                        "团队之间有效协作",
-                        "使用 Node.js 和 React 进行全栈开发"
+                        "按期交付，代码清晰且可扩展",
+                        "加强团队协作",
+                        "持续改进开发流程"
                     ]
                 },
                 "job3": {
                     "company": "EDP Brasil",
                     "position": "实习生",
-                    "period": "2019年4月 - 2021年1月",
+                    "period": "2019年4月 – 2021年1月",
                     "location": "巴西维多利亚/ES",
-                    "description": "处理内部需求和系统自动化",
+                    "description": "处理内部需求，完成系统自动化并将 VBA 迁移到 Python。",
                     "achievements": [
-                        "系统自动化和 VBA 到 Python 的迁移",
-                        "与 SAP 的系统集成",
-                        "使用 Node.js 进行系统开发",
-                        "处理公司内部需求"
+                        "将系统接入 SAP 脚本模块",
+                        "使用 Node.js 开发内部系统",
+                        "自动化以及 VBA 到 Python 的迁移"
+                    ]
+                },
+                "job4": {
+                    "company": "Brasigran Granitos e Mineração Corcovado Granitos",
+                    "position": "实习生",
+                    "period": "2013年3月 – 2014年4月",
+                    "location": "巴西塞拉/ES",
+                    "description": "计算机维护、网络用户管理和用户支持。",
+                    "achievements": [
+                        "计算机维护",
+                        "网络用户管理",
+                        "内部用户支持"
                     ]
                 }
             },
@@ -124,44 +130,68 @@
         "education": {
             "title": "教育和认证",
             "subtitle": "持续学习至关重要",
-            "degree": {
-                "title": "计算机科学",
-                "institution": "Estácio",
-                "period": "2020 - 2025",
-                "description": "软件开发、算法和系统工程方面的培训"
+            "degrees": {
+                "cs": {
+                    "title": "计算机科学",
+                    "institution": "Estácio",
+                    "period": "2020年1月 – 2025年1月",
+                    "description": "计算机科学学士，信息技术方向。"
+                },
+                "fullstack": {
+                    "title": "全栈开发",
+                    "institution": "Gama Academy",
+                    "period": "2020年3月 – 2020年10月",
+                    "description": "计算机编程与全栈开发。"
+                },
+                "technical": {
+                    "title": "信息技术",
+                    "institution": "IFES — Instituto Federal do Espírito Santo",
+                    "period": "2018年1月 – 2019年12月",
+                    "description": "信息技术与软件方向的技术课程。"
+                }
             },
             "certifications": {
                 "title": "认证",
                 "cert1": {
                     "name": "云计算",
-                    "issuer": "AWS Discovery Day",
-                    "year": "2023"
+                    "issuer": "AWS Discovery Day"
                 },
                 "cert2": {
-                    "name": "Node.js 证书",
-                    "issuer": "OpenJS Foundation",
-                    "year": "2022"
+                    "name": "Node.js 证书"
                 },
                 "cert3": {
-                    "name": "使用 JavaScript 的 Web 性能",
-                    "issuer": "Alura",
-                    "year": "2022"
+                    "name": "JavaScript Web 性能"
                 },
                 "cert4": {
                     "name": "全球开发加速 #2",
-                    "issuer": "Avanade",
-                    "year": "2021"
+                    "issuer": "Avanade"
                 },
                 "cert5": {
-                    "name": ".NET 应用程序开发",
-                    "issuer": "Microsoft",
-                    "year": "2021"
+                    "name": ".NET 应用开发"
                 }
             }
         },
         "projects": {
-            "title": "精选项目",
-            "subtitle": "一些我引以为豪的作品",
+            "title": "项目",
+            "subtitle": "个人作品以及我参与过的公司",
+            "tabs": {
+                "personal": "个人项目",
+                "companies": "服务过的公司"
+            },
+            "companies": {
+                "globalsys": {
+                    "name": "Globalsys",
+                    "summary": "使用 React、Next.js、TypeScript 和 React Native 开发 Web 与移动应用，包括 REST/GraphQL 集成和 Headless CMS。"
+                },
+                "mil-senior": {
+                    "name": "Mil Sênior Lab",
+                    "summary": "使用 Node.js、React 和 React Native 改进内部与外部产品体验。"
+                },
+                "edp": {
+                    "name": "EDP Brasil",
+                    "summary": "技术实习期间的内部系统、自动化与集成。"
+                }
+            },
             "projects-infos": {
                 "app-ideas": {
                     "name": "APP IDEAS",
@@ -213,17 +243,25 @@
             "readyDescription": "通过邮件或社交媒体联系我。让我们谈谈我如何帮助您的项目！"
         },
         "footer": {
-            "rights": "© 2026 Douglas Pardim。保留所有权利。",
+            "rights": "© {year} Douglas Pardim。保留所有权利。",
             "built": "使用以下技术构建",
             "and": "和",
             "madeWith": "Next.js、React 和 Tailwind CSS"
         },
+        "cv": {
+            "summaryTitle": "简介",
+            "experienceTitle": "工作经历",
+            "educationTitle": "教育背景",
+            "skillsTitle": "技能",
+            "certificationsTitle": "认证",
+            "summary": "全栈开发工程师，拥有 IFES 信息技术学历和 Estácio 计算机科学学位。超过 {years} 年使用 React、Next.js、React Native 和 Node.js（NestJS/Express）构建 Web 与移动应用，包括 REST 与 GraphQL 集成、Headless CMS、SQL 与 NoSQL、CI/CD 和自动化测试。"
+        },
         "switchToLightMode": "浅色模式",
         "switchToDarkMode": "深色模式",
         "seo": {
-            "title": "Douglas Pardim - 高级全栈开发工程师",
+            "title": "Douglas Pardim - 全栈开发工程师",
             "titleTemplate": "%s | Douglas Pardim",
-            "description": "专注于 React、React Native 和 Node.js 的高级全栈开发工程师。拥有超过 5 年构建可扩展高性能 Web 和移动应用程序的经验。",
+            "description": "专注于 React、React Native 和 Node.js 的全栈开发工程师。拥有超过 {years} 年构建可扩展 Web 和移动应用的经验。",
             "author": "Douglas Pardim",
             "siteName": "Douglas Pardim - 全栈开发工程师",
             "keywords": [
@@ -244,16 +282,16 @@
                 "塞拉 ES 开发工程师"
             ],
             "openGraph": {
-                "title": "Douglas Pardim - 高级全栈开发工程师",
-                "description": "精通 React、Node.js 和 React Native 的全栈开发工程师。使用 Tailwind CSS 和 TypeScript 创建直观的界面。擅长使用 Next.js 和 NestJS 构建可扩展的应用程序。",
+                "title": "Douglas Pardim - 全栈开发工程师",
+                "description": "使用 React、Node.js 和 React Native 的全栈开发工程师。超过 {years} 年使用 Next.js 和 NestJS 构建 Web 与移动应用。",
                 "type": "website",
                 "locale": "zh_CN",
                 "siteName": "Douglas Pardim 作品集"
             },
             "twitter": {
                 "card": "summary_large_image",
-                "title": "Douglas Pardim - 高级全栈开发工程师",
-                "description": "专注于 React、React Native 和 Node.js 的高级全栈开发工程师。构建高性能的 Web 和移动应用程序。",
+                "title": "Douglas Pardim - 全栈开发工程师",
+                "description": "专注于 React、React Native 和 Node.js 的全栈开发工程师。超过 {years} 年构建 Web 与移动应用。",
                 "creator": "@douglaspardim",
                 "site": "@douglaspardim"
             }
