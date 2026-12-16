@@ -6,8 +6,11 @@
 [![CI/CD](https://github.com/dwrp/dwrp.github.io/actions/workflows/main.yml/badge.svg)](https://github.com/dwrp/dwrp.github.io/actions)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
+[![pnpm](https://img.shields.io/badge/pnpm-12-yellow)](https://pnpm.io/)
 
 > 🌍 **语言**: [English](../README.md) | [Português](./README-pt-BR.md) | [Español](./README-es.md) | **中文**
+>
+> 📚 **文档**: [结构](./project-structure.md) | [SDD](./sdd.md) | [Specs](./specs/) | [Changelog](./CHANGELOG.md) | [AGENTS](../AGENTS.md)
 
 欢迎来到我的个人网站！此仓库包含我的专业作品集的源代码，我在这里展示我的职业历程、掌握的技术、开发的项目以及联系信息。
 
@@ -28,11 +31,12 @@
 
 ### 核心
 - **[Next.js 16](https://nextjs.org/)** - 静态导出的 React 框架
-- **[React 19.2](https://react.dev/)** - 用于构建用户界面的 JavaScript 库
+- **[React 19](https://react.dev/)** - 用于构建用户界面的 JavaScript 库
 - **[TypeScript](https://www.typescriptlang.org/)** - JavaScript 的类型化超集
+- **[pnpm](https://pnpm.io/)** - 项目包管理器
 
 ### UI/UX
-- **[Tailwind CSS](https://tailwindcss.com/)** - 实用优先的 CSS 框架
+- **[Tailwind CSS 4](https://tailwindcss.com/)** - 实用优先的 CSS 框架（PostCSS / CSS）
 - **[Shadcn UI](https://ui.shadcn.com/)** - 可重用的 UI 组件库
 - **[Framer Motion](https://www.framer.com/motion/)** - React 动画库
 - **[Lucide Icons](https://lucide.dev/)** - 现代图标库
@@ -74,14 +78,14 @@
 
 本地化路由在 `src/app/[locale]/`，i18n 在 `src/i18n/`，页面区块在 `src/components/sections/`，测试在 `e2e/`。
 
-完整结构见 [project-structure.md](./project-structure.md)。
+详情见 [project-structure.md](./project-structure.md)。行为规格：[specs/](./specs/)。变更流程：[sdd.md](./sdd.md)。
 
 ## 🔧 如何使用
 
 ### 先决条件
 
 - Node.js 22+
-- [pnpm](https://pnpm.io/)
+- pnpm 12+（Corepack 或全局安装）
 
 ### 安装
 
@@ -95,7 +99,7 @@ pnpm install
 
 ```bash
 pnpm dev
-# http://localhost:3000
+# http://localhost:3000/en/
 ```
 
 ### 生产构建
@@ -122,12 +126,12 @@ pnpm test:e2e
 
 项目支持 4 种语言：
 
-- 🇧🇷 **巴西葡萄牙语**（pt-BR）- 默认语言
-- 🇺🇸 **英语**（en）
+- 🇺🇸 **英语**（en）— 代码默认（`defaultLocale`）
+- 🇧🇷 **巴西葡萄牙语**（pt-BR）
 - 🇪🇸 **西班牙语**（es）
 - 🇨🇳 **简体中文**（zh-CN）
 
-翻译通过 `messages/` 文件夹中的 JSON 文件管理。用户选择的语言存储在 localStorage 中，以在会话之间持久化。
+翻译位于 `messages/`。每种语言有自己的 URL（`/en/`、`/pt-BR/`、`/es/`、`/zh-CN/`）。首次访问时，`/` 使用已保存的语言或浏览器语言。
 
 ## 🎨 自定义
 
@@ -204,5 +208,5 @@ pnpm test:e2e
 
 **用 ❤️ 构建，作者 Douglas Pardim**
 
-*最后更新：2025年1月*
+*最后更新：2026年11月*
 

@@ -6,8 +6,11 @@
 [![CI/CD](https://github.com/dwrp/dwrp.github.io/actions/workflows/main.yml/badge.svg)](https://github.com/dwrp/dwrp.github.io/actions)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
+[![pnpm](https://img.shields.io/badge/pnpm-12-yellow)](https://pnpm.io/)
 
-> 🌍 **Idiomas**: [English](../README.md) | [Português](./README-pt-BR.md) | **Español**
+> 🌍 **Idiomas**: [English](../README.md) | [Português](./README-pt-BR.md) | **Español** | [中文](./README-zh-CN.md)
+>
+> 📚 **Documentación**: [Estructura](./project-structure.md) | [SDD](./sdd.md) | [Specs](./specs/) | [Changelog](./CHANGELOG.md) | [AGENTS](../AGENTS.md)
 
 ¡Bienvenido a mi sitio web personal! Este repositorio contiene el código fuente de mi portafolio profesional, donde presento mi trayectoria, tecnologías que domino, proyectos desarrollados e información de contacto.
 
@@ -28,11 +31,12 @@ Sitio web personal construido con las más modernas tecnologías web, enfocado e
 
 ### Core
 - **[Next.js 16](https://nextjs.org/)** - Framework React con export estático
-- **[React 19.2](https://react.dev/)** - Biblioteca JavaScript para interfaces
+- **[React 19](https://react.dev/)** - Biblioteca JavaScript para interfaces
 - **[TypeScript](https://www.typescriptlang.org/)** - Superset tipado de JavaScript
+- **[pnpm](https://pnpm.io/)** - Gestor de paquetes del proyecto
 
 ### UI/UX
-- **[Tailwind CSS](https://tailwindcss.com/)** - Framework CSS utilitario
+- **[Tailwind CSS 4](https://tailwindcss.com/)** - Framework CSS utilitario (PostCSS / CSS)
 - **[Shadcn UI](https://ui.shadcn.com/)** - Componentes UI reutilizables
 - **[Framer Motion](https://www.framer.com/motion/)** - Biblioteca de animaciones
 - **[Lucide Icons](https://lucide.dev/)** - Iconos modernos
@@ -74,14 +78,14 @@ Sitio web personal construido con las más modernas tecnologías web, enfocado e
 
 Rutas localizadas en `src/app/[locale]/`, i18n en `src/i18n/`, secciones en `src/components/sections/`, y tests en `e2e/`.
 
-Para el mapa completo, vea [project-structure.md](./project-structure.md).
+Detalles: [project-structure.md](./project-structure.md). Specs: [specs/](./specs/). Flujo de cambios: [sdd.md](./sdd.md).
 
 ## 🔧 Cómo Usar
 
 ### Prerrequisitos
 
 - Node.js 22+
-- [pnpm](https://pnpm.io/)
+- pnpm 12+ (Corepack o instalación global)
 
 ### Instalación
 
@@ -95,7 +99,7 @@ pnpm install
 
 ```bash
 pnpm dev
-# http://localhost:3000
+# http://localhost:3000/en/
 ```
 
 ### Build de Producción
@@ -122,12 +126,12 @@ El deploy es automático vía GitHub Actions cuando hay push en la rama `main`. 
 
 El proyecto soporta 4 idiomas:
 
-- 🇧🇷 **Portugués de Brasil** (pt-BR) - Idioma predeterminado
-- 🇺🇸 **Inglés** (en)
+- 🇺🇸 **Inglés** (en) — default en el código (`defaultLocale`)
+- 🇧🇷 **Portugués de Brasil** (pt-BR)
 - 🇪🇸 **Español** (es)
 - 🇨🇳 **Chino Simplificado** (zh-CN)
 
-Las traducciones son gestionadas a través de archivos JSON en la carpeta `messages/`. El idioma es seleccionado por el usuario y almacenado en localStorage para persistencia entre sesiones.
+Las traducciones están en `messages/`. Cada idioma tiene su URL (`/en/`, `/pt-BR/`, `/es/`, `/zh-CN/`). En la primera visita, `/` usa el idioma guardado o el del navegador.
 
 ## 🎨 Personalización
 
@@ -204,5 +208,5 @@ Este proyecto está licenciado bajo la [Licencia MIT](../LICENSE) - vea el archi
 
 **Desarrollado con ❤️ por Douglas Pardim**
 
-*Última actualización: Enero 2025*
+*Última actualización: Noviembre 2026*
 

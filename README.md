@@ -7,10 +7,11 @@
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
+[![pnpm](https://img.shields.io/badge/pnpm-12-yellow)](https://pnpm.io/)
 
 > **Languages**: **English** | [Português](./docs/README-pt-BR.md) | [Español](./docs/README-es.md) | [中文](./docs/README-zh-CN.md)
 >
-> **Documentation**: [Full Documentation](./docs/) | [Project Structure](./docs/project-structure.md) | [Changelog](./docs/CHANGELOG.md)
+> **Documentation**: [Project Structure](./docs/project-structure.md) | [SDD](./docs/sdd.md) | [Specs](./docs/specs/) | [Changelog](./docs/CHANGELOG.md) | [AGENTS](./AGENTS.md)
 
 Personal portfolio site: introduction, skills, experience, projects, and contact.
 
@@ -20,6 +21,7 @@ Personal portfolio site: introduction, skills, experience, projects, and contact
 - **[Next.js 16](https://nextjs.org/)** — App Router with static export
 - **[React 19](https://react.dev/)** — UI library
 - **[TypeScript](https://www.typescriptlang.org/)** — typed JavaScript
+- **[pnpm](https://pnpm.io/)** — package manager
 
 ### UI/UX
 - **[Tailwind CSS v4](https://tailwindcss.com/)** — utility-first CSS
@@ -41,15 +43,25 @@ Personal portfolio site: introduction, skills, experience, projects, and contact
 - Hero, About, Experience, Skills, Education, Projects, Contact
 - Fixed navigation with active section indicator
 - Locale URLs (`/en/`, `/pt-BR/`, …) with static HTML per language
+- First visit follows the browser language and remembers the last choice
+- Generated multilingual CV download
 - Dark / light theme with persistence
 - SEO: per-locale metadata, Open Graph, Twitter Cards, JSON-LD, hreflang
 - Dynamic sitemap and robots.txt
+
+## Documentation
+
+- **[Project Structure](./docs/project-structure.md)** — architecture and folder map
+- **[Spec-Driven Development](./docs/sdd.md)** — Spec → Implement → Verify
+- **[Specs](./docs/specs/)** — product and module behavior
+- **[AGENTS.md](./AGENTS.md)** — guidance for coding agents
+- **[Portuguese](./docs/README-pt-BR.md)** · **[Spanish](./docs/README-es.md)** · **[中文](./docs/README-zh-CN.md)** · **[Changelog](./docs/CHANGELOG.md)**
 
 ## Getting Started
 
 ### Prerequisites
 - Node.js 22+
-- [pnpm](https://pnpm.io/) 9+ (lockfile managed via `packageManager` field)
+- [pnpm](https://pnpm.io/) 12+ (lockfile managed via `packageManager`)
 
 ### Installation
 
@@ -70,7 +82,7 @@ pnpm dev
 
 ```bash
 pnpm build
-# output in /out (root redirects to /en/)
+# output in /out (root picks a locale from saved choice or the browser)
 ```
 
 ### Other scripts
@@ -82,6 +94,10 @@ pnpm analyze     # bundle analyzer (ANALYZE=true)
 pnpm test:e2e    # Playwright against out/ (run build first)
 pnpm test:e2e:ui
 ```
+
+## Contributing
+
+Contributions are welcome. For behavior changes, follow [SDD](./docs/sdd.md): update `docs/specs/` with the code change.
 
 ## License
 
@@ -95,4 +111,4 @@ pnpm test:e2e:ui
 
 ---
 
-Built by Douglas Pardim · Last updated: November 2026
+Built by Douglas Pardim · Last updated: December 2026
