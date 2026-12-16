@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Heart } from "lucide-react";
+import { YearText } from "@/components/LiveText";
 
 export default async function Footer() {
   const t = await getTranslations("Index");
@@ -9,7 +10,9 @@ export default async function Footer() {
       <div className="container mx-auto">
         <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
           <div className="text-center md:text-left">
-            <p className="text-sm text-muted-foreground">{t("footer.rights")}</p>
+            <p className="text-sm text-muted-foreground">
+              <YearText template={t.raw("footer.rights") as string} />
+            </p>
             <p className="mt-1 flex items-center justify-center gap-1 text-xs text-muted-foreground md:justify-start">
               {t("footer.built")}
               <Heart className="h-3 w-3 fill-current text-accent" aria-hidden />

@@ -71,7 +71,7 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body className="font-sans antialiased">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={typedLocale} messages={messages}>
           <ThemeProvider>
             <ActiveNavProvider>{children}</ActiveNavProvider>
           </ThemeProvider>

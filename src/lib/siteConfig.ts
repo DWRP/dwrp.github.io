@@ -12,7 +12,6 @@ export const siteConfig = {
   links: {
     github: "https://github.com/dwrp",
     linkedin: "https://linkedin.com/in/douglas-pardim",
-    cv: "/Douglas-Pardim-CV.pdf",
   },
   images: {
     cover: "https://dwrp.github.io/cover.jpeg",

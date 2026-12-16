@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import { ExternalLink } from "lucide-react";
 import { Github } from "@/components/icons/brand";
 import { SectionHeader } from "@/components/sections/SectionHeader";
+import { ProjectsTabs } from "@/components/sections/ProjectsTabs";
+import { COMPANY_IDS } from "@/lib/career";
 import { siteConfig } from "@/lib/siteConfig";
 import { FadeInView } from "@/components/motion/FadeInView";
 
@@ -25,6 +27,12 @@ export async function ProjectsSection() {
           subtitle={t("projects.subtitle")}
         />
 
+        <ProjectsTabs
+          label={t("projects.title")}
+          personalLabel={t("projects.tabs.personal")}
+          companiesLabel={t("projects.tabs.companies")}
+          personal={
+            <>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => {
             const tags = t.raw(
@@ -61,7 +69,7 @@ export async function ProjectsSection() {
                         </div>
                       )}
                     </div>
-                    <div className="flex gap-2 border-t pt-4">
+                    <div className="flex flex-wrap gap-2 border-t pt-4">
                       {project.hasLink && (
                         <a
                           href={t(`projects.projects-infos.${project.id}.link`)}
@@ -116,6 +124,27 @@ export async function ProjectsSection() {
             </Button>
           </a>
         </FadeInView>
+            </>
+          }
+          companies={
+            <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4">
+              {COMPANY_IDS.map((companyId) => (
+                <FadeInView key={companyId}>
+                  <Card className="border-primary/15 shadow-lg">
+                    <CardContent className="p-6">
+                      <h3 className="font-display mb-2 text-xl font-bold">
+                        {t(`projects.companies.${companyId}.name`)}
+                      </h3>
+                      <p className="text-pretty text-sm text-muted-foreground">
+                        {t(`projects.companies.${companyId}.summary`)}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </FadeInView>
+              ))}
+            </div>
+          }
+        />
       </div>
     </section>
   );

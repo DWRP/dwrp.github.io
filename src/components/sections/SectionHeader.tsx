@@ -13,7 +13,7 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <FadeInView className="mb-12 text-center md:mb-16">
-      <h2 className="font-display mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+      <h2 className="font-display mb-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl md:text-5xl">
         {title}
       </h2>
       {subtitle && (

@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# downloaded by scripts/generate-cv.mjs
+/scripts/fonts/
+
 # production
 /build
 **/*lock

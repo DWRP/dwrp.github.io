@@ -1,13 +1,16 @@
 import { Button } from "@/components/ui/button";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { cvFileName, cvPath } from "@/lib/career";
 import { ArrowDown, Download, Mail } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons/brand";
 import { siteConfig } from "@/lib/siteConfig";
+import { YearsText } from "@/components/LiveText";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { BounceHint } from "@/components/motion/BounceHint";
 
 export async function HeroSection() {
   const t = await getTranslations("Index");
+  const locale = await getLocale();
 
   return (
     <section
@@ -23,7 +26,7 @@ export async function HeroSection() {
         aria-hidden
       />
 
-      <div className="container relative z-10 px-4 py-24 md:px-6 md:py-28">
+      <div className="container relative z-10 px-4 py-20 sm:py-24 md:px-6 md:py-28">
         <div className="mx-auto flex max-w-4xl flex-col items-start gap-8 text-left">
           <FadeIn>
             <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-primary">
@@ -32,34 +35,43 @@ export async function HeroSection() {
           </FadeIn>
 
           <FadeIn delay={0.08}>
-            <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-balance text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
               {t("hero.title")}
             </h1>
           </FadeIn>
 
           <FadeIn delay={0.16}>
-            <p className="max-w-2xl text-lg text-muted-foreground md:text-xl">
+            <p className="max-w-2xl text-lg text-pretty text-muted-foreground md:text-xl">
               {t("hero.subtitle")}
             </p>
           </FadeIn>
 
-          <FadeIn delay={0.24} className="flex flex-wrap gap-3">
-            <a href="#projects">
-              <Button size="lg" className="font-semibold shadow-lg">
+          <FadeIn delay={0.2}>
+            <p className="text-sm font-semibold tracking-wide text-primary uppercase">
+              <YearsText template={t.raw("hero.stats.experience") as string} />{" "}
+              <span className="font-medium text-muted-foreground normal-case">
+                {t("hero.stats.experienceLabel")}
+              </span>
+            </p>
+          </FadeIn>
+
+          <FadeIn delay={0.24} className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
+            <a href="#projects" className="w-full sm:w-auto">
+              <Button size="lg" className="w-full font-semibold shadow-lg sm:w-auto">
                 {t("hero.cta.projects")}
               </Button>
             </a>
-            <a href="#contact">
-              <Button size="lg" variant="outline" className="font-semibold">
+            <a href="#contact" className="w-full sm:w-auto">
+              <Button size="lg" variant="outline" className="w-full font-semibold sm:w-auto">
                 {t("hero.cta.contact")}
               </Button>
             </a>
             <a
-              href={siteConfig.links.cv}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={cvPath(locale)}
+              download={cvFileName(locale)}
+              className="w-full sm:w-auto"
             >
-              <Button size="lg" variant="ghost" className="font-semibold">
+              <Button size="lg" variant="ghost" className="w-full font-semibold sm:w-auto">
                 <Download className="mr-2 h-5 w-5" />
                 {t("hero.cta.cv")}
               </Button>

@@ -1,18 +1,27 @@
-import { routing } from "@/i18n/routing";
+import { localeRedirectScript } from "@/lib/localeRedirect";
 
 /**
- * Static export cannot rely on next/navigation redirect for `/`.
- * A postexport script overwrites out/index.html with a meta refresh;
- * this page remains a typed fallback during `next build`.
+ * Static export cannot run middleware. The inline script picks a locale
+ * before paint. `scripts/postexport.mjs` rewrites out/index.html with the
+ * same script so GitHub Pages serves it at `/`.
  */
 export default function RootPage() {
-  const href = `/${routing.defaultLocale}/`;
-
   return (
-    <main>
-      <p>
-        Redirecting to <a href={href}>portfolio</a>…
-      </p>
-    </main>
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <title>Douglas Pardim</title>
+        <script dangerouslySetInnerHTML={{ __html: localeRedirectScript }} />
+      </head>
+      <body>
+        <noscript>
+          {/* Plain anchors: this fallback only renders when JavaScript is off. */}
+          {/* eslint-disable @next/next/no-html-link-for-pages */}
+          <a href="/en/">English</a> <a href="/pt-BR/">Português</a>{" "}
+          <a href="/es/">Español</a> <a href="/zh-CN/">中文</a>
+          {/* eslint-enable @next/next/no-html-link-for-pages */}
+        </noscript>
+      </body>
+    </html>
   );
 }

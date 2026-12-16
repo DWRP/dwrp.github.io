@@ -1,5 +1,21 @@
 # Changelog - Modernização do Site Pessoal
 
+## 2026-12-16 - Conteúdo, idioma, currículo e projetos
+
+### Conteúdo
+- Dados alinhados ao currículo: formação concluída, Globalsys, Mil Sênior Lab, EDP e Brasigran
+- Anos de experiência calculados desde abril de 2019 e atualizados no cliente
+- Três formações (Estácio, Gama Academy, IFES) e certificações sem emissores inventados
+
+### Idioma e carregamento
+- `/` escolhe o idioma do navegador e lembra a última escolha, sem tela de loading
+- Seletor sincronizado com o locale da URL
+- HTML estático visível no primeiro paint (sem animação que começa em opacidade zero)
+
+### Currículo e projetos
+- PDF ATS de uma coluna gerado no build para en, pt-BR, es e zh-CN
+- Projetos com abas de projetos pessoais e empresas atendidas
+
 ## 2026-11-24 - Refatoração Next 16 + next-intl + Playwright
 
 ### Arquitetura

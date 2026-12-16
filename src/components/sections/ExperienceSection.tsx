@@ -1,11 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import { SectionHeader } from "@/components/sections/SectionHeader";
+import { JOB_IDS } from "@/lib/career";
 import {
   ExperienceJobs,
   type ExperienceJob,
 } from "@/components/sections/ExperienceJobs";
-
-const JOB_IDS = ["job1", "job2", "job3"] as const;
 
 export async function ExperienceSection() {
   const t = await getTranslations("Index");
