@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Briefcase,
-  MapPin,
   Calendar,
   ChevronDown,
   ChevronUp,
@@ -18,7 +17,6 @@ export type ExperienceJob = {
   position: string;
   company: string;
   period: string;
-  location: string;
   description: string;
   achievements: string[];
 };
@@ -74,10 +72,6 @@ export function ExperienceJobs({
                       <Badge variant="secondary" className="w-fit">
                         <Calendar className="mr-1 h-3 w-3" />
                         {job.period}
-                      </Badge>
-                      <Badge variant="outline" className="w-fit">
-                        <MapPin className="mr-1 h-3 w-3" />
-                        {job.location}
                       </Badge>
                     </div>
                   </div>

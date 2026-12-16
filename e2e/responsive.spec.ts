@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { visiblePanel } from "./root";
 
 const viewports = [
   { name: "narrow", width: 320, height: 700 },
@@ -29,37 +30,42 @@ test.describe("responsive", () => {
         width: viewport.width,
         height: viewport.height,
       });
-      await page.goto("/en/");
+      await page.goto("/");
 
-      await expect(page.locator("#home")).toBeVisible();
-      await expect(page.locator("#about")).toBeVisible();
-      await expect(page.locator("#experience")).toBeVisible();
-      await expect(page.locator("#education")).toBeVisible();
-      await expect(page.locator("#projects")).toBeVisible();
-      await expect(page.locator("#contact")).toBeVisible();
-      await expect(page.locator("header")).toBeVisible();
+      const panel = visiblePanel(page);
+      await expect(panel.locator("#home")).toBeVisible();
+      await expect(panel.locator("#about")).toBeVisible();
+      await expect(panel.locator("#experience")).toBeVisible();
+      await expect(panel.locator("#education")).toBeVisible();
+      await expect(panel.locator("#projects")).toBeVisible();
+      await expect(panel.locator("#contact")).toBeVisible();
+      await expect(panel.locator("header")).toBeVisible();
       await assertNoHorizontalOverflow(page);
 
       if (viewport.width < 1024) {
         await expect(
-          page.getByRole("button", { name: "Open menu" }),
+          panel.getByRole("button", { name: "Open menu" }),
         ).toBeVisible();
       } else {
-        await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
+        await expect(panel.getByRole("navigation", { name: "Primary" })).toBeVisible();
         await expect(
-          page.getByRole("button", { name: "Open menu" }),
+          panel.getByRole("button", { name: "Open menu" }),
         ).toBeHidden();
       }
     });
   }
 
   test("portuguese copy does not overflow", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("locale", "pt-BR");
+    });
+
     for (const viewport of viewports) {
       await page.setViewportSize({
         width: viewport.width,
         height: viewport.height,
       });
-      await page.goto("/pt-BR/");
+      await page.goto("/");
       await expect(page.locator("#home h1")).toBeVisible();
       await assertNoHorizontalOverflow(page);
     }
@@ -67,17 +73,39 @@ test.describe("responsive", () => {
 
   test("mobile navigation opens and closes", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto("/en/");
+    await page.goto("/");
 
-    const openButton = page.getByRole("button", { name: "Open menu" });
+    const panel = visiblePanel(page);
+    const openButton = panel.getByRole("button", { name: "Open menu" });
     await expect(openButton).toBeVisible();
     await openButton.click();
 
-    const dialog = page.getByRole("dialog", { name: "Mobile navigation" });
+    const dialog = panel.getByRole("dialog", { name: "Mobile navigation" });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("link", { name: /about/i })).toBeVisible();
 
-    await page.getByRole("button", { name: "Close menu" }).first().click();
+    await panel.getByRole("button", { name: "Close menu" }).first().click();
     await expect(dialog).toBeHidden();
+  });
+
+  test("experience and education are marked in the menu", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+
+    const nav = visiblePanel(page).getByRole("navigation", { name: "Primary" });
+
+    await page.locator("#experience").evaluate((element) => {
+      element.scrollIntoView({ block: "center" });
+    });
+    await expect(nav.getByRole("link", { name: "Experience" })).toHaveClass(
+      /text-primary/,
+    );
+
+    await page.locator("#education").evaluate((element) => {
+      element.scrollIntoView({ block: "center" });
+    });
+    await expect(nav.getByRole("link", { name: "Education" })).toHaveClass(
+      /text-primary/,
+    );
   });
 });

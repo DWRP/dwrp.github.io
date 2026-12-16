@@ -30,7 +30,7 @@ Personal portfolio site: introduction, skills, experience, projects, and contact
 - **[Lucide Icons](https://lucide.dev/)** — icons
 
 ### Internationalization
-- **[next-intl](https://next-intl.dev/)** — App Router i18n with per-locale SSG (`/[locale]/`)
+- **[next-intl](https://next-intl.dev/)** — four languages in the `/` HTML, switched in place
 - Languages: `en`, `pt-BR`, `es`, `zh-CN`
 
 ### DevOps
@@ -42,11 +42,11 @@ Personal portfolio site: introduction, skills, experience, projects, and contact
 
 - Hero, About, Experience, Skills, Education, Projects, Contact
 - Fixed navigation with active section indicator
-- Locale URLs (`/en/`, `/pt-BR/`, …) with static HTML per language
-- First visit follows the browser language and remembers the last choice
+- Language button, browser language, and last choice, with the URL staying at `/`
+- Centered hero with the teal and amber palette, plus entrance motion
 - Generated multilingual CV download
 - Dark / light theme with persistence
-- SEO: per-locale metadata, Open Graph, Twitter Cards, JSON-LD, hreflang
+- SEO: metadata, Open Graph, Twitter Cards, JSON-LD
 - Dynamic sitemap and robots.txt
 
 ## Documentation
@@ -75,14 +75,14 @@ pnpm install
 
 ```bash
 pnpm dev
-# http://localhost:3000/en/
+# http://localhost:3000/
 ```
 
 ### Production Build
 
 ```bash
 pnpm build
-# output in /out (root picks a locale from saved choice or the browser)
+# output in /out (the page at / picks the language before paint)
 ```
 
 ### Other scripts
