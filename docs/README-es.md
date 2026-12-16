@@ -42,7 +42,7 @@ Sitio web personal construido con las más modernas tecnologías web, enfocado e
 - **[Lucide Icons](https://lucide.dev/)** - Iconos modernos
 
 ### Internacionalización
-- **[next-intl](https://next-intl.dev/)** - i18n App Router con SSG por locale (`/[locale]/`)
+- **[next-intl](https://next-intl.dev/)** - i18n en App Router, con los cuatro idiomas en el HTML de `/`
 - Soporte nativo para 4 idiomas (pt-BR, en, es, zh-CN)
 
 ### DevOps
@@ -66,17 +66,17 @@ Sitio web personal construido con las más modernas tecnologías web, enfocado e
 
 - ✅ **Menú Fijo**: Navegación persistente con indicador de sección activa
 - ✅ **Menú Responsivo**: Drawer lateral en dispositivos móviles
-- ✅ **Cambio de Idiomas**: URLs por locale (`/en/`, `/pt-BR/`, …) con HTML estático
+- ✅ **Cambio de Idiomas**: botón, navegador y última elección, con la URL en `/`
 - ✅ **Modo Oscuro/Claro**: Sistema de temas con preferencia del usuario
 - ✅ **Animaciones Suaves**: Transiciones y efectos con Framer Motion
-- ✅ **SEO Completo**: Meta tags, Open Graph, Twitter Cards, JSON-LD y hreflang por locale
+- ✅ **SEO Completo**: Meta tags, Open Graph, Twitter Cards y JSON-LD
 - ✅ **Sitemap Dinámico**: Generación automática para mejor indexación
 - ✅ **Robots.txt**: Configuración optimizada para crawlers
 - ✅ **E2E Playwright**: i18n, responsividad y budgets de rendimiento en CI
 
 ## 🏗️ Estructura del Proyecto
 
-Rutas localizadas en `src/app/[locale]/`, i18n en `src/i18n/`, secciones en `src/components/sections/`, y tests en `e2e/`.
+El portafolio está en `src/app/page.tsx`, i18n en `src/i18n/`, secciones en `src/components/sections/`, y tests en `e2e/`.
 
 Detalles: [project-structure.md](./project-structure.md). Specs: [specs/](./specs/). Flujo de cambios: [sdd.md](./sdd.md).
 
@@ -99,7 +99,7 @@ pnpm install
 
 ```bash
 pnpm dev
-# http://localhost:3000/en/
+# http://localhost:3000/
 ```
 
 ### Build de Producción
@@ -131,7 +131,7 @@ El proyecto soporta 4 idiomas:
 - 🇪🇸 **Español** (es)
 - 🇨🇳 **Chino Simplificado** (zh-CN)
 
-Las traducciones están en `messages/`. Cada idioma tiene su URL (`/en/`, `/pt-BR/`, `/es/`, `/zh-CN/`). En la primera visita, `/` usa el idioma guardado o el del navegador.
+Las traducciones están en `messages/`. La URL pública es `/`. El botón, el navegador y la última elección definen el idioma. Las visitas antiguas a `/en/` o `/pt-BR/` vuelven a `/`.
 
 ## 🎨 Personalización
 

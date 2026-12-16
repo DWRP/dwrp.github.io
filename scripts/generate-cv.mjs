@@ -75,9 +75,7 @@ async function chineseFont(messages) {
 
 function drawCv(doc, messages, locale) {
   const contact = [
-    messages.contact.location,
     siteConfig.email,
-    siteConfig.phoneDisplay,
     "linkedin.com/in/douglas-pardim",
     "github.com/dwrp",
   ].join("  ·  ");
@@ -100,7 +98,7 @@ function drawCv(doc, messages, locale) {
     const job = messages.experience.jobs[jobId];
     doc.moveDown(0.45);
     doc.font("Bold").fontSize(11).text(`${job.position} — ${job.company}`);
-    doc.font("Body").fontSize(9.5).fillColor("#333333").text(`${job.period}  ·  ${job.location}`);
+    doc.font("Body").fontSize(9.5).fillColor("#333333").text(job.period);
     doc.fillColor("#000000").fontSize(10.5).text(job.description, { lineGap: 1 });
     for (const item of job.achievements) {
       doc.text(`• ${item}`, { indent: 12, lineGap: 1 });
@@ -129,9 +127,10 @@ function drawCv(doc, messages, locale) {
   doc.font("Bold").fontSize(12).text(messages.cv.certificationsTitle);
   for (const certId of CERT_IDS) {
     const cert = messages.education.certifications[certId];
-    const line = cert.issuer ? `${cert.name} — ${cert.issuer}` : cert.name;
+    const issuer = cert.issuer ? ` — ${cert.issuer}` : "";
+    const period = cert.period ? `  ·  ${cert.period}` : "";
     doc.moveDown(0.25);
-    doc.font("Body").fontSize(10.5).text(line);
+    doc.font("Body").fontSize(10.5).text(`${cert.name}${issuer}${period}`);
   }
 
   doc.moveDown(1);

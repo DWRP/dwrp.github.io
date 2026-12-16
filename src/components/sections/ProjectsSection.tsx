@@ -1,14 +1,16 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { getTranslations } from "next-intl/server";
+import { anchorProps } from "@/lib/anchors";
+import { getIndexCopy } from "@/i18n/content";
+import type { AppLocale } from "@/i18n/routing";
 import { ExternalLink } from "lucide-react";
 import { Github } from "@/components/icons/brand";
 import { SectionHeader } from "@/components/sections/SectionHeader";
-import { ProjectsTabs } from "@/components/sections/ProjectsTabs";
-import { COMPANY_IDS } from "@/lib/career";
+import { CLIENTS } from "@/lib/career";
 import { siteConfig } from "@/lib/siteConfig";
 import { FadeInView } from "@/components/motion/FadeInView";
+import Image from "next/image";
 
 const projects = [
   { id: "app-ideas", hasLink: true, hasGithub: true },
@@ -16,23 +18,17 @@ const projects = [
   { id: "portfolio", hasLink: true, hasGithub: true },
 ] as const;
 
-export async function ProjectsSection() {
-  const t = await getTranslations("Index");
+export async function ProjectsSection({ locale }: { locale: AppLocale }) {
+  const t = await getIndexCopy(locale);
 
   return (
-    <section id="projects" className="w-full py-20 md:py-28 lg:py-36">
+    <section {...anchorProps(locale, "projects")} className="w-full py-20 md:py-28 lg:py-36">
       <div className="container px-4 md:px-6">
         <SectionHeader
           title={t("projects.title")}
           subtitle={t("projects.subtitle")}
         />
 
-        <ProjectsTabs
-          label={t("projects.title")}
-          personalLabel={t("projects.tabs.personal")}
-          companiesLabel={t("projects.tabs.companies")}
-          personal={
-            <>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => {
             const tags = t.raw(
@@ -124,27 +120,45 @@ export async function ProjectsSection() {
             </Button>
           </a>
         </FadeInView>
-            </>
-          }
-          companies={
-            <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4">
-              {COMPANY_IDS.map((companyId) => (
-                <FadeInView key={companyId}>
-                  <Card className="border-primary/15 shadow-lg">
-                    <CardContent className="p-6">
-                      <h3 className="font-display mb-2 text-xl font-bold">
-                        {t(`projects.companies.${companyId}.name`)}
+
+        <div className="mt-20">
+          <FadeInView className="mb-8 text-center">
+            <h3 className="font-display text-2xl font-bold sm:text-3xl">
+              {t("projects.clientsTitle")}
+            </h3>
+            <p className="mt-2 text-muted-foreground">{t("projects.clientsLead")}</p>
+          </FadeInView>
+          <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4">
+            {CLIENTS.map((client) => (
+              <FadeInView key={client.id}>
+                <Card className="border-border/80 bg-card shadow-sm">
+                  <CardContent className="flex flex-col items-start gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
+                    <div className="flex h-20 w-full shrink-0 items-center justify-center rounded-lg bg-white px-4 sm:h-24 sm:w-40">
+                      <Image
+                        src={client.logo}
+                        alt=""
+                        width={140}
+                        height={48}
+                        className="h-10 w-auto"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-display text-xl font-bold">
+                        {t(`projects.companies.${client.id}.name`)}
                       </h3>
-                      <p className="text-pretty text-sm text-muted-foreground">
-                        {t(`projects.companies.${companyId}.summary`)}
+                      <p className="mt-1 text-sm font-semibold text-primary">
+                        {t(`projects.companies.${client.id}.stack`)}
                       </p>
-                    </CardContent>
-                  </Card>
-                </FadeInView>
-              ))}
-            </div>
-          }
-        />
+                      <p className="mt-2 text-pretty text-sm text-muted-foreground">
+                        {t(`projects.companies.${client.id}.summary`)}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </FadeInView>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

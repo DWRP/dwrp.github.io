@@ -27,7 +27,7 @@
 ## Arquivos-chave
 
 - `src/components/providers/ThemeProvider.tsx`
-- `src/app/[locale]/layout.tsx`
+- `src/app/layout.tsx`
 - `src/components/layout/Header.tsx`
 - `src/styles/globals.css`
 - `postcss.config.mjs`

@@ -1,6 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { getTranslations } from "next-intl/server";
+import { anchorProps } from "@/lib/anchors";
+import { getIndexCopy } from "@/i18n/content";
+import type { AppLocale } from "@/i18n/routing";
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { YearsText } from "@/components/LiveText";
@@ -8,8 +10,8 @@ import { SectionHeader } from "@/components/sections/SectionHeader";
 import { siteConfig } from "@/lib/siteConfig";
 import { FadeInView } from "@/components/motion/FadeInView";
 
-export async function AboutSection() {
-  const t = await getTranslations("Index");
+export async function AboutSection({ locale }: { locale: AppLocale }) {
+  const t = await getIndexCopy(locale);
   const highlights = [
     t("about.highlights.item1"),
     t("about.highlights.item2"),
@@ -18,7 +20,7 @@ export async function AboutSection() {
   ];
 
   return (
-    <section id="about" className="w-full py-20 md:py-28 lg:py-36">
+    <section {...anchorProps(locale, "about")} className="w-full py-20 md:py-28 lg:py-36">
       <div className="container px-4 md:px-6">
         <SectionHeader title={t("about.title")} subtitle={t("about.subtitle")} />
 

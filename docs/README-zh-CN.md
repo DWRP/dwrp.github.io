@@ -42,7 +42,7 @@
 - **[Lucide Icons](https://lucide.dev/)** - 现代图标库
 
 ### 国际化
-- **[next-intl](https://next-intl.dev/)** - App Router i18n，按 locale SSG（`/[locale]/`）
+- **[next-intl](https://next-intl.dev/)** - App Router i18n，四种语言都在 `/` 的 HTML 里
 - 原生支持 4 种语言（pt-BR、en、es、zh-CN）
 
 ### DevOps
@@ -66,17 +66,17 @@
 
 - ✅ **固定导航**: 带有活动部分指示器的持久菜单
 - ✅ **响应式菜单**: 移动设备的侧边导航
-- ✅ **语言切换**: 按 locale 的 URL（`/en/`、`/pt-BR/` 等）与静态 HTML
+- ✅ **语言切换**: 按钮、浏览器和上次选择，网址保持 `/`
 - ✅ **主题切换**: 明暗模式，用户偏好设置
 - ✅ **流畅动画**: 使用 Framer Motion 的过渡和效果
-- ✅ **完整 SEO**: Meta 标签、Open Graph、Twitter Cards、JSON-LD 与 hreflang
+- ✅ **完整 SEO**: Meta 标签、Open Graph、Twitter Cards 与 JSON-LD
 - ✅ **动态站点地图**: 自动生成以实现更好的索引
 - ✅ **优化的 Robots.txt**: 爬虫配置
 - ✅ **Playwright E2E**: 国际化、响应式与性能预算（CI）
 
 ## 🏗️ 项目结构
 
-本地化路由在 `src/app/[locale]/`，i18n 在 `src/i18n/`，页面区块在 `src/components/sections/`，测试在 `e2e/`。
+作品集在 `src/app/page.tsx`，i18n 在 `src/i18n/`，页面区块在 `src/components/sections/`，测试在 `e2e/`。
 
 详情见 [project-structure.md](./project-structure.md)。行为规格：[specs/](./specs/)。变更流程：[sdd.md](./sdd.md)。
 
@@ -99,7 +99,7 @@ pnpm install
 
 ```bash
 pnpm dev
-# http://localhost:3000/en/
+# http://localhost:3000/
 ```
 
 ### 生产构建
@@ -131,7 +131,7 @@ pnpm test:e2e
 - 🇪🇸 **西班牙语**（es）
 - 🇨🇳 **简体中文**（zh-CN）
 
-翻译位于 `messages/`。每种语言有自己的 URL（`/en/`、`/pt-BR/`、`/es/`、`/zh-CN/`）。首次访问时，`/` 使用已保存的语言或浏览器语言。
+翻译位于 `messages/`。公开网址是 `/`。语言由按钮、浏览器和上次选择决定。旧的 `/en/` 或 `/pt-BR/` 访问会回到 `/`。
 
 ## 🎨 自定义
 

@@ -22,7 +22,7 @@ Detalhes: [`docs/sdd.md`](docs/sdd.md)
 - Package manager: **pnpm** (`pnpm-lock.yaml`)
 - Next.js **16** App Router, React **19**, Tailwind **4** (CSS, sem `tailwind.config.ts`)
 - `output: "export"` → artefato `./out` → GitHub Pages
-- i18n com rotas estáticas `/[locale]/` (`messages/*.json`, next-intl) — sem middleware
+- i18n em `/` sem prefixo (`messages/*.json`, next-intl) — sem middleware; `/en/` e `/pt-BR/` só redirecionam
 - Tema em `ThemeProvider`; seção ativa em `ActiveNavProvider`
 - Locales: `en` (default), `pt-BR`, `es`, `zh-CN`
 

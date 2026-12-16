@@ -1,9 +1,10 @@
-import { getTranslations } from "next-intl/server";
 import { Heart } from "lucide-react";
 import { YearText } from "@/components/LiveText";
+import { getIndexCopy } from "@/i18n/content";
+import type { AppLocale } from "@/i18n/routing";
 
-export default async function Footer() {
-  const t = await getTranslations("Index");
+export default async function Footer({ locale }: { locale: AppLocale }) {
+  const t = await getIndexCopy(locale);
 
   return (
     <footer className="w-full border-t bg-muted/50 px-4 py-8 md:px-6">

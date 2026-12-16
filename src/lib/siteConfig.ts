@@ -2,13 +2,6 @@ export const siteConfig = {
   name: "Douglas Pardim",
   url: "https://dwrp.github.io",
   email: "douglas.skd@gmail.com",
-  phone: "+55-27-99695-0412",
-  phoneDisplay: "+55 (27) 99695-0412",
-  location: {
-    locality: "Serra",
-    region: "ES",
-    country: "BR",
-  },
   links: {
     github: "https://github.com/dwrp",
     linkedin: "https://linkedin.com/in/douglas-pardim",

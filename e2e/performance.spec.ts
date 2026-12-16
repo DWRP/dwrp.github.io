@@ -4,7 +4,7 @@ test.describe("performance", () => {
   test("hero is immediately available without loading gate", async ({
     page,
   }) => {
-    await page.goto("/en/", { waitUntil: "domcontentloaded" });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
 
     await expect(page.getByRole("status")).toHaveCount(0);
     await expect(page.getByText(/loading/i)).toHaveCount(0);
@@ -16,16 +16,18 @@ test.describe("performance", () => {
   }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    await page.goto("/en/");
+    await page.goto("/");
 
     await expect(page.locator("#home h1")).toBeVisible();
+    await expect(page.locator("#home")).toContainText(/Hi, I'm/i);
+    await expect(page.locator("#home")).toContainText("Douglas Pardim");
     await expect(page.locator("#home h1")).toContainText(/Fullstack Developer/i);
     await expect(page.getByText(/loading/i)).toHaveCount(0);
     await context.close();
   });
 
   test("meets conservative navigation timing budgets", async ({ page }) => {
-    await page.goto("/en/", { waitUntil: "load" });
+    await page.goto("/", { waitUntil: "load" });
     await page.locator("#home h1").waitFor({ state: "visible" });
 
     const metrics = await page.evaluate(() => {
@@ -52,7 +54,7 @@ test.describe("performance", () => {
   });
 
   test("records a reasonable LCP when available", async ({ page }) => {
-    await page.goto("/en/", { waitUntil: "networkidle" });
+    await page.goto("/", { waitUntil: "networkidle" });
 
     const lcp = await page.evaluate(async () => {
       return await new Promise<number | null>((resolve) => {

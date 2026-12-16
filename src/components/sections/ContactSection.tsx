@@ -1,6 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { getLocale, getTranslations } from "next-intl/server";
+import { anchorProps } from "@/lib/anchors";
+import { getIndexCopy } from "@/i18n/content";
+import type { AppLocale } from "@/i18n/routing";
 import { cvFileName, cvPath } from "@/lib/career";
 import { Mail, Download, ArrowRight } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons/brand";
@@ -8,9 +10,8 @@ import { SectionHeader } from "@/components/sections/SectionHeader";
 import { siteConfig } from "@/lib/siteConfig";
 import { FadeInView } from "@/components/motion/FadeInView";
 
-export async function ContactSection() {
-  const t = await getTranslations("Index");
-  const locale = await getLocale();
+export async function ContactSection({ locale }: { locale: AppLocale }) {
+  const t = await getIndexCopy(locale);
 
   const contactLinks = [
     {
@@ -35,7 +36,7 @@ export async function ContactSection() {
 
   return (
     <section
-      id="contact"
+      {...anchorProps(locale, "contact")}
       className="relative w-full overflow-hidden bg-muted/50 py-20 md:py-28 lg:py-36"
     >
       <div className="container relative z-10 px-4 md:px-6">
@@ -44,10 +45,6 @@ export async function ContactSection() {
           subtitle={t("contact.subtitle")}
           description={t("contact.description")}
         />
-        <div className="mb-10 flex flex-col justify-center gap-2 text-center text-sm text-muted-foreground sm:flex-row sm:gap-6">
-          <span>{t("contact.location")}</span>
-          <span>{t("contact.phone")}</span>
-        </div>
 
         <div className="mx-auto max-w-4xl">
           <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-3">

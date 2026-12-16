@@ -2,9 +2,9 @@
 export const CAREER_START = new Date(2019, 3, 1);
 
 export const JOB_IDS = ["job1", "job2", "job3", "job4"] as const;
-export const DEGREE_IDS = ["cs", "fullstack", "technical"] as const;
-export const CERT_IDS = ["cert1", "cert2", "cert3", "cert4", "cert5"] as const;
-export const COMPANY_IDS = ["globalsys", "mil-senior", "edp"] as const;
+export const DEGREE_IDS = ["cs", "technical"] as const;
+export const CERT_IDS = ["gama", "cert1", "cert2", "cert3", "cert4", "cert5"] as const;
+export const CLIENTS = [{ id: "wine", logo: "/companies/wine.svg" }] as const;
 
 export const skillGroups = {
   frontend: [
@@ -20,6 +20,8 @@ export const skillGroups = {
     "CSS3",
   ],
   backend: [
+    "C#",
+    ".NET",
     "Node.js",
     "NestJS",
     "Express",

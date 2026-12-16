@@ -18,8 +18,8 @@
             "greeting": "Olá, eu sou",
             "name": "Douglas Pardim",
             "title": "Desenvolvedor Fullstack",
-            "subtitle": "React, React Native e Node.js",
-            "description": "Aplicações web e mobile com React, Next.js, React Native e Node.js",
+            "subtitle": "React, Node.js e C#/.NET",
+            "description": "Aplicações web e mobile com React, Next.js, Node.js e C#/.NET",
             "cta": {
                 "projects": "Ver Projetos",
                 "contact": "Vamos Conversar",
@@ -32,17 +32,17 @@
         },
         "about": {
             "title": "Sobre Mim",
-            "subtitle": "Entusiasta da tecnologia com paixão por soluções inovadoras",
-            "intro": "Formação técnica pelo IFES e graduação em Ciência da Computação pela Estácio, com mais de {years} anos de experiência em desenvolvimento fullstack.",
-            "content1": "Sou Douglas Pardim, desenvolvedor fullstack. Desenvolvo aplicações web e mobile com React, Next.js, React Native e Node.js (NestJS e Express), incluindo integrações REST e GraphQL.",
-            "content2": "Atuo com arquitetura escalável, Atomic Design, componentização, CSS-in-JS, performance e acessibilidade. No back-end, trabalho com SQL (PostgreSQL, MySQL, SQL Server) e NoSQL (MongoDB), além de CI/CD, testes automatizados e Git.",
-            "content3": "Participei de projetos de alta performance, integrações complexas e CMS headless, em colaboração com times multidisciplinares em ambientes ágeis.",
+            "subtitle": "Full stack, com foco em arquitetura, IA e produtos reais",
+            "intro": "Formado em Ciência da Computação pela Estácio e técnico pelo IFES, com mais de {years} anos como desenvolvedor fullstack.",
+            "content1": "Trabalho principalmente com React, Node.js e C#/.NET. Construo aplicações e sistemas que unem funcionalidade, desempenho e boas práticas de engenharia.",
+            "content2": "Uso inteligência artificial como ferramenta de engenharia: para revisar segurança, investigar performance, fortalecer testes e manter a governança do código e das decisões. Gosto de problemas complexos, de arquitetura e de transformar ideias em produtos.",
+            "content3": "Acredito que a tecnologia serve para resolver problemas reais. Automação e inovação entram nisso: aprender, experimentar e evoluir sem perder o cuidado com o que vai para produção.",
             "highlights": {
                 "title": "Principais competências",
-                "item1": "Next.js, React e React Native",
-                "item2": "Node.js, NestJS e Express",
-                "item3": "Bancos SQL e NoSQL",
-                "item4": "Performance, acessibilidade e CMS headless"
+                "item1": "React, Node.js e C#/.NET",
+                "item2": "Arquitetura e APIs",
+                "item3": "IA para segurança, performance, testes e governança",
+                "item4": "Automação e entrega de produtos"
             }
         },
         "experience": {
@@ -53,7 +53,6 @@
                     "company": "Globalsys",
                     "position": "Desenvolvedor Fullstack",
                     "period": "nov/2021 – atual",
-                    "location": "Espírito Santo, Brasil",
                     "description": "Desenvolvimento de aplicações web e mobile com React, Next.js, TypeScript e React Native, com foco em performance e escalabilidade.",
                     "achievements": [
                         "Integrações REST e GraphQL, incluindo Strapi e outros CMS headless",
@@ -66,7 +65,6 @@
                     "company": "Mil Sênior Lab",
                     "position": "Desenvolvedor",
                     "period": "jan/2021 – mai/2023",
-                    "location": "Brasil",
                     "description": "Desenvolvimento com Node.js, React e React Native para melhorar a experiência interna e externa.",
                     "achievements": [
                         "Entregas no prazo, com código organizado e escalável",
@@ -78,7 +76,6 @@
                     "company": "EDP Brasil",
                     "position": "Estagiário",
                     "period": "abr/2019 – jan/2021",
-                    "location": "Vitória/ES, Brasil",
                     "description": "Atendimento de demandas internas, com automações e migração de VBA para Python.",
                     "achievements": [
                         "Integração de sistemas ao módulo de scripts do SAP",
@@ -90,7 +87,6 @@
                     "company": "Brasigran Granitos e Mineração Corcovado Granitos",
                     "position": "Estagiário",
                     "period": "mar/2013 – abr/2014",
-                    "location": "Serra/ES, Brasil",
                     "description": "Manutenção de computadores, administração de usuários na rede e suporte aos usuários.",
                     "achievements": [
                         "Manutenção de computadores",
@@ -137,12 +133,6 @@
                     "period": "jan/2020 – jan/2025",
                     "description": "Graduação em Ciência da Computação, Tecnologia da Informação."
                 },
-                "fullstack": {
-                    "title": "Desenvolvimento Full Stack",
-                    "institution": "Gama Academy",
-                    "period": "mar/2020 – out/2020",
-                    "description": "Programação de computadores e desenvolvimento full stack."
-                },
                 "technical": {
                     "title": "Técnico em Informática",
                     "institution": "IFES — Instituto Federal do Espírito Santo",
@@ -152,6 +142,11 @@
             },
             "certifications": {
                 "title": "Certificações",
+                "gama": {
+                    "name": "Bootcamp de Desenvolvimento Full Stack",
+                    "issuer": "Gama Academy",
+                    "period": "mar/2020 – out/2020"
+                },
                 "cert1": {
                     "name": "Computação em Nuvem",
                     "issuer": "AWS Discovery Day"
@@ -173,23 +168,14 @@
         },
         "projects": {
             "title": "Projetos",
-            "subtitle": "Trabalhos pessoais e empresas nas quais contribuí",
-            "tabs": {
-                "personal": "Projetos pessoais",
-                "companies": "Empresas atendidas"
-            },
+            "subtitle": "Trabalhos pessoais e projetos para clientes",
+            "clientsTitle": "Empresas atendidas",
+            "clientsLead": "Projetos feitos na Globalsys",
             "companies": {
-                "globalsys": {
-                    "name": "Globalsys",
-                    "summary": "Aplicações web e mobile com React, Next.js, TypeScript e React Native, incluindo integrações REST/GraphQL e CMS headless."
-                },
-                "mil-senior": {
-                    "name": "Mil Sênior Lab",
-                    "summary": "Desenvolvimento com Node.js, React e React Native para experiências internas e externas."
-                },
-                "edp": {
-                    "name": "EDP Brasil",
-                    "summary": "Sistemas internos, automações e integrações durante o estágio técnico."
+                "wine": {
+                    "name": "Wine",
+                    "stack": "React · Node.js",
+                    "summary": "E-commerce feito na Globalsys, com React e Node.js, voltado ao público de eventos. Em especial grandes eventos: venda em volume, com desconto para esses grupos."
                 }
             },
             "projects-infos": {
@@ -227,8 +213,6 @@
             "subtitle": "Estou sempre aberto a novos desafios e oportunidades",
             "description": "Se você busca um desenvolvedor Fullstack apaixonado por soluções inovadoras, estou pronto para colaborar e contribuir com o sucesso do seu projeto. Vamos criar algo incrível juntos!",
             "info": "Onde me encontrar",
-            "location": "Serra/ES, Brasil",
-            "phone": "+55 (27) 99695-0412",
             "socialGithub": "Perfil no GitHub",
             "socialLinkedin": "Perfil no LinkedIn",
             "socialEmail": "Enviar e-mail",
@@ -254,14 +238,14 @@
             "educationTitle": "Formação",
             "skillsTitle": "Competências",
             "certificationsTitle": "Certificações",
-            "summary": "Desenvolvedor fullstack com formação técnica pelo IFES e graduação em Ciência da Computação pela Estácio. Mais de {years} anos em aplicações web e mobile com React, Next.js, React Native e Node.js (NestJS/Express), incluindo integrações REST e GraphQL, CMS headless, bancos SQL e NoSQL, CI/CD e testes automatizados."
+            "summary": "Desenvolvedor fullstack formado em Ciência da Computação pela Estácio e técnico pelo IFES. Mais de {years} anos construindo aplicações com React, Node.js e C#/.NET, com atenção a arquitetura, segurança, performance, testes e governança, inclusive com apoio de inteligência artificial."
         },
         "switchToLightMode": "Modo Claro",
         "switchToDarkMode": "Modo Escuro",
         "seo": {
             "title": "Douglas Pardim - Desenvolvedor Fullstack",
             "titleTemplate": "%s | Douglas Pardim",
-            "description": "Desenvolvedor fullstack especializado em React, React Native e Node.js. Mais de {years} anos criando aplicações web e mobile escaláveis.",
+            "description": "Desenvolvedor fullstack em React, Node.js e C#/.NET. Mais de {years} anos criando aplicações web e mobile.",
             "author": "Douglas Pardim",
             "siteName": "Douglas Pardim - Desenvolvedor Fullstack",
             "keywords": [
@@ -279,11 +263,11 @@
                 "Desenvolvimento Frontend",
                 "Desenvolvimento Backend",
                 "Full Stack Developer Brasil",
-                "Serra ES Desenvolvedor"
+                "C#/.NET"
             ],
             "openGraph": {
                 "title": "Douglas Pardim - Desenvolvedor Fullstack",
-                "description": "Desenvolvedor fullstack em React, Node.js e React Native. Mais de {years} anos criando aplicações web e mobile com Next.js e NestJS.",
+                "description": "Desenvolvedor fullstack em React, Node.js e C#/.NET. Mais de {years} anos criando aplicações web e mobile.",
                 "type": "website",
                 "locale": "pt_BR",
                 "siteName": "Douglas Pardim Portfolio"
@@ -291,7 +275,7 @@
             "twitter": {
                 "card": "summary_large_image",
                 "title": "Douglas Pardim - Desenvolvedor Fullstack",
-                "description": "Desenvolvedor fullstack especializado em React, React Native e Node.js. Mais de {years} anos criando aplicações web e mobile.",
+                "description": "Desenvolvedor fullstack em React, Node.js e C#/.NET. Mais de {years} anos criando aplicações web e mobile.",
                 "creator": "@douglaspardim",
                 "site": "@douglaspardim"
             }
