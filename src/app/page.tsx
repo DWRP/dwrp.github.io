@@ -1,27 +1,33 @@
-import { localeRedirectScript } from "@/lib/localeRedirect";
+import { NextIntlClientProvider } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import { LocaleAnchors } from "@/components/locale/LocaleAnchors";
+import { Portfolio } from "@/components/layout/Portfolio";
+import { ActiveNavProvider } from "@/components/providers/ActiveNavProvider";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { catalogs } from "@/i18n/catalogs";
+import { routing } from "@/i18n/routing";
 
-/**
- * Static export cannot run middleware. The inline script picks a locale
- * before paint. `scripts/postexport.mjs` rewrites out/index.html with the
- * same script so GitHub Pages serves it at `/`.
- */
 export default function RootPage() {
+  setRequestLocale(routing.defaultLocale);
   return (
-    <html lang="en">
-      <head>
-        <meta charSet="utf-8" />
-        <title>Douglas Pardim</title>
-        <script dangerouslySetInnerHTML={{ __html: localeRedirectScript }} />
-      </head>
-      <body>
-        <noscript>
-          {/* Plain anchors: this fallback only renders when JavaScript is off. */}
-          {/* eslint-disable @next/next/no-html-link-for-pages */}
-          <a href="/en/">English</a> <a href="/pt-BR/">Português</a>{" "}
-          <a href="/es/">Español</a> <a href="/zh-CN/">中文</a>
-          {/* eslint-enable @next/next/no-html-link-for-pages */}
-        </noscript>
-      </body>
-    </html>
+    <>
+      <LocaleAnchors />
+      {routing.locales.map((locale) => (
+        <div
+          key={locale}
+          className="locale-panel"
+          data-locale-panel={locale}
+          lang={locale}
+        >
+          <NextIntlClientProvider locale={locale} messages={catalogs[locale]}>
+            <ThemeProvider>
+              <ActiveNavProvider>
+                <Portfolio locale={locale} />
+              </ActiveNavProvider>
+            </ThemeProvider>
+          </NextIntlClientProvider>
+        </div>
+      ))}
+    </>
   );
 }

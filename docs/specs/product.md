@@ -8,7 +8,7 @@ Portfolio pessoal estático de Douglas Pardim: apresentar trajetória, skills, e
 
 - Landing page única com seções (Hero → Contact) e navegação por âncora
 - Export estático (`output: "export"`) hospedado no GitHub Pages
-- Quatro idiomas com HTML estático por locale: `en`, `pt-BR`, `es`, `zh-CN`
+- Quatro idiomas no HTML de `/`: `en`, `pt-BR`, `es`, `zh-CN`
 - Tema claro/escuro com persistência
 - SEO: meta tags, Open Graph, Twitter Cards, JSON-LD, robots, sitemap
 - Currículo ATS gerado no build, um PDF por idioma
@@ -23,9 +23,9 @@ Portfolio pessoal estático de Douglas Pardim: apresentar trajetória, skills, e
 
 ## Critérios de sucesso
 
-- `pnpm build` gera `./out` deployável, com `/en/`, `/pt-BR/`, `/es/`, `/zh-CN/` e PDFs em `out/cv/`
+- `pnpm build` gera `./out` deployável, com o portfólio em `/` e PDFs em `out/cv/`
 - Site sobe em https://dwrp.github.io via Actions em push na `main`
-- Troca de idioma navega para a URL do locale e atualiza o seletor
+- Troca de idioma atualiza o seletor e o texto sem colocar prefixo na URL
 - Primeira visita a `/` usa o idioma salvo ou o do navegador
 - Troca de tema aplica classe `.dark` no `<html>` e persiste
 - A página abre sem tela de loading; o conteúdo já está no HTML estático
@@ -38,7 +38,8 @@ Portfolio pessoal estático de Douglas Pardim: apresentar trajetória, skills, e
 
 ## Arquivos-chave
 
-- `src/app/[locale]/` — página estática por idioma
+- `src/app/page.tsx` — portfólio com os quatro idiomas
+- `src/app/[locale]/` — redireciona visitas antigas para `/`
 - `src/components/sections/` — seções de conteúdo
 - `messages/*.json` — conteúdo traduzido
 - `scripts/generate-cv.mjs` — PDFs do currículo

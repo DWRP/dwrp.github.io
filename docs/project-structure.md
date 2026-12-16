@@ -4,9 +4,9 @@ Portfolio site built with **Next.js 16**, **React 19**, **TypeScript**, and **Ta
 
 ## Architecture
 
-- App Router + static generation per locale (`/[locale]/`)
-- **next-intl v4** with `createNextIntlPlugin`, `i18n/{routing,request,navigation}.ts`, and `generateStaticParams` (no middleware — required for static export)
-- SEO metadata + JSON-LD rendered per locale in the static HTML
+- App Router + static export. The public page is `/`, with all four locales in the HTML
+- **next-intl v4** with `createNextIntlPlugin` and `i18n/{routing,request,navigation}.ts` (no middleware — required for static export)
+- SEO metadata + JSON-LD on `/`; a head script sets the active language before paint
 - Theme via `ThemeProvider` + localStorage; active nav via React context
 
 Related docs:
@@ -29,7 +29,7 @@ dwrp.github.io/
 ├── scripts/
 │   ├── analyze.mjs              # bundle analyzer helper
 │   ├── generate-cv.mjs          # locale CV PDFs into out/cv/
-│   └── postexport.mjs           # root locale redirect for GH Pages
+│   └── postexport.mjs           # checks that `/` is the portfolio, not a redirect
 ├── src/
 ├── AGENTS.md
 ├── LICENSE
@@ -47,11 +47,11 @@ dwrp.github.io/
 ```
 src/
 ├── app/
-│   ├── layout.tsx              # pass-through root layout
-│   ├── page.tsx                # fallback root; postexport writes locale redirect
+│   ├── layout.tsx              # html, fonts, theme and locale boot scripts
+│   ├── page.tsx                # portfolio: four locale panels
 │   ├── [locale]/
-│   │   ├── layout.tsx          # fonts, html lang, providers, metadata
-│   │   └── page.tsx            # portfolio page (RSC)
+│   │   ├── layout.tsx          # validates the locale
+│   │   └── page.tsx            # stores the locale and redirects to `/`
 │   ├── robots.ts
 │   └── sitemap.ts
 ├── components/
@@ -83,14 +83,14 @@ src/
 
 - Tailwind v4 is CSS-first (`globals.css`); there is no `tailwind.config.ts`.
 - Package manager of truth is **pnpm** (`pnpm-lock.yaml` + CI).
-- Locale URLs use `localePrefix: "always"` (`/en/`, `/pt-BR/`, …).
-- `/` redirects with a sync script: saved locale, else browser language, else `en`.
+- The public URL is `/`. Language comes from the button, the browser, or the last choice.
+- `/en/`, `/pt-BR/`, `/es/` and `/zh-CN/` redirect to `/` and store that language.
 - Changelog lives at [`docs/CHANGELOG.md`](./CHANGELOG.md).
 
 ## Scripts
 
-- `pnpm dev` — development server (`/en/` and the other locale routes)
-- `pnpm build` — static export, locale redirect, and CV PDFs → `/out`
+- `pnpm dev` — development server at `/`
+- `pnpm build` — static export and CV PDFs → `/out`
 - `pnpm lint` / `pnpm typecheck`
 - `pnpm test:e2e` — Playwright against `out/`
 

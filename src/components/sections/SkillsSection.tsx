@@ -1,6 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { getTranslations } from "next-intl/server";
+import { anchorProps } from "@/lib/anchors";
+import { getIndexCopy } from "@/i18n/content";
+import type { AppLocale } from "@/i18n/routing";
 import { Code2, Database, Smartphone, Cloud, Wrench } from "lucide-react";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { FadeInView } from "@/components/motion/FadeInView";
@@ -14,11 +16,11 @@ const skillCategories: { id: SkillGroupId; icon: typeof Code2 }[] = [
   { id: "tools", icon: Wrench },
 ];
 
-export async function SkillsSection() {
-  const t = await getTranslations("Index");
+export async function SkillsSection({ locale }: { locale: AppLocale }) {
+  const t = await getIndexCopy(locale);
 
   return (
-    <section id="skills" className="w-full py-20 md:py-28 lg:py-36">
+    <section {...anchorProps(locale, "skills")} className="w-full py-20 md:py-28 lg:py-36">
       <div className="container px-4 md:px-6">
         <SectionHeader title={t("skills.title")} subtitle={t("skills.subtitle")} />
 

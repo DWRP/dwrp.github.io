@@ -29,9 +29,16 @@ Outros:
 
 - Seções são Server Components e usam traduções next-intl
 - O HTML estático já mostra o conteúdo; não há tela de loading
-- Projetos têm abas: projetos pessoais e empresas atendidas
-- Download do currículo aponta para o PDF do locale atual em `/cv/`
-- Anos de experiência são calculados desde abril de 2019
+- Hero centralizado em tela cheia, com `gradient-primary`, formas desfocadas na paleta teal/âmbar, saudação, nome, título, subtítulo, descrição, botões e redes
+- No celular os botões do Hero ficam em coluna
+- Anos de experiência no Hero são calculados desde abril de 2019
+- Entrada do Hero e a seta animam; seções abaixo da dobra entram ao rolar
+- `prefers-reduced-motion` desliga o movimento, e o HTML não nasce com `opacity: 0`
+- Projetos pessoais ficam visíveis; em seguida, empresas atendidas em cards com logo, nome, tecnologias e resumo
+- A primeira empresa atendida é a Wine, um e-commerce de eventos feito na Globalsys com React e Node.js
+- O bootcamp da Gama Academy aparece como certificado, não como graduação
+- O item ativo do menu usa a seção que mais ocupa a faixa central da tela, inclusive Experiência e Educação
+- Download do currículo aponta para o PDF do idioma ativo em `/cv/`
 - Seção ativa fica em `ActiveNavProvider`
 - Ícone de marca em `components/icons/brand.tsx`
 
@@ -44,7 +51,8 @@ Outros:
 
 ## Arquivos-chave
 
-- `src/app/[locale]/page.tsx`
+- `src/app/page.tsx`
+- `src/components/layout/Portfolio.tsx`
 - `src/components/layout/Header.tsx`, `MainShell.tsx`, `Footer.tsx`
 - `src/components/sections/*.tsx`
 - `src/components/ui/*`

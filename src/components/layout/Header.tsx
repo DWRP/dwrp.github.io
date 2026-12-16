@@ -15,7 +15,11 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useActiveNav } from "@/components/providers/ActiveNavProvider";
 import { useTheme } from "@/components/providers/ThemeProvider";
-import { LOCALE_STORAGE_KEY } from "@/lib/localeRedirect";
+import {
+  LOCALE_CHANGE_EVENT,
+  LOCALE_STORAGE_KEY,
+  localeDocumentTitles,
+} from "@/lib/localeRedirect";
 import { siteConfig } from "@/lib/siteConfig";
 
 
@@ -42,14 +46,6 @@ export default function Header() {
   const toggleMenu = () => setIsMenuOpen((open) => !open);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(LOCALE_STORAGE_KEY, locale);
-    } catch {
-      // ignore
-    }
-  }, [locale]);
-
-  useEffect(() => {
     if (!isMenuOpen) return;
 
     closeButtonRef.current?.focus();
@@ -72,7 +68,6 @@ export default function Header() {
 
   const updateActiveLink = (link?: string) => setActiveMenu(link || "");
 
-  // Hard navigation keeps locale switching reliable on static hosts (GitHub Pages).
   const changeLanguage = (nextLocale: Locale) => {
     if (nextLocale === locale) return;
     try {
@@ -80,9 +75,10 @@ export default function Header() {
     } catch {
       // ignore
     }
-    const hash = window.location.hash;
-    const nextUrl = new URL(`/${nextLocale}/${hash}`, window.location.origin);
-    window.location.assign(nextUrl.href);
+    document.documentElement.lang = nextLocale;
+    document.documentElement.dataset.locale = nextLocale;
+    document.title = localeDocumentTitles[nextLocale];
+    window.dispatchEvent(new Event(LOCALE_CHANGE_EVENT));
   };
 
   return (

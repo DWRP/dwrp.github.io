@@ -1,16 +1,18 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { getTranslations } from "next-intl/server";
+import { anchorProps } from "@/lib/anchors";
+import { getIndexCopy } from "@/i18n/content";
+import type { AppLocale } from "@/i18n/routing";
 import { GraduationCap, Award, Calendar } from "lucide-react";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { FadeInView } from "@/components/motion/FadeInView";
 import { CERT_IDS, DEGREE_IDS } from "@/lib/career";
 
-export async function EducationSection() {
-  const t = await getTranslations("Index");
+export async function EducationSection({ locale }: { locale: AppLocale }) {
+  const t = await getIndexCopy(locale);
 
   return (
     <section
-      id="education"
+      {...anchorProps(locale, "education")}
       className="w-full bg-muted/50 py-16 md:py-28 lg:py-36"
     >
       <div className="container px-4 md:px-6">
@@ -63,7 +65,9 @@ export async function EducationSection() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {CERT_IDS.map((certId, index) => {
                 const issuerKey = `education.certifications.${certId}.issuer`;
+                const periodKey = `education.certifications.${certId}.period`;
                 const issuer = t.has(issuerKey) ? t(issuerKey) : "";
+                const period = t.has(periodKey) ? t(periodKey) : "";
 
                 return (
                   <FadeInView key={certId} delay={index * 0.06}>
@@ -77,6 +81,9 @@ export async function EducationSection() {
                         </h4>
                         {issuer ? (
                           <p className="text-sm text-muted-foreground">{issuer}</p>
+                        ) : null}
+                        {period ? (
+                          <p className="mt-1 text-sm text-muted-foreground">{period}</p>
                         ) : null}
                       </CardContent>
                     </Card>
