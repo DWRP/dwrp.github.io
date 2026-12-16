@@ -9,25 +9,35 @@ Portfolio site built with **Next.js 16**, **React 19**, **TypeScript**, and **Ta
 - SEO metadata + JSON-LD rendered per locale in the static HTML
 - Theme via `ThemeProvider` + localStorage; active nav via React context
 
+Related docs:
+
+- [Spec-Driven Development](./sdd.md)
+- [Product and module specs](./specs/)
+- [Changelog](./CHANGELOG.md)
+- [AGENTS.md](../AGENTS.md)
+
 ## Root
 
 ```
 dwrp.github.io/
 ├── .github/workflows/main.yml   # lint, typecheck, build, e2e, deploy
-├── docs/                        # multilingual docs + this file
+├── .cursor/rules/sdd.mdc        # Spec → Implement → Verify
+├── docs/                        # READMEs, SDD, specs, changelog
 ├── e2e/                         # Playwright suites
 ├── messages/                    # en, pt-BR, es, zh-CN
 ├── public/                      # static assets
 ├── scripts/
 │   ├── analyze.mjs              # bundle analyzer helper
-│   └── postexport.mjs           # root `/` → `/en/` redirect for GH Pages
+│   ├── generate-cv.mjs          # locale CV PDFs into out/cv/
+│   └── postexport.mjs           # root locale redirect for GH Pages
 ├── src/
+├── AGENTS.md
 ├── LICENSE
 ├── next.config.mjs              # export + trailingSlash + next-intl plugin
 ├── package.json                 # packageManager: pnpm
 ├── playwright.config.ts
 ├── pnpm-lock.yaml
-├── pnpm-workspace.yaml          # pnpm build approvals (not a monorepo)
+├── pnpm-workspace.yaml
 ├── postcss.config.mjs
 └── tsconfig.json
 ```
@@ -38,7 +48,7 @@ dwrp.github.io/
 src/
 ├── app/
 │   ├── layout.tsx              # pass-through root layout
-│   ├── page.tsx                # fallback root; postexport writes redirect HTML
+│   ├── page.tsx                # fallback root; postexport writes locale redirect
 │   ├── [locale]/
 │   │   ├── layout.tsx          # fonts, html lang, providers, metadata
 │   │   └── page.tsx            # portfolio page (RSC)
@@ -46,10 +56,11 @@ src/
 │   └── sitemap.ts
 ├── components/
 │   ├── JsonLd.tsx
+│   ├── LiveText.tsx            # years of experience and copyright year
 │   ├── layout/                 # Header, Footer, MainShell
 │   ├── motion/                 # FadeIn, FadeInView, BounceHint
 │   ├── providers/              # ThemeProvider, ActiveNavProvider
-│   ├── sections/               # Hero…Contact + SectionHeader
+│   ├── sections/               # Hero…Contact, tabs, SectionHeader
 │   ├── icons/
 │   └── ui/                     # shadcn primitives
 ├── hooks/
@@ -59,8 +70,9 @@ src/
 │   ├── request.ts
 │   └── navigation.ts
 ├── lib/
+│   ├── career.ts
+│   ├── localeRedirect.ts
 │   ├── metadata.ts
-│   ├── motion.ts
 │   ├── siteConfig.ts
 │   └── utils.ts
 ├── styles/globals.css
@@ -72,4 +84,17 @@ src/
 - Tailwind v4 is CSS-first (`globals.css`); there is no `tailwind.config.ts`.
 - Package manager of truth is **pnpm** (`pnpm-lock.yaml` + CI).
 - Locale URLs use `localePrefix: "always"` (`/en/`, `/pt-BR/`, …).
+- `/` redirects with a sync script: saved locale, else browser language, else `en`.
 - Changelog lives at [`docs/CHANGELOG.md`](./CHANGELOG.md).
+
+## Scripts
+
+- `pnpm dev` — development server (`/en/` and the other locale routes)
+- `pnpm build` — static export, locale redirect, and CV PDFs → `/out`
+- `pnpm lint` / `pnpm typecheck`
+- `pnpm test:e2e` — Playwright against `out/`
+
+---
+
+**Last updated:** December 2026  
+**Maintainer:** Douglas Pardim

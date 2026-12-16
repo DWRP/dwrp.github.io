@@ -6,8 +6,11 @@
 [![CI/CD](https://github.com/dwrp/dwrp.github.io/actions/workflows/main.yml/badge.svg)](https://github.com/dwrp/dwrp.github.io/actions)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
+[![pnpm](https://img.shields.io/badge/pnpm-12-yellow)](https://pnpm.io/)
 
-> 🌍 **Idiomas**: [English](../README.md) | **Português** | [Español](./README-es.md)
+> 🌍 **Idiomas**: [English](../README.md) | **Português** | [Español](./README-es.md) | [中文](./README-zh-CN.md)
+>
+> 📚 **Documentação**: [Estrutura](./project-structure.md) | [SDD](./sdd.md) | [Specs](./specs/) | [Changelog](./CHANGELOG.md) | [AGENTS](../AGENTS.md)
 
 Bem-vindo ao meu site pessoal! Este repositório contém o código fonte do meu portfólio profissional, onde apresento minha trajetória, tecnologias que domino, projetos desenvolvidos e informações de contato.
 
@@ -30,6 +33,7 @@ Site pessoal construído com as mais modernas tecnologias web, focado em perform
 - **[Next.js 16](https://nextjs.org/)** - Framework React com export estático
 - **[React 19](https://react.dev/)** - Biblioteca JavaScript para interfaces
 - **[TypeScript](https://www.typescriptlang.org/)** - Superset tipado do JavaScript
+- **[pnpm](https://pnpm.io/)** - Gerenciador de pacotes do projeto
 
 ### UI/UX
 - **[Tailwind CSS v4](https://tailwindcss.com/)** - Framework CSS utilitário
@@ -74,14 +78,14 @@ Site pessoal construído com as mais modernas tecnologias web, focado em perform
 
 Rotas localizadas em `src/app/[locale]/`, i18n em `src/i18n/`, seções em `src/components/sections/`, e testes em `e2e/`.
 
-Para o mapa completo, veja [project-structure.md](./project-structure.md).
+Detalhes: [project-structure.md](./project-structure.md). Specs de comportamento: [specs/](./specs/). Workflow de mudanças: [sdd.md](./sdd.md).
 
 ## 🔧 Como Usar
 
 ### Pré-requisitos
 
 - Node.js 22+
-- [pnpm](https://pnpm.io/)
+- pnpm 12+ (via Corepack ou instalação global)
 
 ### Instalação
 
@@ -95,7 +99,7 @@ pnpm install
 
 ```bash
 pnpm dev
-# http://localhost:3000
+# http://localhost:3000/en/
 ```
 
 ### Build de Produção
@@ -122,12 +126,12 @@ O deploy é automático via GitHub Actions quando há push na branch `main`. A a
 
 O projeto suporta 4 idiomas:
 
-- 🇧🇷 **Português do Brasil** (pt-BR) - Idioma padrão
-- 🇺🇸 **Inglês** (en)
+- 🇺🇸 **Inglês** (en) — default no código (`defaultLocale`)
+- 🇧🇷 **Português do Brasil** (pt-BR)
 - 🇪🇸 **Espanhol** (es)
 - 🇨🇳 **Chinês Simplificado** (zh-CN)
 
-As traduções são gerenciadas através de arquivos JSON na pasta `messages/`. O idioma é selecionado pelo usuário e armazenado no localStorage para persistência entre sessões.
+As traduções ficam em `messages/`. Cada idioma tem uma URL própria (`/en/`, `/pt-BR/`, `/es/`, `/zh-CN/`). Na primeira visita, `/` usa o idioma salvo ou o do navegador.
 
 ## 🎨 Customização
 
@@ -204,5 +208,5 @@ Este projeto está licenciado sob a [Licença MIT](../LICENSE) - veja o arquivo 
 
 **Desenvolvido com ❤️ por Douglas Pardim**
 
-*Última atualização: Janeiro 2025*
+*Última atualização: Novembro 2026*
 
