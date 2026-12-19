@@ -56,7 +56,7 @@ test.describe("cv", () => {
       expect(extracted.text).toContain("Douglas Pardim");
       expect(extracted.text).toContain("Globalsys");
       expect(extracted.text).not.toContain(skillsHeading[locale]);
-      expect(extracted.text).not.toContain("99695");
+      expect(extracted.text).toContain("99695");
     });
   }
 });

@@ -56,7 +56,7 @@
                     "description": "使用 React、Next.js、TypeScript 和 React Native 开发 Web 与移动应用，关注性能和可扩展性。",
                     "achievements": [
                         "REST 与 GraphQL 集成，包括 Strapi 及其他 Headless CMS",
-                        "Atomic Design、SEO 与性能指标优化",
+                        "在 Web 交付中使用 Atomic Design、SEO 和性能指标",
                         "与跨职能团队协作",
                         "以可扩展性为重点的 Web 与移动交付"
                     ]
@@ -67,8 +67,8 @@
                     "period": "2021年1月 – 2023年5月",
                     "description": "使用 Node.js、React 和 React Native 改进内部与外部体验。",
                     "achievements": [
-                        "按期交付，代码清晰且可扩展",
-                        "加强团队协作",
+                        "按期交付需求，代码清晰且可扩展",
+                        "与团队协作完成开发交付",
                         "持续改进开发流程"
                     ]
                 },
@@ -78,7 +78,7 @@
                     "period": "2019年4月 – 2021年1月",
                     "description": "处理内部需求，完成系统自动化并将 VBA 迁移到 Python。",
                     "achievements": [
-                        "将系统接入 SAP 脚本模块",
+                        "将内部系统接入 SAP 脚本模块",
                         "使用 Node.js 开发内部系统",
                         "自动化以及 VBA 到 Python 的迁移"
                     ]
@@ -89,9 +89,9 @@
                     "period": "2013年3月 – 2014年4月",
                     "description": "计算机维护、网络用户管理和用户支持。",
                     "achievements": [
-                        "计算机维护",
-                        "网络用户管理",
-                        "内部用户支持"
+                        "维护业务所用的计算机",
+                        "管理内部网络用户",
+                        "支持内部用户使用系统"
                     ]
                 }
             },
@@ -219,6 +219,7 @@
             "scrollToAbout": "滚动到关于部分",
             "cta": {
                 "email": "发送邮件",
+                "phone": "电话",
                 "linkedin": "LinkedIn",
                 "github": "GitHub",
                 "cv": "下载简历"

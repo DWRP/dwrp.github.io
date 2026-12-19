@@ -56,7 +56,7 @@
                     "description": "Built web and mobile applications with React, Next.js, TypeScript, and React Native, focused on performance and scalability.",
                     "achievements": [
                         "REST and GraphQL integrations, including Strapi and other headless CMS",
-                        "Atomic Design, SEO, and performance metrics",
+                        "Used Atomic Design, SEO, and performance metrics on web deliveries",
                         "Collaboration with multidisciplinary teams",
                         "Web and mobile delivery with a focus on scalability"
                     ]
@@ -67,8 +67,8 @@
                     "period": "Jan 2021 – May 2023",
                     "description": "Built with Node.js, React, and React Native to improve internal and external experiences.",
                     "achievements": [
-                        "Met deadlines with organized, scalable code",
-                        "Closer collaboration across the team",
+                        "Delivered requests on time, with organized, scalable code",
+                        "Collaborated with the team on development deliveries",
                         "Ongoing improvements to the development process"
                     ]
                 },
@@ -78,7 +78,7 @@
                     "period": "Apr 2019 – Jan 2021",
                     "description": "Handled internal demands, automating systems and migrating VBA to Python.",
                     "achievements": [
-                        "Integrated systems with SAP's scripting module",
+                        "Integrated internal systems with SAP's scripting module",
                         "Built internal systems with Node.js",
                         "Automation and VBA-to-Python migration"
                     ]
@@ -89,9 +89,9 @@
                     "period": "Mar 2013 – Apr 2014",
                     "description": "Computer maintenance, network user administration, and user support.",
                     "achievements": [
-                        "Computer maintenance",
-                        "Network user administration",
-                        "Support for internal users"
+                        "Maintained the operation's computers",
+                        "Administered users on the internal network",
+                        "Supported internal users in using the systems"
                     ]
                 }
             },
@@ -219,6 +219,7 @@
             "scrollToAbout": "Scroll to about section",
             "cta": {
                 "email": "Send Email",
+                "phone": "Phone",
                 "linkedin": "LinkedIn",
                 "github": "GitHub",
                 "cv": "Download CV"

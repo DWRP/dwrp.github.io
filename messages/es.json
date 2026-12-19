@@ -56,7 +56,7 @@
                     "description": "Desarrollo de aplicaciones web y móviles con React, Next.js, TypeScript y React Native, con foco en rendimiento y escalabilidad.",
                     "achievements": [
                         "Integraciones REST y GraphQL, incluido Strapi y otros CMS headless",
-                        "Atomic Design, SEO y métricas de rendimiento",
+                        "Uso de Atomic Design, SEO y métricas de rendimiento en las entregas web",
                         "Colaboración con equipos multidisciplinarios",
                         "Entrega web y móvil con foco en escalabilidad"
                     ]
@@ -67,8 +67,8 @@
                     "period": "ene/2021 – may/2023",
                     "description": "Desarrollo con Node.js, React y React Native para mejorar la experiencia interna y externa.",
                     "achievements": [
-                        "Entregas en plazo, con código organizado y escalable",
-                        "Más colaboración en el equipo",
+                        "Entrega de las demandas en plazo, con código organizado y escalable",
+                        "Colaboración con el equipo en las entregas del desarrollo",
                         "Mejoras continuas en el proceso de desarrollo"
                     ]
                 },
@@ -78,8 +78,8 @@
                     "period": "abr/2019 – ene/2021",
                     "description": "Atención de demandas internas, con automatización y migración de VBA a Python.",
                     "achievements": [
-                        "Integración de sistemas con el módulo de scripts de SAP",
-                        "Desarrollo de sistemas con Node.js",
+                        "Integración de los sistemas internos con el módulo de scripts de SAP",
+                        "Desarrollo de sistemas internos con Node.js",
                         "Automatización y migración de VBA a Python"
                     ]
                 },
@@ -89,9 +89,9 @@
                     "period": "mar/2013 – abr/2014",
                     "description": "Mantenimiento de computadoras, administración de usuarios en la red y soporte a usuarios.",
                     "achievements": [
-                        "Mantenimiento de computadoras",
-                        "Administración de usuarios en la red",
-                        "Soporte a usuarios internos"
+                        "Mantenimiento de las computadoras de la operación",
+                        "Administración de los usuarios de la red interna",
+                        "Soporte a los usuarios internos en el uso de los sistemas"
                     ]
                 }
             },
@@ -219,6 +219,7 @@
             "scrollToAbout": "Ir a la sección sobre mí",
             "cta": {
                 "email": "Enviar Email",
+                "phone": "Teléfono",
                 "linkedin": "LinkedIn",
                 "github": "GitHub",
                 "cv": "Descargar CV"

@@ -4,7 +4,7 @@ import { anchorProps } from "@/lib/anchors";
 import { getIndexCopy } from "@/i18n/content";
 import type { AppLocale } from "@/i18n/routing";
 import { cvFileName, cvPath } from "@/lib/career";
-import { Mail, Download, ArrowRight } from "lucide-react";
+import { Mail, Phone, Download, ArrowRight } from "lucide-react";
 import { Github, Linkedin } from "@/components/icons/brand";
 import { SectionHeader } from "@/components/sections/SectionHeader";
 import { siteConfig } from "@/lib/siteConfig";
@@ -19,6 +19,12 @@ export async function ContactSection({ locale }: { locale: AppLocale }) {
       label: t("contact.cta.email"),
       href: `mailto:${siteConfig.email}`,
       value: siteConfig.email,
+    },
+    {
+      icon: Phone,
+      label: t("contact.cta.phone"),
+      href: `tel:${siteConfig.phone}`,
+      value: siteConfig.phoneDisplay,
     },
     {
       icon: Linkedin,
@@ -47,7 +53,7 @@ export async function ContactSection({ locale }: { locale: AppLocale }) {
         />
 
         <div className="mx-auto max-w-4xl">
-          <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {contactLinks.map((link, index) => {
               const Icon = link.icon;
               return (
