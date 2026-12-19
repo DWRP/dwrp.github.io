@@ -64,13 +64,13 @@ export function ExperienceJobs({
                         {job.position}
                       </h3>
                       <div className="mb-2 flex items-start gap-2 font-semibold text-primary">
-                        <Briefcase className="mt-1 h-4 w-4 shrink-0" />
+                        <Briefcase className="mt-1 h-4 w-4 shrink-0" aria-hidden />
                         <span className="break-words">{job.company}</span>
                       </div>
                     </div>
                     <div className="flex flex-col gap-2">
                       <Badge variant="secondary" className="w-fit">
-                        <Calendar className="mr-1 h-3 w-3" />
+                        <Calendar className="mr-1 h-3 w-3" aria-hidden />
                         {job.period}
                       </Badge>
                     </div>
@@ -81,7 +81,7 @@ export function ExperienceJobs({
                   <div id={regionId} hidden={!isExpanded}>
                     {isExpanded && (
                       <>
-                        <h4 className="mb-3 text-sm font-semibold tracking-wide uppercase">
+                        <h4 className="mb-3 text-sm font-semibold tracking-wide">
                           {achievementsTitle}
                         </h4>
                         <ul className="space-y-2">
@@ -109,12 +109,12 @@ export function ExperienceJobs({
                   >
                     {isExpanded ? (
                       <>
-                        <ChevronUp className="mr-1 h-4 w-4" />
+                        <ChevronUp className="mr-1 h-4 w-4" aria-hidden />
                         {viewLess}
                       </>
                     ) : (
                       <>
-                        <ChevronDown className="mr-1 h-4 w-4" />
+                        <ChevronDown className="mr-1 h-4 w-4" aria-hidden />
                         {viewMore}
                       </>
                     )}

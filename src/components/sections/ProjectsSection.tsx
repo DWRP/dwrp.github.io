@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { anchorProps } from "@/lib/anchors";
 import { getIndexCopy } from "@/i18n/content";
 import type { AppLocale } from "@/i18n/routing";
@@ -58,7 +59,7 @@ export async function ProjectsSection({ locale }: { locale: AppLocale }) {
                       {tags && tags.length > 0 && (
                         <div className="mb-4 flex flex-wrap gap-2">
                           {tags.map((tag) => (
-                            <Badge key={tag} variant="outline" className="text-xs">
+                            <Badge key={tag} variant="outline" className="text-xs" translate="no">
                               {tag}
                             </Badge>
                           ))}
@@ -67,17 +68,16 @@ export async function ProjectsSection({ locale }: { locale: AppLocale }) {
                     </div>
                     <div className="flex flex-wrap gap-2 border-t pt-4">
                       {project.hasLink && (
-                        <a
-                          href={t(`projects.projects-infos.${project.id}.link`)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1"
-                        >
-                          <Button variant="default" className="w-full">
-                            <ExternalLink className="mr-2 h-4 w-4" />
+                        <Button asChild variant="default" className="flex-1">
+                          <a
+                            href={t(`projects.projects-infos.${project.id}.link`)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink className="mr-2 h-4 w-4" aria-hidden />
                             {t("projects.cta")}
-                          </Button>
-                        </a>
+                          </a>
+                        </Button>
                       )}
                       {project.hasGithub && (
                         <a
@@ -87,14 +87,12 @@ export async function ProjectsSection({ locale }: { locale: AppLocale }) {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={t("projects.github")}
-                          className={project.hasLink ? "" : "flex-1"}
+                          className={cn(
+                            buttonVariants({ variant: "outline" }),
+                            project.hasLink ? "" : "flex-1"
+                          )}
                         >
-                          <Button
-                            variant="outline"
-                            className={project.hasLink ? "" : "w-full"}
-                          >
-                            <Github className="h-4 w-4" aria-hidden />
-                          </Button>
+                          <Github className="h-4 w-4" aria-hidden />
                         </a>
                       )}
                     </div>
@@ -109,16 +107,16 @@ export async function ProjectsSection({ locale }: { locale: AppLocale }) {
           <p className="mb-4 text-muted-foreground">
             {t("projects.moreProjects")}
           </p>
-          <a
-            href={siteConfig.links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button variant="outline" size="lg">
+          <Button asChild variant="outline" size="lg">
+            <a
+              href={siteConfig.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Github className="mr-2 h-5 w-5" aria-hidden />
               {t("projects.github")}
-            </Button>
-          </a>
+            </a>
+          </Button>
         </FadeInView>
 
         <div className="mt-20">
@@ -146,7 +144,7 @@ export async function ProjectsSection({ locale }: { locale: AppLocale }) {
                       <h3 className="font-display text-xl font-bold">
                         {t(`projects.companies.${client.id}.name`)}
                       </h3>
-                      <p className="mt-1 text-sm font-semibold text-primary">
+                      <p className="mt-1 text-sm font-semibold text-primary" translate="no">
                         {t(`projects.companies.${client.id}.stack`)}
                       </p>
                       <p className="mt-2 text-pretty text-sm text-muted-foreground">

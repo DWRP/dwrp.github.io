@@ -29,15 +29,15 @@ export async function HeroSection({ locale }: { locale: AppLocale }) {
         </FadeIn>
 
         <FadeIn delay={0.08}>
-          <p className="font-display mt-3 text-4xl font-bold tracking-tight text-balance text-white sm:text-6xl md:text-7xl">
+          <h1 className="font-display mt-3 text-4xl font-bold tracking-tight text-balance text-white sm:text-6xl md:text-7xl">
             {t("hero.name")}
-          </p>
+          </h1>
         </FadeIn>
 
         <FadeIn delay={0.16}>
-          <h1 className="font-display mt-4 text-2xl font-semibold text-balance text-white sm:text-4xl">
+          <p className="font-display mt-4 text-2xl font-semibold text-balance text-white sm:text-4xl">
             {t("hero.title")}
-          </h1>
+          </p>
         </FadeIn>
 
         <FadeIn delay={0.22}>
@@ -54,10 +54,10 @@ export async function HeroSection({ locale }: { locale: AppLocale }) {
 
         <FadeIn delay={0.34}>
           <div className="mt-8">
-            <p className="font-display text-4xl font-bold text-white sm:text-5xl">
+            <p className="font-display text-4xl font-bold tabular-nums text-white sm:text-5xl">
               <YearsText template={t.raw("hero.stats.experience") as string} />
             </p>
-            <p className="mt-1 text-sm font-medium tracking-wide text-white/80 uppercase">
+            <p className="mt-1 text-sm font-medium tracking-wide text-white/80">
               {t("hero.stats.experienceLabel")}
             </p>
           </div>
@@ -67,37 +67,32 @@ export async function HeroSection({ locale }: { locale: AppLocale }) {
           delay={0.4}
           className="mt-8 flex w-full max-w-sm flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center"
         >
-          <a href="#projects" className="w-full sm:w-auto">
-            <Button
-              size="lg"
-              className="w-full bg-white font-semibold text-[hsl(173_80%_26%)] shadow-lg hover:bg-white/90 sm:w-auto"
-            >
-              {t("hero.cta.projects")}
-            </Button>
-          </a>
-          <a href="#contact" className="w-full sm:w-auto">
-            <Button
-              size="lg"
-              variant="outline"
-              className="w-full border-white/80 bg-transparent font-semibold text-white hover:bg-white/10 hover:text-white sm:w-auto"
-            >
-              {t("hero.cta.contact")}
-            </Button>
-          </a>
-          <a
-            href={cvPath(locale)}
-            download={cvFileName(locale)}
-            className="w-full sm:w-auto"
+          <Button
+            asChild
+            size="lg"
+            className="w-full bg-white font-semibold text-[hsl(173_80%_26%)] shadow-lg hover:bg-white/90 sm:w-auto"
           >
-            <Button
-              size="lg"
-              variant="ghost"
-              className="w-full font-semibold text-white hover:bg-white/10 hover:text-white sm:w-auto"
-            >
-              <Download className="mr-2 h-5 w-5" />
+            <a href="#projects">{t("hero.cta.projects")}</a>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="w-full border-white/80 bg-transparent font-semibold text-white hover:bg-white/10 hover:text-white sm:w-auto"
+          >
+            <a href="#contact">{t("hero.cta.contact")}</a>
+          </Button>
+          <Button
+            asChild
+            size="lg"
+            variant="ghost"
+            className="w-full font-semibold text-white hover:bg-white/10 hover:text-white sm:w-auto"
+          >
+            <a href={cvPath(locale)} download={cvFileName(locale)}>
+              <Download className="mr-2 h-5 w-5" aria-hidden />
               {t("hero.cta.cv")}
-            </Button>
-          </a>
+            </a>
+          </Button>
         </FadeIn>
 
         <FadeIn delay={0.48} className="mt-8 flex justify-center gap-3">
@@ -106,7 +101,7 @@ export async function HeroSection({ locale }: { locale: AppLocale }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t("contact.socialGithub")}
-            className="rounded-full border border-white/35 bg-white/10 p-3 text-white transition hover:bg-white/20"
+            className="rounded-full border border-white/35 bg-white/10 p-3 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
           >
             <Github className="h-5 w-5" aria-hidden />
           </a>
@@ -115,14 +110,14 @@ export async function HeroSection({ locale }: { locale: AppLocale }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t("contact.socialLinkedin")}
-            className="rounded-full border border-white/35 bg-white/10 p-3 text-white transition hover:bg-white/20"
+            className="rounded-full border border-white/35 bg-white/10 p-3 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
           >
             <Linkedin className="h-5 w-5" aria-hidden />
           </a>
           <a
             href={`mailto:${siteConfig.email}`}
             aria-label={t("contact.socialEmail")}
-            className="rounded-full border border-white/35 bg-white/10 p-3 text-white transition hover:bg-white/20"
+            className="rounded-full border border-white/35 bg-white/10 p-3 text-white transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
           >
             <Mail className="h-5 w-5" aria-hidden />
           </a>
@@ -132,7 +127,7 @@ export async function HeroSection({ locale }: { locale: AppLocale }) {
           <a
             href="#about"
             aria-label={t("contact.scrollToAbout")}
-            className="inline-flex text-white/80 transition hover:text-white"
+            className="inline-flex rounded-sm text-white/80 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
           >
             <ArrowDown className="h-7 w-7" aria-hidden />
           </a>

@@ -43,7 +43,7 @@ export async function AboutSection({ locale }: { locale: AppLocale }) {
               variant="secondary"
               className="h-auto max-w-full whitespace-normal px-4 py-2 text-left text-sm"
             >
-              <span className="min-w-0 text-balance">
+              <span className="min-w-0 text-balance tabular-nums">
                 <YearsText template={t.raw("about.intro") as string} />
               </span>
             </Badge>
@@ -62,7 +62,7 @@ export async function AboutSection({ locale }: { locale: AppLocale }) {
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {highlights.map((item) => (
                     <div key={item} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
                       <span className="text-sm md:text-base">{item}</span>
                     </div>
                   ))}

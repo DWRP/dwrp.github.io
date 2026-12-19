@@ -7,24 +7,28 @@ const locales = [
     hero: /Fullstack Developer/i,
     greeting: /Hi, I'm/i,
     label: "English",
+    language: "Language",
   },
   {
     lang: "pt-BR",
     hero: /Desenvolvedor Fullstack/i,
     greeting: /Olá, eu sou/i,
     label: "Português",
+    language: "Idioma",
   },
   {
     lang: "es",
     hero: /Desarrollador Fullstack/i,
     greeting: /Hola, soy/i,
     label: "Español",
+    language: "Idioma",
   },
   {
     lang: "zh-CN",
     hero: /全栈/,
     greeting: /你好，我是/,
     label: "中文",
+    language: "语言",
   },
 ] as const;
 
@@ -45,7 +49,7 @@ test.describe("i18n", () => {
       await expect(page.locator("#home")).toContainText(locale.greeting);
       await expect(page.locator("#home")).toContainText("Douglas Pardim");
       await expect(page.locator("#home")).toContainText(locale.hero);
-      await expect(visiblePanel(page).getByLabel("Language")).toContainText(
+      await expect(visiblePanel(page).getByLabel(locale.language)).toContainText(
         locale.label,
       );
     });
@@ -62,7 +66,7 @@ test.describe("i18n", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.locator("#home")).toContainText(/Desenvolvedor Fullstack/i);
     await expect(page.locator("#home")).toContainText(/Olá, eu sou/i);
-    await expect(visiblePanel(page).getByLabel("Language")).toContainText(
+    await expect(visiblePanel(page).getByLabel("Idioma")).toContainText(
       "Português",
     );
   });
@@ -76,7 +80,7 @@ test.describe("i18n", () => {
     await expectRootPath(page);
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
     await expect(page.locator("#home")).toContainText(/Olá, eu sou/i);
-    await expect(visiblePanel(page).getByLabel("Language")).toContainText(
+    await expect(visiblePanel(page).getByLabel("Idioma")).toContainText(
       "Português",
     );
     await context.close();
@@ -88,14 +92,14 @@ test.describe("i18n", () => {
     await page.goto("/es/");
     await expectRootPath(page);
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
-    await expect(visiblePanel(page).getByLabel("Language")).toContainText(
+    await expect(visiblePanel(page).getByLabel("Idioma")).toContainText(
       "Español",
     );
 
     await page.goto("/");
     await expectRootPath(page);
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
-    await expect(visiblePanel(page).getByLabel("Language")).toContainText(
+    await expect(visiblePanel(page).getByLabel("Idioma")).toContainText(
       "Español",
     );
   });

@@ -12,7 +12,14 @@
                 "pt-BR": "Português",
                 "es": "Espanhol",
                 "zh-CN": "Chinês"
-            }
+            },
+            "skipToContent": "Pular para o conteúdo",
+            "openMenu": "Abrir menu",
+            "closeMenu": "Fechar menu",
+            "language": "Idioma",
+            "primaryNav": "Principal",
+            "mobileNav": "Navegação móvel",
+            "footerNav": "Rodapé"
         },
         "hero": {
             "greeting": "Olá, eu sou",
@@ -101,7 +108,7 @@
         },
         "skills": {
             "title": "Habilidades e Tecnologias",
-            "subtitle": "Ferramentas que domino para criar soluções incríveis",
+            "subtitle": "Frontend, backend, mobile, nuvem e as ferramentas usadas nas entregas",
             "frontend": {
                 "title": "Frontend",
                 "description": "Interfaces modernas e responsivas"
@@ -211,7 +218,7 @@
         "contact": {
             "title": "Vamos Trabalhar Juntos?",
             "subtitle": "Estou sempre aberto a novos desafios e oportunidades",
-            "description": "Se você busca um desenvolvedor Fullstack apaixonado por soluções inovadoras, estou pronto para colaborar e contribuir com o sucesso do seu projeto. Vamos criar algo incrível juntos!",
+            "description": "Desenvolvo aplicações web e mobile com React, Node.js e C#/.NET. Se você tem um projeto em mente, envie uma mensagem e conversamos sobre o trabalho.",
             "info": "Onde me encontrar",
             "socialGithub": "Perfil no GitHub",
             "socialLinkedin": "Perfil no LinkedIn",

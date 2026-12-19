@@ -22,7 +22,6 @@ import {
 } from "@/lib/localeRedirect";
 import { siteConfig } from "@/lib/siteConfig";
 
-
 const NAV_LINKS = [
   "about",
   "experience",
@@ -31,6 +30,12 @@ const NAV_LINKS = [
   "projects",
   "contact",
 ] as const;
+
+const NAV_LINK_CLASS =
+  "rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export default function Header() {
   const t = useTranslations("Index");
@@ -41,6 +46,7 @@ export default function Header() {
   const menuId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const closeMenu = () => setIsMenuOpen(false);
   const toggleMenu = () => setIsMenuOpen((open) => !open);
@@ -54,6 +60,27 @@ export default function Header() {
       if (event.key === "Escape") {
         closeMenu();
         menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialogRef.current) return;
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+      ).filter((element) => !element.hasAttribute("disabled"));
+
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
@@ -87,18 +114,26 @@ export default function Header() {
         <button
           type="button"
           className="fixed inset-0 z-[90] bg-black/50 lg:hidden"
-          aria-label="Close menu"
+          aria-label={t("nav.closeMenu")}
           onClick={closeMenu}
         />
       )}
 
-      <header className="fixed z-50 flex h-14 w-full items-center justify-between gap-2 border-b border-border/80 bg-background/90 px-3 backdrop-blur-md sm:px-4 lg:px-6">
+      <header className="fixed z-50 flex h-14 w-full items-center justify-between gap-2 border-b border-border/80 bg-background/90 px-3 pt-[env(safe-area-inset-top)] backdrop-blur-md sm:px-4 lg:px-6">
         <a
-          className="flex items-center"
+          className="flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           href="#home"
+          aria-label={siteConfig.name}
           onClick={() => updateActiveLink()}
         >
-          <Image src="/dwrp.svg" alt="" width={40} height={40} aria-hidden />
+          <Image
+            src="/dwrp.svg"
+            alt=""
+            width={40}
+            height={40}
+            aria-hidden
+            priority
+          />
           <span className="font-display ml-2 hidden font-bold tracking-tight xl:inline">
             {siteConfig.name}
           </span>
@@ -106,12 +141,12 @@ export default function Header() {
 
         <nav
           className="ml-auto hidden gap-4 lg:flex xl:gap-6"
-          aria-label="Primary"
+          aria-label={t("nav.primaryNav")}
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link}
-              className={`text-sm font-medium underline-offset-4 hover:underline ${checkActiveLink(link)}`}
+              className={`${NAV_LINK_CLASS} ${checkActiveLink(link)}`}
               href={`#${link}`}
               onClick={() => updateActiveLink(link)}
             >
@@ -128,9 +163,9 @@ export default function Header() {
           >
             <SelectTrigger
               className="w-[7.25rem] sm:w-32"
-              aria-label="Language"
+              aria-label={t("nav.language")}
             >
-              <SelectValue placeholder="Language" />
+              <SelectValue placeholder={t("nav.language")} />
             </SelectTrigger>
             <SelectContent>
               {locales.map((item) => (
@@ -149,9 +184,9 @@ export default function Header() {
             }
           >
             {isDarkMode ? (
-              <Sun className="h-5 w-5" />
+              <Sun className="h-5 w-5" aria-hidden />
             ) : (
-              <Moon className="h-5 w-5" />
+              <Moon className="h-5 w-5" aria-hidden />
             )}
           </Button>
           <Button
@@ -162,55 +197,56 @@ export default function Header() {
             onClick={toggleMenu}
             aria-expanded={isMenuOpen}
             aria-controls={menuId}
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-label={isMenuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
           >
             {isMenuOpen ? (
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" aria-hidden />
             ) : (
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5" aria-hidden />
             )}
           </Button>
         </div>
-
-        <div
-          id={menuId}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          hidden={!isMenuOpen}
-          className={`fixed top-0 right-0 z-[100] h-full w-[min(16rem,85vw)] transform overflow-y-auto bg-background shadow-lg transition-transform duration-300 ease-in-out lg:hidden ${
-            isMenuOpen ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          <button
-            ref={closeButtonRef}
-            type="button"
-            onClick={closeMenu}
-            className="absolute top-4 right-4 rounded-md p-2 text-muted-foreground hover:text-foreground"
-            aria-label="Close menu"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          <nav
-            className="mt-8 flex flex-col items-start space-y-4 p-4"
-            aria-label="Mobile"
-          >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link}
-                className={`text-sm font-medium underline-offset-4 hover:underline ${checkActiveLink(link)}`}
-                href={`#${link}`}
-                onClick={() => {
-                  updateActiveLink(link);
-                  closeMenu();
-                }}
-              >
-                {t(`nav.${link}`)}
-              </a>
-            ))}
-          </nav>
-        </div>
       </header>
+
+      <div
+        ref={dialogRef}
+        id={menuId}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("nav.mobileNav")}
+        hidden={!isMenuOpen}
+        className={`fixed inset-y-0 right-0 z-[100] h-dvh w-[min(16rem,85vw)] transform overflow-y-auto overscroll-contain bg-background shadow-lg transition-transform duration-300 ease-in-out lg:hidden ${
+          isMenuOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <button
+          ref={closeButtonRef}
+          type="button"
+          onClick={closeMenu}
+          className="absolute top-4 right-4 rounded-md p-2 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          aria-label={t("nav.closeMenu")}
+        >
+          <X className="h-5 w-5" aria-hidden />
+        </button>
+        <nav
+          className="mt-8 flex flex-col items-start space-y-4 p-4"
+          aria-label={t("nav.mobileNav")}
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link}
+              className={`${NAV_LINK_CLASS} ${checkActiveLink(link)}`}
+              href={`#${link}`}
+              onClick={() => {
+                updateActiveLink(link);
+                closeMenu();
+              }}
+            >
+              {t(`nav.${link}`)}
+            </a>
+          ))}
+        </nav>
+      </div>
     </>
   );
 }

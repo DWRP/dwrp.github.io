@@ -66,11 +66,12 @@ export async function ContactSection({ locale }: { locale: AppLocale }) {
                         ? "noopener noreferrer"
                         : undefined
                     }
+                    className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
                     <Card className="card-hover group h-full cursor-pointer border-primary/15 shadow-lg">
                       <CardContent className="p-6 text-center">
                         <div className="mb-4 inline-flex rounded-full bg-primary p-4 text-primary-foreground transition-transform group-hover:scale-105">
-                          <Icon className="h-6 w-6" />
+                          <Icon className="h-6 w-6" aria-hidden />
                         </div>
                         <h3 className="mb-2 font-semibold">{link.label}</h3>
                         <p className="break-all text-sm text-muted-foreground">
@@ -90,7 +91,7 @@ export async function ContactSection({ locale }: { locale: AppLocale }) {
               <CardContent className="p-8 md:p-12">
                 <div className="space-y-6 text-center">
                   <div className="mb-4 inline-flex rounded-full bg-primary p-4 text-primary-foreground">
-                    <Mail className="h-8 w-8" />
+                    <Mail className="h-8 w-8" aria-hidden />
                   </div>
                   <h3 className="font-display text-2xl font-bold md:text-3xl">
                     {t("contact.readyTitle")}
@@ -99,27 +100,24 @@ export async function ContactSection({ locale }: { locale: AppLocale }) {
                     {t("contact.readyDescription")}
                   </p>
                   <div className="flex flex-col items-stretch justify-center gap-3 pt-4 sm:flex-row sm:flex-wrap">
-                    <a href={`mailto:${siteConfig.email}`} className="w-full sm:w-auto">
-                      <Button size="lg" className="w-full font-semibold shadow-xl sm:w-auto">
-                        <Mail className="mr-2 h-5 w-5" />
+                    <Button asChild size="lg" className="w-full font-semibold shadow-xl sm:w-auto">
+                      <a href={`mailto:${siteConfig.email}`}>
+                        <Mail className="mr-2 h-5 w-5" aria-hidden />
                         {t("contact.cta.email")}
-                        <ArrowRight className="ml-2 h-5 w-5" />
-                      </Button>
-                    </a>
-                    <a
-                      href={cvPath(locale)}
-                      download={cvFileName(locale)}
-                      className="w-full sm:w-auto"
+                        <ArrowRight className="ml-2 h-5 w-5" aria-hidden />
+                      </a>
+                    </Button>
+                    <Button
+                      asChild
+                      size="lg"
+                      variant="outline"
+                      className="w-full font-semibold sm:w-auto"
                     >
-                      <Button
-                        size="lg"
-                        variant="outline"
-                        className="w-full font-semibold sm:w-auto"
-                      >
-                        <Download className="mr-2 h-5 w-5" />
+                      <a href={cvPath(locale)} download={cvFileName(locale)}>
+                        <Download className="mr-2 h-5 w-5" aria-hidden />
                         {t("contact.cta.cv")}
-                      </Button>
-                    </a>
+                      </a>
+                    </Button>
                   </div>
                 </div>
               </CardContent>

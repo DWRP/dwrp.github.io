@@ -33,7 +33,7 @@ export async function SkillsSection({ locale }: { locale: AppLocale }) {
                   <CardContent className="p-6">
                     <div className="mb-4 flex items-center gap-3">
                       <div className="rounded-lg bg-primary/10 p-3 text-primary">
-                        <Icon className="h-6 w-6" />
+                        <Icon className="h-6 w-6" aria-hidden />
                       </div>
                       <div>
                         <h3 className="font-display text-xl font-bold">
@@ -46,7 +46,7 @@ export async function SkillsSection({ locale }: { locale: AppLocale }) {
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {skillGroups[category.id].map((skill) => (
-                        <Badge key={skill} variant="secondary">
+                        <Badge key={skill} variant="secondary" translate="no">
                           {skill}
                         </Badge>
                       ))}

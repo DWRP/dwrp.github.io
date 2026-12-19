@@ -30,7 +30,7 @@ export async function EducationSection({ locale }: { locale: AppLocale }) {
                   <CardContent className="p-6 md:p-8">
                     <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-6">
                       <div className="rounded-xl bg-primary/10 p-4 text-primary">
-                        <GraduationCap className="h-10 w-10 sm:h-12 sm:w-12" />
+                        <GraduationCap className="h-10 w-10 sm:h-12 sm:w-12" aria-hidden />
                       </div>
                       <div className="min-w-0 flex-1">
                         <h3 className="font-display mb-2 text-xl font-bold text-balance sm:text-2xl">
@@ -40,7 +40,7 @@ export async function EducationSection({ locale }: { locale: AppLocale }) {
                           {t(`education.degrees.${degreeId}.institution`)}
                         </p>
                         <p className="mb-3 inline-flex items-center gap-1 rounded-full border bg-secondary px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">
-                          <Calendar className="h-3 w-3" />
+                          <Calendar className="h-3 w-3" aria-hidden />
                           {t(`education.degrees.${degreeId}.period`)}
                         </p>
                         <p className="text-pretty text-muted-foreground">
@@ -56,7 +56,7 @@ export async function EducationSection({ locale }: { locale: AppLocale }) {
 
           <FadeInView className="space-y-4">
             <div className="mb-6 flex items-center gap-2">
-              <Award className="h-6 w-6 shrink-0 text-primary" />
+              <Award className="h-6 w-6 shrink-0 text-primary" aria-hidden />
               <h3 className="font-display text-2xl font-bold">
                 {t("education.certifications.title")}
               </h3>
@@ -74,7 +74,7 @@ export async function EducationSection({ locale }: { locale: AppLocale }) {
                     <Card className="card-hover h-full border-primary/15 shadow-md">
                       <CardContent className="p-6">
                         <div className="mb-3 rounded-lg bg-primary/10 p-2 text-primary w-fit">
-                          <Award className="h-5 w-5" />
+                          <Award className="h-5 w-5" aria-hidden />
                         </div>
                         <h4 className="mb-2 text-base font-bold text-balance">
                           {t(`education.certifications.${certId}.name`)}
