@@ -53,23 +53,23 @@
                     "company": "Globalsys",
                     "position": "Fullstack Developer",
                     "period": "Nov 2021 – Present",
-                    "description": "Built web and mobile applications with React, Next.js, TypeScript, and React Native, focused on performance and scalability.",
+                    "description": "Built web and mobile applications with React, Next.js, TypeScript, and React Native, focused on performance and scalability. Used Git, CI/CD, Docker, and PostgreSQL on deliveries.",
                     "achievements": [
                         "REST and GraphQL integrations, including Strapi and other headless CMS",
                         "Used Atomic Design, SEO, and performance metrics on web deliveries",
-                        "Collaboration with multidisciplinary teams",
-                        "Web and mobile delivery with a focus on scalability"
+                        "Collaboration with multidisciplinary teams on web and mobile application deliveries",
+                        "Delivery of web and mobile applications with React, Next.js, and React Native, with a focus on scalability"
                     ]
                 },
                 "job2": {
                     "company": "Mil Sênior Lab",
                     "position": "Developer",
                     "period": "Jan 2021 – May 2023",
-                    "description": "Built with Node.js, React, and React Native to improve internal and external experiences.",
+                    "description": "Built with Node.js, React, and React Native to improve internal and external experiences. Used Git, CI/CD, Docker, PostgreSQL, and MongoDB on deliveries.",
                     "achievements": [
                         "Delivered requests on time, with organized, scalable code",
-                        "Collaborated with the team on development deliveries",
-                        "Ongoing improvements to the development process"
+                        "Collaborated with the team on development deliveries with Node.js, React, and React Native",
+                        "Ongoing improvements to the development process of internal and external applications"
                     ]
                 },
                 "job3": {
@@ -79,8 +79,8 @@
                     "description": "Handled internal demands, automating systems and migrating VBA to Python.",
                     "achievements": [
                         "Integrated internal systems with SAP's scripting module",
-                        "Built internal systems with Node.js",
-                        "Automation and VBA-to-Python migration"
+                        "Built internal systems with Node.js to handle internal demands",
+                        "Automation of internal demands and VBA-to-Python migration"
                     ]
                 },
                 "job4": {
@@ -239,6 +239,8 @@
             "educationTitle": "Education",
             "certificationsTitle": "Certifications",
             "findMeOnlineTitle": "Find me online",
+            "skillsTitle": "Skills",
+            "skills": ["Next.js", "Vite", "NestJS", "React Native", "C#"],
             "summary": "Fullstack developer with a Computer Science degree from Estácio and a technical degree from IFES. {years}+ years building applications with React, Node.js, and C#/.NET, with attention to architecture, security, performance, testing, and governance, including artificial intelligence as an engineering aid."
         },
         "switchToLightMode": "Light Mode",

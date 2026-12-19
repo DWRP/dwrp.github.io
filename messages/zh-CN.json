@@ -53,23 +53,23 @@
                     "company": "Globalsys",
                     "position": "全栈开发工程师",
                     "period": "2021年11月 – 至今",
-                    "description": "使用 React、Next.js、TypeScript 和 React Native 开发 Web 与移动应用，关注性能和可扩展性。",
+                    "description": "使用 React、Next.js、TypeScript 和 React Native 开发 Web 与移动应用，关注性能和可扩展性。交付中使用 Git、CI/CD、Docker 和 PostgreSQL。",
                     "achievements": [
                         "REST 与 GraphQL 集成，包括 Strapi 及其他 Headless CMS",
                         "在 Web 交付中使用 Atomic Design、SEO 和性能指标",
-                        "与跨职能团队协作",
-                        "以可扩展性为重点的 Web 与移动交付"
+                        "与跨职能团队协作完成 Web 与移动应用交付",
+                        "使用 React、Next.js 和 React Native 交付 Web 与移动应用，并以可扩展性为重点"
                     ]
                 },
                 "job2": {
                     "company": "Mil Sênior Lab",
                     "position": "开发工程师",
                     "period": "2021年1月 – 2023年5月",
-                    "description": "使用 Node.js、React 和 React Native 改进内部与外部体验。",
+                    "description": "使用 Node.js、React 和 React Native 改进内部与外部体验。交付中使用 Git、CI/CD、Docker、PostgreSQL 和 MongoDB。",
                     "achievements": [
                         "按期交付需求，代码清晰且可扩展",
-                        "与团队协作完成开发交付",
-                        "持续改进开发流程"
+                        "与团队协作，使用 Node.js、React 和 React Native 完成开发交付",
+                        "持续改进内部与外部应用的开发流程"
                     ]
                 },
                 "job3": {
@@ -79,8 +79,8 @@
                     "description": "处理内部需求，完成系统自动化并将 VBA 迁移到 Python。",
                     "achievements": [
                         "将内部系统接入 SAP 脚本模块",
-                        "使用 Node.js 开发内部系统",
-                        "自动化以及 VBA 到 Python 的迁移"
+                        "使用 Node.js 开发内部系统以满足内部需求",
+                        "自动化内部需求，并将 VBA 迁移到 Python"
                     ]
                 },
                 "job4": {
@@ -239,6 +239,8 @@
             "educationTitle": "教育背景",
             "certificationsTitle": "认证",
             "findMeOnlineTitle": "在线找到我",
+            "skillsTitle": "技能",
+            "skills": ["Next.js", "Vite", "NestJS", "React Native", "C#"],
             "summary": "全栈开发工程师，毕业于 Estácio 计算机科学专业，并拥有 IFES 技术学历。超过 {years} 年使用 React、Node.js 和 C#/.NET 构建应用，关注架构、安全、性能、测试与治理，并将人工智能作为工程辅助。"
         },
         "switchToLightMode": "浅色模式",

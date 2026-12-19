@@ -32,7 +32,7 @@ Ambiente:
 
 - Site estático puro; sem variáveis de ambiente obrigatórias
 - `out/index.html` redireciona `/` com um script síncrono: locale salvo, senão idioma do navegador (`pt` → `pt-BR`, `es` → `es`, `zh` → `zh-CN`), senão `en`. Sem middleware
-- `generate-cv.mjs` grava um PDF ATS por idioma em `out/cv/`, em duas colunas, com telefone, Find me online, links clicáveis e sem seção de skills (fontes baixadas em `scripts/fonts/`, fora do git)
+- `generate-cv.mjs` grava um PDF ATS por idioma em `out/cv/`, em duas colunas, com telefone, Find me online, links clicáveis e uma seção curta de skills na coluna direita, depois do resumo: Next.js, Vite, NestJS, React Native e C# (fontes baixadas em `scripts/fonts/`, fora do git)
 
 ## Restrições
 
