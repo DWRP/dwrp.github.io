@@ -1,7 +1,36 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { visiblePanel } from "./root";
 
 const locales = ["en", "pt-BR", "es", "zh-CN"] as const;
+
+const skillsHeading = {
+  en: "Skills",
+  "pt-BR": "Competências",
+  es: "Competencias",
+  "zh-CN": "技能",
+} as const;
+
+async function pdfText(locale: (typeof locales)[number]) {
+  const file = join(process.cwd(), "out", "cv", `Douglas-Pardim-CV-${locale}.pdf`);
+  const data = new Uint8Array(readFileSync(file));
+  const doc = await getDocument({ data }).promise;
+  const pages: string[] = [];
+
+  for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber += 1) {
+    const page = await doc.getPage(pageNumber);
+    const content = await page.getTextContent();
+    pages.push(
+      content.items
+        .map((item) => ("str" in item ? item.str : ""))
+        .join(" "),
+    );
+  }
+
+  return { pages: doc.numPages, text: pages.join("\n") };
+}
 
 test.describe("cv", () => {
   for (const locale of locales) {
@@ -21,6 +50,13 @@ test.describe("cv", () => {
       expect(response.status()).toBe(200);
       const body = await response.body();
       expect(body.subarray(0, 4).toString()).toBe("%PDF");
+
+      const extracted = await pdfText(locale);
+      expect(extracted.pages).toBe(1);
+      expect(extracted.text).toContain("Douglas Pardim");
+      expect(extracted.text).toContain("Globalsys");
+      expect(extracted.text).not.toContain(skillsHeading[locale]);
+      expect(extracted.text).not.toContain("99695");
     });
   }
 });

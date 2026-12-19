@@ -236,7 +236,6 @@
             "summaryTitle": "Summary",
             "experienceTitle": "Experience",
             "educationTitle": "Education",
-            "skillsTitle": "Skills",
             "certificationsTitle": "Certifications",
             "summary": "Fullstack developer with a Computer Science degree from Estácio and a technical degree from IFES. {years}+ years building applications with React, Node.js, and C#/.NET, with attention to architecture, security, performance, testing, and governance, including artificial intelligence as an engineering aid."
         },
