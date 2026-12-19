@@ -236,7 +236,6 @@
             "summaryTitle": "Resumo",
             "experienceTitle": "Experiência",
             "educationTitle": "Formação",
-            "skillsTitle": "Competências",
             "certificationsTitle": "Certificações",
             "summary": "Desenvolvedor fullstack formado em Ciência da Computação pela Estácio e técnico pelo IFES. Mais de {years} anos construindo aplicações com React, Node.js e C#/.NET, com atenção a arquitetura, segurança, performance, testes e governança, inclusive com apoio de inteligência artificial."
         },

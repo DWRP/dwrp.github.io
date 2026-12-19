@@ -1,12 +1,15 @@
-import {
-  createWriteStream,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import PDFDocument from "pdfkit";
+import React from "react";
+import {
+  Document,
+  Font,
+  Page,
+  StyleSheet,
+  Text,
+  View,
+  renderToFile,
+} from "@react-pdf/renderer";
 import subsetFont from "subset-font";
 import {
   CERT_IDS,
@@ -15,7 +18,6 @@ import {
   cvFileName,
   fillTemplate,
   getYearsOfExperience,
-  skillGroups,
 } from "../src/lib/career.ts";
 import { siteConfig } from "../src/lib/siteConfig.ts";
 
@@ -29,6 +31,10 @@ const FONTS = {
   bold: "https://github.com/googlefonts/noto-fonts/raw/main/hinted/ttf/NotoSans/NotoSans-Bold.ttf",
   sc: "https://github.com/googlefonts/noto-cjk/raw/main/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf",
 };
+
+const h = React.createElement;
+
+Font.registerHyphenationCallback((word) => [word]);
 
 async function download(url, destination) {
   if (existsSync(destination)) return;
@@ -73,98 +79,227 @@ async function chineseFont(messages) {
   return subsetPath;
 }
 
-function drawCv(doc, messages, locale) {
+const styles = StyleSheet.create({
+  page: {
+    paddingTop: 28,
+    paddingBottom: 24,
+    paddingHorizontal: 42,
+    fontSize: 9.5,
+    color: "#1c1917",
+  },
+  name: {
+    fontSize: 22,
+    fontWeight: 700,
+    letterSpacing: 0.2,
+    lineHeight: 1.15,
+  },
+  role: {
+    marginTop: 4,
+    fontSize: 12,
+    lineHeight: 1.2,
+    color: "#0f766e",
+  },
+  contact: {
+    marginTop: 8,
+    fontSize: 9,
+    lineHeight: 1.3,
+    color: "#44403c",
+  },
+  section: {
+    marginTop: 8,
+  },
+  sectionTitle: {
+    fontSize: 10,
+    fontWeight: 700,
+    lineHeight: 1.2,
+    letterSpacing: 0.7,
+    textTransform: "uppercase",
+    color: "#0f766e",
+    paddingBottom: 2,
+    marginBottom: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: "#0f766e",
+  },
+  summary: {
+    fontSize: 9.5,
+    lineHeight: 1.38,
+  },
+  entry: {
+    marginBottom: 6,
+  },
+  entryHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    gap: 12,
+  },
+  entryTitle: {
+    flex: 1,
+    fontSize: 10,
+    fontWeight: 700,
+    lineHeight: 1.25,
+  },
+  period: {
+    fontSize: 8.5,
+    lineHeight: 1.25,
+    color: "#57534e",
+    textAlign: "right",
+  },
+  entryMeta: {
+    marginTop: 1,
+    fontSize: 9.5,
+    lineHeight: 1.3,
+    color: "#44403c",
+  },
+  body: {
+    marginTop: 2,
+    fontSize: 9.5,
+    lineHeight: 1.35,
+  },
+  bullet: {
+    flexDirection: "row",
+    marginTop: 1,
+    paddingLeft: 2,
+  },
+  bulletMark: {
+    width: 10,
+    fontSize: 9.5,
+  },
+  bulletText: {
+    flex: 1,
+    fontSize: 9.5,
+    lineHeight: 1.3,
+  },
+  cert: {
+    marginBottom: 1,
+    fontSize: 9.5,
+    lineHeight: 1.3,
+  },
+});
+
+function Section({ title, children }) {
+  return h(
+    View,
+    { style: styles.section },
+    h(Text, { style: styles.sectionTitle }, title),
+    children,
+  );
+}
+
+function Bullet({ text }) {
+  return h(
+    View,
+    { style: styles.bullet },
+    h(Text, { style: styles.bulletMark }, "•"),
+    h(Text, { style: styles.bulletText }, text),
+  );
+}
+
+function CvDocument({ messages, locale, fontFamily }) {
   const contact = [
     siteConfig.email,
     "linkedin.com/in/douglas-pardim",
     "github.com/dwrp",
-  ].join("  ·  ");
+    "dwrp.github.io",
+  ].join("   ·   ");
 
-  doc.font("Bold").fontSize(20).text(siteConfig.name);
-  doc.moveDown(0.15);
-  doc.font("Body").fontSize(12).text(messages.hero.title);
-  doc.moveDown(0.35);
-  doc.fontSize(9.5).fillColor("#333333").text(contact);
-  doc.fillColor("#000000");
-
-  doc.moveDown(0.9);
-  doc.font("Bold").fontSize(12).text(messages.cv.summaryTitle);
-  doc.moveDown(0.25);
-  doc.font("Body").fontSize(10.5).text(years(messages.cv.summary), { lineGap: 2 });
-
-  doc.moveDown(0.9);
-  doc.font("Bold").fontSize(12).text(messages.cv.experienceTitle);
-  for (const jobId of JOB_IDS) {
-    const job = messages.experience.jobs[jobId];
-    doc.moveDown(0.45);
-    doc.font("Bold").fontSize(11).text(`${job.position} — ${job.company}`);
-    doc.font("Body").fontSize(9.5).fillColor("#333333").text(job.period);
-    doc.fillColor("#000000").fontSize(10.5).text(job.description, { lineGap: 1 });
-    for (const item of job.achievements) {
-      doc.text(`• ${item}`, { indent: 12, lineGap: 1 });
-    }
-  }
-
-  doc.moveDown(0.9);
-  doc.font("Bold").fontSize(12).text(messages.cv.educationTitle);
-  for (const degreeId of DEGREE_IDS) {
-    const degree = messages.education.degrees[degreeId];
-    doc.moveDown(0.45);
-    doc.font("Bold").fontSize(11).text(degree.title);
-    doc.font("Body").fontSize(10.5).text(`${degree.institution}  ·  ${degree.period}`);
-    doc.text(degree.description, { lineGap: 1 });
-  }
-
-  doc.moveDown(0.9);
-  doc.font("Bold").fontSize(12).text(messages.cv.skillsTitle);
-  for (const [groupId, skills] of Object.entries(skillGroups)) {
-    const title = messages.skills[groupId].title;
-    doc.moveDown(0.3);
-    doc.font("Body").fontSize(10.5).text(`${title}: ${skills.join(", ")}`, { lineGap: 1 });
-  }
-
-  doc.moveDown(0.9);
-  doc.font("Bold").fontSize(12).text(messages.cv.certificationsTitle);
-  for (const certId of CERT_IDS) {
-    const cert = messages.education.certifications[certId];
-    const issuer = cert.issuer ? ` — ${cert.issuer}` : "";
-    const period = cert.period ? `  ·  ${cert.period}` : "";
-    doc.moveDown(0.25);
-    doc.font("Body").fontSize(10.5).text(`${cert.name}${issuer}${period}`);
-  }
-
-  doc.moveDown(1);
-  doc.font("Body").fontSize(8).fillColor("#555555").text(`${siteConfig.url}/${locale}/`);
+  return h(
+    Document,
+    {
+      title: `${siteConfig.name} — ${messages.hero.title}`,
+      author: siteConfig.name,
+      subject: messages.cv.summaryTitle,
+      language: locale,
+    },
+    h(
+      Page,
+      { size: "A4", style: [styles.page, { fontFamily }] },
+      h(Text, { style: styles.name }, siteConfig.name),
+      h(Text, { style: styles.role }, messages.hero.title),
+      h(Text, { style: styles.contact }, contact),
+      h(
+        Section,
+        { title: messages.cv.summaryTitle },
+        h(Text, { style: styles.summary }, years(messages.cv.summary)),
+      ),
+      h(
+        Section,
+        { title: messages.cv.experienceTitle },
+        JOB_IDS.map((jobId) => {
+          const job = messages.experience.jobs[jobId];
+          return h(
+            View,
+            { key: jobId, style: styles.entry, wrap: false },
+            h(
+              View,
+              { style: styles.entryHeader },
+              h(Text, { style: styles.entryTitle }, job.position),
+              h(Text, { style: styles.period }, job.period),
+            ),
+            h(Text, { style: styles.entryMeta }, job.company),
+            h(Text, { style: styles.body }, job.description),
+            job.achievements.map((item) => h(Bullet, { key: item, text: item })),
+          );
+        }),
+      ),
+      h(
+        Section,
+        { title: messages.cv.educationTitle },
+        DEGREE_IDS.map((degreeId) => {
+          const degree = messages.education.degrees[degreeId];
+          return h(
+            View,
+            { key: degreeId, style: styles.entry, wrap: false },
+            h(
+              View,
+              { style: styles.entryHeader },
+              h(Text, { style: styles.entryTitle }, degree.title),
+              h(Text, { style: styles.period }, degree.period),
+            ),
+            h(Text, { style: styles.entryMeta }, degree.institution),
+            h(Text, { style: styles.body }, degree.description),
+          );
+        }),
+      ),
+      h(
+        Section,
+        { title: messages.cv.certificationsTitle },
+        CERT_IDS.map((certId) => {
+          const cert = messages.education.certifications[certId];
+          const issuer = cert.issuer ? ` — ${cert.issuer}` : "";
+          const period = cert.period ? `  ·  ${cert.period}` : "";
+          return h(
+            Text,
+            { key: certId, style: styles.cert },
+            `${cert.name}${issuer}${period}`,
+          );
+        }),
+      ),
+    ),
+  );
 }
 
-async function writePdf(locale, regularPath, boldPath) {
+async function writePdf(locale) {
   const messages = loadMessages(locale);
   const useChinese = locale === "zh-CN";
-  const bodyFont = useChinese ? await chineseFont(messages) : regularPath;
-  const boldFont = useChinese ? bodyFont : boldPath;
-  const filePath = join(OUT_DIR, cvFileName(locale));
+  const fontFamily = useChinese ? "Noto Sans SC" : "Noto Sans";
 
-  await new Promise((resolve, reject) => {
-    const doc = new PDFDocument({
-      size: "A4",
-      margin: 52,
-      info: {
-        Title: `${siteConfig.name} — ${messages.hero.title}`,
-        Author: siteConfig.name,
-        Subject: messages.cv.summaryTitle,
-      },
+  if (useChinese) {
+    const subsetPath = await chineseFont(messages);
+    Font.register({
+      family: fontFamily,
+      fonts: [
+        { src: subsetPath, fontWeight: 400 },
+        { src: subsetPath, fontWeight: 700 },
+      ],
     });
-    const stream = createWriteStream(filePath);
-    doc.pipe(stream);
-    doc.registerFont("Body", bodyFont);
-    doc.registerFont("Bold", boldFont);
-    drawCv(doc, messages, locale);
-    doc.end();
-    stream.on("finish", resolve);
-    stream.on("error", reject);
-    doc.on("error", reject);
-  });
+  }
 
+  const filePath = join(OUT_DIR, cvFileName(locale));
+  await renderToFile(
+    h(CvDocument, { messages, locale, fontFamily }),
+    filePath,
+  );
   console.log(`Wrote ${filePath}`);
 }
 
@@ -176,6 +311,14 @@ const boldPath = join(FONT_DIR, "NotoSans-Bold.ttf");
 await download(FONTS.regular, regularPath);
 await download(FONTS.bold, boldPath);
 
+Font.register({
+  family: "Noto Sans",
+  fonts: [
+    { src: regularPath, fontWeight: 400 },
+    { src: boldPath, fontWeight: 700 },
+  ],
+});
+
 for (const locale of LOCALES) {
-  await writePdf(locale, regularPath, boldPath);
+  await writePdf(locale);
 }

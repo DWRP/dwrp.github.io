@@ -11,7 +11,7 @@ Portfolio pessoal estático de Douglas Pardim: apresentar trajetória, skills, e
 - Quatro idiomas no HTML de `/`: `en`, `pt-BR`, `es`, `zh-CN`
 - Tema claro/escuro com persistência
 - SEO: meta tags, Open Graph, Twitter Cards, JSON-LD, robots, sitemap
-- Currículo ATS gerado no build, um PDF por idioma
+- Currículo ATS gerado no build, um PDF por idioma, em uma coluna e sem seção de skills
 - Acessibilidade básica: HTML semântico, labels ARIA onde necessário
 
 ## Fora de escopo
