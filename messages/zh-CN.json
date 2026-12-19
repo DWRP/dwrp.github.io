@@ -238,6 +238,7 @@
             "experienceTitle": "工作经历",
             "educationTitle": "教育背景",
             "certificationsTitle": "认证",
+            "findMeOnlineTitle": "在线找到我",
             "summary": "全栈开发工程师，毕业于 Estácio 计算机科学专业，并拥有 IFES 技术学历。超过 {years} 年使用 React、Node.js 和 C#/.NET 构建应用，关注架构、安全、性能、测试与治理，并将人工智能作为工程辅助。"
         },
         "switchToLightMode": "浅色模式",
