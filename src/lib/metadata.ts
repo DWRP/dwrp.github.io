@@ -178,6 +178,7 @@ export function generatePersonJsonLd(locale: Locale = "en") {
     url: PUBLIC_URL,
     image: DEFAULT_IMAGES[0],
     email: `mailto:${siteConfig.email}`,
+    telephone: siteConfig.phone,
     sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
     knowsAbout: [
       "React",

@@ -38,6 +38,7 @@ Outros:
 - A primeira empresa atendida é a Wine, um e-commerce de eventos feito na Globalsys com React e Node.js
 - O bootcamp da Gama Academy aparece como certificado, não como graduação
 - O item ativo do menu usa a seção que mais ocupa a faixa central da tela, inclusive Experiência e Educação
+- Contato mostra e-mail, telefone, LinkedIn e GitHub
 - Download do currículo aponta para o PDF do idioma ativo em `/cv/`
 - Seção ativa fica em `ActiveNavProvider`
 - Ícone de marca em `components/icons/brand.tsx`
