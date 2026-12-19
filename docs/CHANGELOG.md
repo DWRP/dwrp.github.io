@@ -183,8 +183,7 @@ Documentação relacionada: [Estrutura](./project-structure.md) · [SDD](./sdd.m
 #### Structured Data (JSON-LD)
 - ✅ **Schema Person** (`generatePersonJsonLd()`):
   - Informações profissionais completas
-  - Dados de contato (email, telefone)
-  - Endereço (Brasil)
+  - Dados de contato (email)
   - Links de redes sociais (GitHub, LinkedIn, Twitter)
   - Habilidades técnicas (knowsAbout)
   - Formação acadêmica (alumniOf: Estácio, IFES)
@@ -409,7 +408,7 @@ dwrp.github.io/
 - **Sobre**: Informações reais (IFES + Estácio, experiência Fullstack)
 - **Experiência**: 3 empresas reais (Globalsys, Mil Sênior Lab, EDP Brasil)
 - **Educação**: 5 certificações reais (AWS, Node.js, Performance Web, Avanade, .NET)
-- **Contato**: Telefone e localização reais (, )
+- **Contato**: e-mail, GitHub e LinkedIn
 
 ### 📊 Estrutura Final Otimizada
 

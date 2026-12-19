@@ -25,6 +25,7 @@ CI (`.github/workflows/main.yml`):
 - `pnpm build` (inclui `postexport.mjs` e `generate-cv.mjs`)
 - Playwright E2E (`pnpm test:e2e`) após o build
 - Upload de artifact `./out` e deploy só em `push` / `workflow_dispatch` (PRs rodam lint+typecheck+build+e2e sem publicar)
+- Permissão padrão do workflow: `contents: read`. `pages: write` e `id-token: write` só no job de deploy
 - Environment `github-pages` apenas no job de deploy
 
 Ambiente:
