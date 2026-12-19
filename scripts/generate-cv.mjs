@@ -107,8 +107,8 @@ async function chineseFont(messages) {
 
 const styles = StyleSheet.create({
   page: {
-    paddingTop: 26,
-    paddingBottom: 22,
+    paddingTop: 20,
+    paddingBottom: 14,
     paddingHorizontal: 34,
     fontSize: 9.5,
     color: BLACK,
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   columns: {
     flexDirection: "row",
     alignItems: "flex-start",
-    marginTop: 16,
+    marginTop: 10,
     gap: 16,
   },
   left: {
@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
     width: "42%",
   },
   section: {
-    marginTop: 14,
+    marginTop: 8,
   },
   sectionFirst: {
     marginTop: 0,
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
     color: DARK_BLUE,
     paddingBottom: 2,
-    marginBottom: 7,
+    marginBottom: 5,
     borderBottomWidth: 1.5,
     borderBottomColor: DARK_BLUE,
   },
@@ -179,9 +179,14 @@ const styles = StyleSheet.create({
     lineHeight: 1.38,
     color: BLACK,
   },
+  skills: {
+    fontSize: 9.5,
+    lineHeight: 1.38,
+    color: BLACK,
+  },
   entry: {
-    marginBottom: 7,
-    paddingBottom: 6,
+    marginBottom: 4,
+    paddingBottom: 3,
   },
   entryDivider: {
     borderBottomWidth: 1,
@@ -212,9 +217,9 @@ const styles = StyleSheet.create({
     color: BLACK,
   },
   body: {
-    marginTop: 2,
+    marginTop: 1,
     fontSize: 9.5,
-    lineHeight: 1.35,
+    lineHeight: 1.3,
     color: BLACK,
   },
   bullet: {
@@ -230,12 +235,12 @@ const styles = StyleSheet.create({
   bulletText: {
     flex: 1,
     fontSize: 9.5,
-    lineHeight: 1.3,
+    lineHeight: 1.25,
     color: BLACK,
   },
   socialItem: {
-    marginBottom: 7,
-    paddingBottom: 6,
+    marginBottom: 4,
+    paddingBottom: 3,
   },
   socialHead: {
     flexDirection: "row",
@@ -402,6 +407,11 @@ function CvDocument({ messages, locale, fontFamily }) {
             Section,
             { title: messages.cv.summaryTitle, first: true },
             h(Text, { style: styles.summary }, years(messages.cv.summary)),
+          ),
+          h(
+            Section,
+            { title: messages.cv.skillsTitle },
+            h(Text, { style: styles.skills }, messages.cv.skills.join(" · ")),
           ),
           h(
             Section,

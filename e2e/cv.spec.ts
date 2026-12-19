@@ -7,9 +7,9 @@ import { visiblePanel } from "./root";
 const locales = ["en", "pt-BR", "es", "zh-CN"] as const;
 
 const skillsHeading = {
-  en: "Skills",
-  "pt-BR": "Competências",
-  es: "Competencias",
+  en: "SKILLS",
+  "pt-BR": "COMPETÊNCIAS",
+  es: "COMPETENCIAS",
   "zh-CN": "技能",
 } as const;
 
@@ -55,7 +55,17 @@ test.describe("cv", () => {
       expect(extracted.pages).toBe(1);
       expect(extracted.text).toContain("Douglas Pardim");
       expect(extracted.text).toContain("Globalsys");
-      expect(extracted.text).not.toContain(skillsHeading[locale]);
+      expect(extracted.text).toContain(skillsHeading[locale]);
+      expect(extracted.text).toContain("Next.js");
+      expect(extracted.text).toContain("Vite");
+      expect(extracted.text).toContain("NestJS");
+      expect(extracted.text).toContain("React Native");
+      expect(extracted.text).toContain("C#");
+      expect(extracted.text).toContain("PostgreSQL");
+      expect(extracted.text).toContain("MongoDB");
+      expect(extracted.text).toContain("Docker");
+      expect(extracted.text).toContain("CI/CD");
+      expect(extracted.text).toContain("Git");
       expect(extracted.text).toContain("99695");
       expect(extracted.text).toContain("linkedin.com/in/douglas-pardim");
       expect(extracted.text).toContain("github.com/dwrp");
