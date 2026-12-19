@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <meta name="theme-color" content="#0f766e" />
+        <meta name="theme-color" content="#090f15" />
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script dangerouslySetInnerHTML={{ __html: localeBootScript }} />
       </head>

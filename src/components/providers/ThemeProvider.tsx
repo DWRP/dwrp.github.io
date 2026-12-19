@@ -42,8 +42,18 @@ function readStoredTheme(): Theme {
   return "dark";
 }
 
+const THEME_COLOR = {
+  light: "#f8fafc",
+  dark: "#090f15",
+} as const;
+
 function applyTheme(theme: Theme) {
-  document.documentElement.classList.toggle("dark", theme === "dark");
+  const root = document.documentElement;
+  root.classList.toggle("dark", theme === "dark");
+  root.style.colorScheme = theme;
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", THEME_COLOR[theme]);
 }
 
 function subscribe(onStoreChange: () => void) {
@@ -109,4 +119,4 @@ export function useTheme() {
   return context;
 }
 
-export const themeBootScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='light'&&t!=='dark'){var legacy=localStorage.getItem('app');if(legacy){t=JSON.parse(legacy).state&&JSON.parse(legacy).state.theme}}if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.add('dark')}}catch(e){document.documentElement.classList.add('dark')}})();`;
+export const themeBootScript = `(function(){try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t!=='light'&&t!=='dark'){var legacy=localStorage.getItem('app');if(legacy){t=JSON.parse(legacy).state&&JSON.parse(legacy).state.theme}}var dark=t!=='light';var root=document.documentElement;if(dark){root.classList.add('dark')}else{root.classList.remove('dark')}root.style.colorScheme=dark?'dark':'light';var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.setAttribute('content',dark?'#090f15':'#f8fafc')}}catch(e){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark'}})();`;

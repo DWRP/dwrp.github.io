@@ -12,7 +12,7 @@ Portfolio pessoal estático de Douglas Pardim: apresentar trajetória, skills, e
 - Tema claro/escuro com persistência
 - SEO: meta tags, Open Graph, Twitter Cards, JSON-LD, robots, sitemap
 - Currículo ATS gerado no build, um PDF por idioma, em duas colunas, com telefone, Find me online, links clicáveis e uma seção curta de skills (Next.js, Vite, NestJS, React Native e C#)
-- Acessibilidade básica: HTML semântico, labels ARIA onde necessário
+- Acessibilidade básica: HTML semântico, labels ARIA no idioma ativo, menu mobile utilizável e um único controle por CTA
 
 ## Fora de escopo
 

@@ -82,9 +82,18 @@ test.describe("responsive", () => {
 
     const dialog = panel.getByRole("dialog", { name: "Mobile navigation" });
     await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("link", { name: /about/i })).toBeVisible();
+    const dialogBox = await dialog.boundingBox();
+    expect(dialogBox?.height ?? 0).toBeGreaterThan(400);
 
-    await panel.getByRole("button", { name: "Close menu" }).first().click();
+    const aboutLink = dialog.getByRole("link", { name: /about/i });
+    await expect(aboutLink).toBeVisible();
+    await aboutLink.click();
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(/#about/);
+
+    await openButton.click();
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "Close menu" }).click();
     await expect(dialog).toBeHidden();
   });
 

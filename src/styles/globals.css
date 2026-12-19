@@ -3,8 +3,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sans), "Source Sans 3", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), "Outfit", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
 
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
@@ -41,6 +41,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: 210 40% 98%;
   --foreground: 210 40% 10%;
   --card: 0 0% 100%;
@@ -64,6 +65,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: 210 40% 6%;
   --foreground: 210 20% 96%;
   --card: 210 35% 9%;
@@ -96,6 +98,18 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: hsl(var(--primary) / 0.25);
+  }
+
+  a,
+  button,
+  [role="button"],
+  [role="combobox"] {
+    touch-action: manipulation;
+  }
+
+  section[data-anchor] {
+    scroll-margin-top: 4.5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {

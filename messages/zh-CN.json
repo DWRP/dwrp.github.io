@@ -12,7 +12,14 @@
                 "pt-BR": "葡萄牙语",
                 "es": "西班牙语",
                 "zh-CN": "中文"
-            }
+            },
+            "skipToContent": "跳到主要内容",
+            "openMenu": "打开菜单",
+            "closeMenu": "关闭菜单",
+            "language": "语言",
+            "primaryNav": "主导航",
+            "mobileNav": "移动导航",
+            "footerNav": "页脚"
         },
         "hero": {
             "greeting": "你好，我是",
@@ -101,7 +108,7 @@
         },
         "skills": {
             "title": "技能和技术",
-            "subtitle": "我掌握的用于创建出色解决方案的工具",
+            "subtitle": "交付中使用的前端、后端、移动端、云和工具",
             "frontend": {
                 "title": "前端",
                 "description": "现代化响应式界面"
@@ -211,7 +218,7 @@
         "contact": {
             "title": "让我们一起合作？",
             "subtitle": "我总是乐于接受新的挑战和机会",
-            "description": "如果您正在寻找一位热衷于创新解决方案的全栈开发工程师，我已准备好协作并为您的项目成功做出贡献。让我们一起创造令人惊叹的东西！",
+            "description": "我使用 React、Node.js 和 C#/.NET 开发 Web 与移动应用。如果您有项目想法，欢迎发消息，我们可以一起讨论具体工作。",
             "info": "在哪里找到我",
             "socialGithub": "GitHub 主页",
             "socialLinkedin": "LinkedIn 主页",

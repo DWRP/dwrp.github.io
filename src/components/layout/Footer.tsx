@@ -7,7 +7,7 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
   const t = await getIndexCopy(locale);
 
   return (
-    <footer className="w-full border-t bg-muted/50 px-4 py-8 md:px-6">
+    <footer className="w-full border-t bg-muted/50 px-4 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] md:px-6">
       <div className="container mx-auto">
         <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
           <div className="text-center md:text-left">
@@ -20,22 +20,22 @@ export default async function Footer({ locale }: { locale: AppLocale }) {
               {t("footer.and")} {t("footer.madeWith")}
             </p>
           </div>
-          <nav className="flex gap-4" aria-label="Footer">
+          <nav className="flex gap-4" aria-label={t("nav.footerNav")}>
             <a
               href="#about"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               {t("nav.about")}
             </a>
             <a
               href="#projects"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               {t("nav.projects")}
             </a>
             <a
               href="#contact"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               {t("nav.contact")}
             </a>

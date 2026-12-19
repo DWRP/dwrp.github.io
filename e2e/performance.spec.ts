@@ -20,8 +20,8 @@ test.describe("performance", () => {
 
     await expect(page.locator("#home h1")).toBeVisible();
     await expect(page.locator("#home")).toContainText(/Hi, I'm/i);
-    await expect(page.locator("#home")).toContainText("Douglas Pardim");
-    await expect(page.locator("#home h1")).toContainText(/Fullstack Developer/i);
+    await expect(page.locator("#home h1")).toContainText("Douglas Pardim");
+    await expect(page.locator("#home")).toContainText(/Fullstack Developer/i);
     await expect(page.getByText(/loading/i)).toHaveCount(0);
     await context.close();
   });
