@@ -4,7 +4,75 @@ export const CAREER_START = new Date(2019, 3, 1);
 export const JOB_IDS = ["job1", "job2", "job3", "job4"] as const;
 export const DEGREE_IDS = ["cs", "technical"] as const;
 export const CERT_IDS = ["gama", "cert1", "cert2", "cert3", "cert4", "cert5"] as const;
-export const CLIENTS = [{ id: "wine", logo: "/companies/wine.svg" }] as const;
+export const EMPLOYERS = { globalsys: "Globalsys" } as const;
+
+export const STACK_GROUPS = ["frontend", "backend", "infra"] as const;
+export type StackGroupId = (typeof STACK_GROUPS)[number];
+
+export const CLIENTS = [
+  {
+    id: "wine",
+    logo: "/companies/wine.svg",
+    logoWidth: 108,
+    logoHeight: 30,
+    employer: "globalsys",
+    highlights: ["React", "NestJS", "GraphQL"],
+    stack: {
+      frontend: ["React", "Styled Components", "Context API", "TypeScript"],
+      backend: ["NestJS", "GraphQL", "TypeORM", "MySQL", "OAuth", "JWT"],
+      infra: ["AWS S3"],
+    },
+  },
+  {
+    id: "gvbus",
+    logo: "/companies/gvbus.png",
+    logoWidth: 410,
+    logoHeight: 200,
+    employer: "globalsys",
+    highlights: ["Next.js", "React Native", "NestJS"],
+    stack: {
+      frontend: [
+        "Next.js",
+        "React Native",
+        "React",
+        "Context API",
+        "Zustand",
+        "Styled Components",
+        "Tailwind CSS",
+        "Storybook",
+        "Maps",
+        "TypeScript",
+      ],
+      backend: [
+        "NestJS",
+        "GraphQL",
+        "Prisma",
+        "WebSocket",
+        "BullMQ",
+        "Nodemailer",
+      ],
+      infra: ["Twilio", "OneSignal"],
+    },
+  },
+] as const;
+
+export type Client = (typeof CLIENTS)[number];
+
+export function getClientStack(client: Client) {
+  return STACK_GROUPS.flatMap((group) => [...client.stack[group]]);
+}
+
+export function getClientOverflowCount(client: Client) {
+  return Math.max(0, getClientStack(client).length - client.highlights.length);
+}
+
+export function getClientMetrics() {
+  const technologies = new Set(CLIENTS.flatMap((client) => getClientStack(client)));
+  return {
+    companies: CLIENTS.length,
+    technologies: technologies.size,
+  };
+}
 
 export const skillGroups = {
   frontend: [

@@ -40,8 +40,12 @@ Outros:
 - Anos de experiência no Hero são calculados desde abril de 2019
 - Entrada do Hero e a seta animam; seções abaixo da dobra entram ao rolar
 - `prefers-reduced-motion` desliga o movimento, e o HTML não nasce com `opacity: 0`
-- Projetos pessoais ficam visíveis; em seguida, empresas atendidas em cards com logo, nome, tecnologias e resumo
-- A primeira empresa atendida é a Wine, um e-commerce de eventos feito na Globalsys com React e Node.js
+- Projetos pessoais ficam visíveis; em seguida, o bloco de empresas atendidas
+- O bloco de empresas abre com um resumo: quantidade de empresas, quantidade de tecnologias distintas e um parágrafo curto sobre o trabalho feito
+- As empresas aparecem em um slider (scroll-snap, setas, pontos, swipe e teclado); `prefers-reduced-motion` desliga o movimento extra
+- Cada card mostra a logo original, o nome, a linha "at {employer}" em cor mais clara (ex.: "at Globalsys"), 3 tecnologias principais, um "+N" e um resumo
+- "Ver detalhes" abre um `<dialog>` nativo com a descrição longa e a stack completa agrupada (frontend, backend, infra)
+- Empresas atuais: Wine (e-commerce de eventos) e GVBus (mobilidade urbana acessível), ambas na Globalsys
 - O bootcamp da Gama Academy aparece como certificado, não como graduação
 - O item ativo do menu usa a seção que mais ocupa a faixa central da tela, inclusive Experiência e Educação
 - Contato mostra e-mail, telefone, LinkedIn e GitHub
@@ -62,4 +66,7 @@ Outros:
 - `src/components/layout/Portfolio.tsx`
 - `src/components/layout/Header.tsx`, `MainShell.tsx`, `Footer.tsx`
 - `src/components/sections/*.tsx`
+- `src/components/sections/CompanySlider.tsx`, `CompanyDetails.tsx`
 - `src/components/ui/*`
+- `src/lib/career.ts` (`CLIENTS`, `EMPLOYERS`)
+- `public/companies/`

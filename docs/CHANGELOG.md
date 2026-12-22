@@ -2,6 +2,13 @@
 
 Documentação relacionada: [Estrutura](./project-structure.md) · [SDD](./sdd.md) · [Specs](./specs/) · [AGENTS](../AGENTS.md)
 
+## 2026-12-22 - Empresas atendidas
+
+### Projetos
+- Bloco de empresas com resumo, métricas e slider de cards
+- Logos originais, "at Globalsys" sob o nome da empresa, stack resumida com "+N" e diálogo de detalhes
+- Wine atualizada e GVBus adicionada, nas quatro línguas
+
 ## 2026-12-16 - Conteúdo, idioma, currículo e projetos
 
 ### Conteúdo
