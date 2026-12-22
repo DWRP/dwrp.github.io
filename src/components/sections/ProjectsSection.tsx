@@ -8,7 +8,15 @@ import type { AppLocale } from "@/i18n/routing";
 import { ExternalLink } from "lucide-react";
 import { Github } from "@/components/icons/brand";
 import { SectionHeader } from "@/components/sections/SectionHeader";
-import { CLIENTS } from "@/lib/career";
+import { CompanyDetails } from "@/components/sections/CompanyDetails";
+import { CompanySlider } from "@/components/sections/CompanySlider";
+import {
+  CLIENTS,
+  EMPLOYERS,
+  fillTemplate,
+  getClientMetrics,
+  getClientOverflowCount,
+} from "@/lib/career";
 import { siteConfig } from "@/lib/siteConfig";
 import { FadeInView } from "@/components/motion/FadeInView";
 import Image from "next/image";
@@ -21,6 +29,7 @@ const projects = [
 
 export async function ProjectsSection({ locale }: { locale: AppLocale }) {
   const t = await getIndexCopy(locale);
+  const metrics = getClientMetrics();
 
   return (
     <section {...anchorProps(locale, "projects")} className="w-full py-20 md:py-28 lg:py-36">
@@ -124,38 +133,96 @@ export async function ProjectsSection({ locale }: { locale: AppLocale }) {
             <h3 className="font-display text-2xl font-bold sm:text-3xl">
               {t("projects.clientsTitle")}
             </h3>
-            <p className="mt-2 text-muted-foreground">{t("projects.clientsLead")}</p>
+            <p className="mx-auto mt-3 max-w-2xl text-pretty text-muted-foreground">
+              {t("projects.clientsOverview")}
+            </p>
+            <dl className="mx-auto mt-6 grid max-w-md grid-cols-2 gap-4">
+              <div className="rounded-lg border border-border/80 bg-card px-4 py-3">
+                <dt className="text-sm text-muted-foreground">
+                  {t("projects.metrics.companies")}
+                </dt>
+                <dd className="font-display text-2xl font-bold">{metrics.companies}</dd>
+              </div>
+              <div className="rounded-lg border border-border/80 bg-card px-4 py-3">
+                <dt className="text-sm text-muted-foreground">
+                  {t("projects.metrics.technologies")}
+                </dt>
+                <dd className="font-display text-2xl font-bold">{metrics.technologies}</dd>
+              </div>
+            </dl>
           </FadeInView>
-          <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4">
-            {CLIENTS.map((client) => (
-              <FadeInView key={client.id}>
-                <Card className="border-border/80 bg-card shadow-sm">
-                  <CardContent className="flex flex-col items-start gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
-                    <div className="flex h-20 w-full shrink-0 items-center justify-center rounded-lg bg-white px-4 sm:h-24 sm:w-40">
+          <CompanySlider
+            labels={{
+              prev: t("projects.slider.prev"),
+              next: t("projects.slider.next"),
+              region: t("projects.slider.region"),
+              carousel: t("projects.slider.carousel"),
+              goTo: CLIENTS.map((client) =>
+                fillTemplate(t("projects.slider.goTo"), {
+                  name: t(`projects.companies.${client.id}.name`),
+                }),
+              ),
+            }}
+          >
+            {CLIENTS.map((client) => {
+              const name = t(`projects.companies.${client.id}.name`);
+              const employerAt = fillTemplate(t("projects.employerAt"), {
+                employer: EMPLOYERS[client.employer],
+              });
+              const overflow = getClientOverflowCount(client);
+
+              return (
+                <Card key={client.id} className="flex h-full flex-col border-border/80 bg-card shadow-sm">
+                  <CardContent className="flex h-full flex-col p-5 sm:p-6">
+                    <div className="mb-4 flex h-24 items-center justify-center rounded-lg bg-white px-4">
                       <Image
                         src={client.logo}
                         alt=""
-                        width={140}
-                        height={48}
-                        className="h-10 w-auto"
+                        width={client.logoWidth}
+                        height={client.logoHeight}
+                        className="h-12 w-auto max-w-full object-contain"
                       />
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="font-display text-xl font-bold">
-                        {t(`projects.companies.${client.id}.name`)}
-                      </h3>
-                      <p className="mt-1 text-sm font-semibold text-primary" translate="no">
-                        {t(`projects.companies.${client.id}.stack`)}
-                      </p>
-                      <p className="mt-2 text-pretty text-sm text-muted-foreground">
-                        {t(`projects.companies.${client.id}.summary`)}
-                      </p>
+                    <h3 className="font-display text-xl font-bold">{name}</h3>
+                    <p className="text-sm text-muted-foreground/70">{employerAt}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {client.highlights.map((tech) => (
+                        <Badge key={tech} variant="outline" className="text-xs" translate="no">
+                          {tech}
+                        </Badge>
+                      ))}
+                      {overflow > 0 && (
+                        <Badge variant="secondary" className="text-xs" translate="no">
+                          +{overflow}
+                        </Badge>
+                      )}
                     </div>
+                    <p className="mt-3 flex-1 text-pretty text-sm text-muted-foreground">
+                      {t(`projects.companies.${client.id}.summary`)}
+                    </p>
+                    <CompanyDetails
+                      name={name}
+                      employerAt={employerAt}
+                      description={t(`projects.companies.${client.id}.description`)}
+                      logo={client.logo}
+                      logoWidth={client.logoWidth}
+                      logoHeight={client.logoHeight}
+                      stack={client.stack}
+                      labels={{
+                        details: t("projects.details"),
+                        close: t("projects.close"),
+                        groups: {
+                          frontend: t("projects.stackGroups.frontend"),
+                          backend: t("projects.stackGroups.backend"),
+                          infra: t("projects.stackGroups.infra"),
+                        },
+                      }}
+                    />
                   </CardContent>
                 </Card>
-              </FadeInView>
-            ))}
-          </div>
+              );
+            })}
+          </CompanySlider>
         </div>
       </div>
     </section>

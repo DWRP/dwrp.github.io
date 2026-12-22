@@ -177,12 +177,36 @@
             "title": "Proyectos",
             "subtitle": "Trabajo personal y proyectos para clientes",
             "clientsTitle": "Empresas atendidas",
-            "clientsLead": "Proyectos hechos en Globalsys",
+            "clientsOverview": "Productos para clientes, del comercio a la movilidad urbana accesible: e-commerce de eventos y una agenda que antes solo ocurría por llamada.",
+            "metrics": {
+                "companies": "Empresas",
+                "technologies": "Tecnologías"
+            },
+            "employerAt": "en {employer}",
+            "details": "Ver detalles",
+            "close": "Cerrar",
+            "slider": {
+                "prev": "Empresa anterior",
+                "next": "Empresa siguiente",
+                "goTo": "Mostrar {name}",
+                "region": "Empresas atendidas",
+                "carousel": "carrusel"
+            },
+            "stackGroups": {
+                "frontend": "Frontend",
+                "backend": "Backend",
+                "infra": "Infraestructura"
+            },
             "companies": {
                 "wine": {
-                    "name": "Wine",
-                    "stack": "React · Node.js",
-                    "summary": "E-commerce hecho en Globalsys, con React y Node.js, orientado al público de eventos. En especial grandes eventos: venta por volumen, con descuento para esos grupos."
+                    "name": "Wine Vinhos",
+                    "summary": "E-commerce orientado al público de eventos. En especial grandes eventos: venta por volumen, con descuento para esos grupos.",
+                    "description": "E-commerce de eventos hecho para Wine. La tienda atendía públicos de grupo, en especial grandes eventos, con venta por volumen y descuento para esos grupos. El trabajo cubrió la tienda en React, APIs NestJS y GraphQL, TypeORM con MySQL, autenticación OAuth y JWT, y AWS S3 para archivos."
+                },
+                "gvbus": {
+                    "name": "GVBus",
+                    "summary": "Movilidad urbana de personas con necesidades especiales, con horarios organizados entre pasajeros y conductores y un flujo que antes solo ocurría por llamada.",
+                    "description": "Proyecto centrado en la movilidad urbana de personas con necesidades especiales. El objetivo era promover la accesibilidad mediante un arreglo organizado de horarios entre pasajeros y conductores, automatizando un flujo que solo ocurría por llamadas. La entrega cubrió apps Next.js y React Native, servicios NestJS y GraphQL, mapas, actualización en tiempo real y notificaciones."
                 }
             },
             "projects-infos": {

@@ -177,12 +177,36 @@
             "title": "项目",
             "subtitle": "个人作品与客户项目",
             "clientsTitle": "服务过的企业",
-            "clientsLead": "在 Globalsys 完成的项目",
+            "clientsOverview": "面向客户的产品，覆盖电商与无障碍城市出行：活动电商，以及原先只能通过电话完成的调度。",
+            "metrics": {
+                "companies": "企业",
+                "technologies": "技术"
+            },
+            "employerAt": "在 {employer}",
+            "details": "查看详情",
+            "close": "关闭",
+            "slider": {
+                "prev": "上一家企业",
+                "next": "下一家企业",
+                "goTo": "显示 {name}",
+                "region": "服务过的企业",
+                "carousel": "轮播"
+            },
+            "stackGroups": {
+                "frontend": "前端",
+                "backend": "后端",
+                "infra": "基础设施"
+            },
             "companies": {
                 "wine": {
-                    "name": "Wine",
-                    "stack": "React · Node.js",
-                    "summary": "在 Globalsys 使用 React 和 Node.js 构建的电商，面向活动人群。尤其是大型活动：面向这些群体的批量销售与折扣。"
+                    "name": "Wine Vinhos",
+                    "summary": "面向活动人群的电商。尤其是大型活动：面向这些群体的批量销售与折扣。",
+                    "description": "为 Wine 构建的活动电商。商店面向团体人群，尤其是大型活动，提供批量销售和面向这些群体的折扣。工作覆盖 React 商店、NestJS 与 GraphQL 接口、TypeORM 与 MySQL、OAuth 与 JWT 认证，以及用于文件的 AWS S3。"
+                },
+                "gvbus": {
+                    "name": "GVBus",
+                    "summary": "面向有特殊需求人群的城市出行，通过乘客与司机之间的有序排班，把原先只能靠电话完成的流程自动化。",
+                    "description": "聚焦有特殊需求人群城市出行的项目。目标是通过乘客与司机之间有序的时刻安排来提升无障碍出行，把原先只能通过电话完成的流程自动化。交付覆盖 Next.js 与 React Native 应用、NestJS 与 GraphQL 服务、地图、实时更新和通知。"
                 }
             },
             "projects-infos": {

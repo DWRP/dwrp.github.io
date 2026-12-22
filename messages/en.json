@@ -177,12 +177,36 @@
             "title": "Projects",
             "subtitle": "Personal work and client projects",
             "clientsTitle": "Companies served",
-            "clientsLead": "Projects delivered at Globalsys",
+            "clientsOverview": "Client products spanning commerce and accessible urban mobility, from event e-commerce to scheduling that used to happen only by phone.",
+            "metrics": {
+                "companies": "Companies",
+                "technologies": "Technologies"
+            },
+            "employerAt": "at {employer}",
+            "details": "View details",
+            "close": "Close",
+            "slider": {
+                "prev": "Previous company",
+                "next": "Next company",
+                "goTo": "Show {name}",
+                "region": "Companies served",
+                "carousel": "carousel"
+            },
+            "stackGroups": {
+                "frontend": "Frontend",
+                "backend": "Backend",
+                "infra": "Infrastructure"
+            },
             "companies": {
                 "wine": {
-                    "name": "Wine",
-                    "stack": "React · Node.js",
-                    "summary": "E-commerce built at Globalsys with React and Node.js, aimed at event audiences. Especially large events: volume sales with discounts for those groups."
+                    "name": "Wine Vinhos",
+                    "summary": "E-commerce aimed at event audiences. Especially large events: volume sales with discounts for those groups.",
+                    "description": "Event-focused e-commerce built for Wine. The store served group audiences, especially large events, with volume sales and discounts for those groups. The work covered the React storefront, NestJS and GraphQL APIs, TypeORM with MySQL, OAuth and JWT authentication, and AWS S3 for files."
+                },
+                "gvbus": {
+                    "name": "GVBus",
+                    "summary": "Urban mobility for people with special needs, organizing schedules between passengers and drivers and automating a flow that used to happen only by phone.",
+                    "description": "Project focused on urban mobility for people with special needs. The goal was to promote accessibility through an organized schedule between passengers and drivers, automating a flow that previously happened only through phone calls. Delivery spanned Next.js and React Native apps, NestJS and GraphQL services, maps, real-time updates, and notifications."
                 }
             },
             "projects-infos": {
